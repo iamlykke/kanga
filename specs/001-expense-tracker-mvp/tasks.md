@@ -58,8 +58,8 @@ Commit: `chore: scaffold Expo SDK 58 app with strict TS, lint and jest`.
 
 ### Theme and i18n
 
-- [ ] T014 [P] Create light theme tokens (surfaces, text primary/secondary/muted, border, accent, danger, and 8 `UserColor` entries with `solid` and `tint`) per data-model.md `UserColor`, plus `ThemeProvider` and `useTheme()`, in `src/shared/theme/tokens.ts`, `src/shared/theme/ThemeProvider.tsx` and `src/shared/theme/useTheme.ts`
-- [ ] T015 [P] Set up i18next with a typed `ru` resource (module augmentation, so unknown keys fail typecheck) and Russian plural rules; `expo-localization` is wired but resolves to `ru`, in `src/shared/i18n/index.ts` and `src/shared/i18n/ru.ts`
+- [x] T014 [P] Create light theme tokens (surfaces, text primary/secondary/muted, border, accent, danger, and 8 `UserColor` entries with `solid` and `tint`) per data-model.md `UserColor`, plus `ThemeProvider` and `useTheme()`, in `src/shared/theme/tokens.ts`, `src/shared/theme/ThemeProvider.tsx` and `src/shared/theme/useTheme.ts`
+- [x] T015 [P] Set up i18next with a typed `ru` resource (module augmentation, so unknown keys fail typecheck) and Russian plural rules; `expo-localization` is wired but resolves to `ru`, in `src/shared/i18n/index.ts` and `src/shared/i18n/ru.ts`
 
 ### Shared UI primitives
 
