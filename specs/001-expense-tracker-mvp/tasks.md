@@ -95,11 +95,11 @@ Commit: `feat: add foundation (lib, theme, i18n, stores, navigation)`.
 - [x] T027 [US1] Create the wallet repo (Drizzle writes) with `createWallet`, `updateWallet` (currency is locked once the wallet has operations, per data-model.md `Wallet.currency`), `setQuickPick` and `softDeleteWallet`, plus `walletsQuery` (non-deleted) for `useLiveQuery`, in `src/entities/wallet/repo.ts` and `src/entities/wallet/queries.ts`
 - [x] T028 [US1] Create the operation repo with `addTopup` and `setBalance` (inserts an `adjustment` with the signed delta inside a transaction), in `src/entities/operation/repo.ts`
 - [x] T029 [US1] Implement the pure `walletBalance(initialMinor, operations)` and `totalMoney(wallets, balances, base, rates)` in `src/entities/wallet/balance.ts` with tests in `src/entities/wallet/balance.test.ts`, and a `walletBalancesQuery` (SUM grouped by `wallet_id` and `kind`) in `src/entities/wallet/queries.ts`
-- [ ] T030 [US1] Build `WalletCard` (white card, colored icon tile only, name, «Быстрый выбор» or «Скрыт из быстрого выбора», balance in the wallet's currency), then run an unslop pass, in `src/entities/wallet/ui/WalletCard.tsx`
-- [ ] T031 [US1] Build `WalletForm` (react-hook-form + zod: name, starting amount, currency chips from `Settings.myCurrencies` plus «Другая» with search, ColorPicker, quick-pick switch), then run an unslop pass, in `src/entities/wallet/ui/WalletForm.tsx`
-- [ ] T032 [US1] Build the currency picker sheet (search, full list) used by «Другая», then run an unslop pass, in `src/shared/ui/CurrencyPicker.tsx`
-- [ ] T033 [US1] Wire the Wallets tab: TotalCard «Всего денег», a list of WalletCards with 8 px gaps, AddRow «Новый кошелёк» and an EmptyState, then run an unslop pass, in `src/app/(tabs)/wallets.tsx`
-- [ ] T034 [US1] Wire wallet create and detail routes: the detail screen shows the balance with «Пополнить», «Изменить баланс», edit fields and «Удалить» with a confirmation, then run an unslop pass, in `src/app/wallet/new.tsx` and `src/app/wallet/[id].tsx`
+- [x] T030 [US1] Build `WalletCard` (white card, colored icon tile only, name, «Быстрый выбор» or «Скрыт из быстрого выбора», balance in the wallet's currency), then run an unslop pass, in `src/entities/wallet/ui/WalletCard.tsx`
+- [x] T031 [US1] Build `WalletForm` (react-hook-form + zod: name, starting amount, currency chips from `Settings.myCurrencies` plus «Другая» with search, ColorPicker, quick-pick switch), then run an unslop pass, in `src/entities/wallet/ui/WalletForm.tsx`
+- [x] T032 [US1] Build the currency picker sheet (search, full list) used by «Другая», then run an unslop pass, in `src/shared/ui/CurrencyPicker.tsx`
+- [x] T033 [US1] Wire the Wallets tab: TotalCard «Всего денег», a list of WalletCards with 8 px gaps, AddRow «Новый кошелёк» and an EmptyState, then run an unslop pass, in `src/app/(tabs)/wallets.tsx`
+- [x] T034 [US1] Wire wallet create and detail routes: the detail screen shows the balance with «Пополнить», «Изменить баланс», edit fields and «Удалить» with a confirmation, then run an unslop pass, in `src/app/wallet/new.tsx` and `src/app/wallet/[id].tsx`
 - [x] T035 [US1] On the first wallet, set `Settings.baseCurrency` to its currency if the user hasn't picked one, in `src/entities/settings/store.ts`
 
 **Checkpoint**: quickstart scenario 1 passes on the phone.

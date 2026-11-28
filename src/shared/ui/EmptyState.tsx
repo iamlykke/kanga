@@ -9,7 +9,7 @@ import { Icon, type IconName } from './Icon';
 interface EmptyStateProps {
   icon: IconName;
   title: string;
-  body: string;
+  body?: string;
   action?: { label: string; onPress: () => void };
 }
 
@@ -25,9 +25,11 @@ export function EmptyState({ icon, title, body, action }: EmptyStateProps) {
       <AppText variant="title" style={styles.center}>
         {title}
       </AppText>
-      <AppText variant="body" tone="secondary" style={styles.center}>
-        {body}
-      </AppText>
+      {body && (
+        <AppText variant="body" tone="secondary" style={styles.center}>
+          {body}
+        </AppText>
+      )}
       {action && (
         <View style={styles.action}>
           <Button label={action.label} onPress={action.onPress} />

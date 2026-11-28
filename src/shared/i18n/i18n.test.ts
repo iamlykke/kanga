@@ -2,7 +2,9 @@ import { describe, expect, it } from '@jest/globals';
 
 import { asIsoDate } from '@/shared/lib/dates';
 
-import { formatDayMonth, i18n, monthPrepositional } from './index';
+import { CURRENCY_CODES } from '@/shared/lib/currency';
+
+import { currencyName, formatDayMonth, i18n, monthPrepositional } from './index';
 
 describe('i18n', () => {
   it('formats day and month in the genitive', () =>
@@ -19,4 +21,10 @@ describe('i18n', () => {
   ])('pluralizes %i', (count, expected) =>
     expect(i18n.t('plural.payments', { count })).toBe(expected),
   );
+
+  it.each(CURRENCY_CODES)('has a Russian name for %s', (code) => {
+    const name = currencyName(code);
+    expect(name).not.toBe(`currency.${code}`);
+    expect(name.length).toBeGreaterThan(2);
+  });
 });

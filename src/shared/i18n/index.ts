@@ -4,6 +4,7 @@ import 'intl-pluralrules';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import type { CurrencyCode } from '@/shared/lib/currency';
 import type { IsoDate } from '@/shared/lib/dates';
 import { monthIndex, parseIsoDate } from '@/shared/lib/dates';
 
@@ -39,6 +40,20 @@ export function formatDayMonth(date: IsoDate): string {
     day: parseIsoDate(date).getDate(),
     month: i18n.t(`months.genitive.${monthKey(date)}`),
   });
+}
+
+/**
+ * Form schemas carry i18n keys as zod messages («errors.nameRequired»). This turns such a
+ * message into text, and shows nothing for messages that aren't one of our keys.
+ */
+export function errorText(message: string | undefined): string | undefined {
+  if (!message || !message.startsWith('errors.') || !i18n.exists(message)) return undefined;
+  return i18n.t(message as `errors.${keyof (typeof ru)['errors']}`);
+}
+
+/** Russian name of a currency; i18n.test.ts checks that every supported code has one. */
+export function currencyName(code: CurrencyCode): string {
+  return i18n.t(`currency.${code as keyof (typeof ru)['currency']}`);
 }
 
 /** «ноябре», for «Потрачено в ноябре». */

@@ -8,8 +8,8 @@ import { Icon, type IconName } from './Icon';
 interface ButtonProps {
   label: string;
   onPress: () => void;
-  /** One primary button per screen; everything else is secondary. */
-  variant?: 'primary' | 'secondary';
+  /** One primary button per screen; everything else is secondary; `danger` for deleting. */
+  variant?: 'primary' | 'secondary' | 'danger';
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
@@ -26,7 +26,11 @@ export function Button({
   const theme = useTheme();
   const styles = useStyles();
   const isPrimary = variant === 'primary';
-  const contentColor = isPrimary ? theme.colors.onAccent : theme.colors.accentPressed;
+  const contentColor = isPrimary
+    ? theme.colors.onAccent
+    : variant === 'danger'
+      ? theme.colors.danger
+      : theme.colors.accentPressed;
   const inactive = disabled || loading;
 
   return (
@@ -48,7 +52,13 @@ export function Button({
       ) : (
         <View style={styles.row}>
           {icon && <Icon name={icon} color={contentColor} />}
-          <AppText variant="bodyLarge" weight="medium" style={{ color: contentColor }}>
+          <AppText
+            variant="bodyLarge"
+            weight="medium"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            style={{ color: contentColor }}
+          >
             {label}
           </AppText>
         </View>

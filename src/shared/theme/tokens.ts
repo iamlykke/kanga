@@ -46,6 +46,8 @@ export interface Theme {
     /** Secondary text on `accent`, e.g. the label on the total card. */
     onAccentMuted: string;
     danger: string;
+    /** Dims the screen behind sheets and dialogs. */
+    scrim: string;
     user: Record<UserColor, UserColorTokens>;
   };
   spacing: { xs: number; sm: number; md: number; lg: number; xl: number; xxl: number };
@@ -83,6 +85,7 @@ export const lightTheme: Theme = {
     onAccent: '#FFFFFF',
     onAccentMuted: '#D4D1F7',
     danger: '#A32D2D',
+    scrim: 'rgba(44, 44, 42, 0.45)',
     user: {
       violet: { solid: '#534AB7', tint: '#EEEDFE', onTint: '#534AB7' },
       teal: { solid: '#198663', tint: '#E1F5EE', onTint: '#0F6E56' },

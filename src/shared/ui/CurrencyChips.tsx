@@ -1,0 +1,49 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import type { CurrencyCode } from '@/shared/lib/currency';
+import { makeStyles } from '@/shared/theme';
+
+import { Chip } from './Chip';
+import { CurrencyPicker } from './CurrencyPicker';
+
+interface CurrencyChipsProps {
+  /** «Мои валюты» from settings, base currency first (FR-025b). */
+  myCurrencies: readonly CurrencyCode[];
+  value: CurrencyCode;
+  onChange: (currency: CurrencyCode) => void;
+}
+
+/** The user's own currencies as chips, every other currency behind «Другая». */
+export function CurrencyChips({ myCurrencies, value, onChange }: CurrencyChipsProps) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  // A currency picked from «Другая» shows up as its own selected chip.
+  const shown = myCurrencies.includes(value) ? myCurrencies : [...myCurrencies, value];
+
+  return (
+    <View style={styles.row}>
+      {shown.map((code) => (
+        <Chip key={code} label={code} selected={code === value} onPress={() => onChange(code)} />
+      ))}
+      <Chip
+        label={t('common.other')}
+        trailingIcon="chevron-down"
+        onPress={() => setPickerOpen(true)}
+      />
+      <CurrencyPicker
+        visible={pickerOpen}
+        selected={value}
+        onSelect={onChange}
+        onClose={() => setPickerOpen(false)}
+      />
+    </View>
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm },
+}));

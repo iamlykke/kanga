@@ -1,0 +1,60 @@
+import { Pressable, Switch, View } from 'react-native';
+
+import { makeStyles, useTheme } from '@/shared/theme';
+
+import { AppText } from './AppText';
+
+interface SwitchRowProps {
+  title: string;
+  hint?: string;
+  value: boolean;
+  onChange: (value: boolean) => void;
+}
+
+/** A labelled on/off setting; the whole row toggles, not only the switch. */
+export function SwitchRow({ title, hint, value, onChange }: SwitchRowProps) {
+  const theme = useTheme();
+  const styles = useStyles();
+  return (
+    <Pressable
+      onPress={() => onChange(!value)}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: value }}
+      accessibilityLabel={title}
+      accessibilityHint={hint}
+      style={styles.row}
+    >
+      <View style={styles.text}>
+        <AppText variant="bodyLarge" weight="medium">
+          {title}
+        </AppText>
+        {hint && (
+          <AppText variant="footnote" tone="secondary">
+            {hint}
+          </AppText>
+        )}
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ false: theme.colors.borderStrong, true: theme.colors.accent }}
+        thumbColor={theme.colors.surface}
+        importantForAccessibility="no"
+      />
+    </Pressable>
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    minHeight: 64,
+    paddingHorizontal: t.spacing.lg,
+    paddingVertical: t.spacing.md,
+    borderRadius: t.radius.md,
+    backgroundColor: t.colors.surfaceMuted,
+  },
+  text: { flex: 1, gap: 2 },
+}));
