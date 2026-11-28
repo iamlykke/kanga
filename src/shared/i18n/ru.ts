@@ -25,6 +25,21 @@ export const ru = {
     green: 'Зелёный',
     gray: 'Серый',
   },
+  categories: {
+    starter: {
+      food: 'Еда',
+      cafe: 'Кафе',
+      transport: 'Транспорт',
+      shopping: 'Покупки',
+      subscriptions: 'Подписки',
+      health: 'Здоровье',
+      rent: 'Аренда',
+      mobile: 'Связь',
+      internet: 'Интернет',
+      utilities: 'Коммуналка',
+      other: 'Другое',
+    },
+  },
   tabs: {
     home: 'Главная',
     wallets: 'Кошельки',

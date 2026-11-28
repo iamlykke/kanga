@@ -1,0 +1,41 @@
+import { getLocales } from 'expo-localization';
+import { z } from 'zod';
+
+import { asCurrencyCode, isCurrencyCode, type CurrencyCode } from '@/shared/lib/currency';
+import { currencyCodeSchema } from '@/shared/lib/zod';
+
+export const REMIND_DAYS_OPTIONS = [0, 1, 3, 7] as const;
+export type RemindDaysBefore = (typeof REMIND_DAYS_OPTIONS)[number];
+
+/** data-model.md, Settings. */
+export const settingsSchema = z.object({
+  baseCurrency: currencyCodeSchema,
+  /** Whether the user picked the base currency, or it is still the locale default. */
+  baseCurrencyChosen: z.boolean(),
+  myCurrencies: z.array(currencyCodeSchema).min(1),
+  defaultRemindDaysBefore: z.union(REMIND_DAYS_OPTIONS.map((n) => z.literal(n))),
+  lastUsedWalletId: z.string().nullable(),
+});
+
+export type Settings = z.infer<typeof settingsSchema>;
+
+/** The phone's regional currency if we support it, otherwise euros. */
+export function localeCurrency(): CurrencyCode {
+  const code = getLocales()[0]?.currencyCode;
+  return code && isCurrencyCode(code) ? code : asCurrencyCode('EUR');
+}
+
+export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings {
+  return {
+    baseCurrency: base,
+    baseCurrencyChosen: false,
+    myCurrencies: [base],
+    defaultRemindDaysBefore: 1,
+    lastUsedWalletId: null,
+  };
+}
+
+/** Keeps the base currency first and always present in «Мои валюты» (FR-025a). */
+export function withBaseFirst(base: CurrencyCode, currencies: readonly CurrencyCode[]) {
+  return [base, ...currencies.filter((c) => c !== base)];
+}

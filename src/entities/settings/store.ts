@@ -1,0 +1,69 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+import type { CurrencyCode } from '@/shared/lib/currency';
+import { persistOptions } from '@/shared/lib/persist';
+
+import {
+  defaultSettings,
+  settingsSchema,
+  withBaseFirst,
+  type RemindDaysBefore,
+  type Settings,
+} from './model';
+
+interface SettingsActions {
+  /** The user picked a base currency in settings; it also joins «Мои валюты». */
+  setBaseCurrency: (currency: CurrencyCode) => void;
+  /** First wallet created: adopt its currency unless the user already chose one (T035). */
+  adoptFirstWalletCurrency: (currency: CurrencyCode) => void;
+  toggleMyCurrency: (currency: CurrencyCode) => void;
+  setDefaultRemindDaysBefore: (days: RemindDaysBefore) => void;
+  setLastUsedWallet: (walletId: string | null) => void;
+}
+
+export type SettingsState = Settings & SettingsActions;
+
+export const useSettings = create<SettingsState>()(
+  persist(
+    (set, get) => ({
+      ...defaultSettings(),
+
+      setBaseCurrency: (currency) =>
+        set({
+          baseCurrency: currency,
+          baseCurrencyChosen: true,
+          myCurrencies: withBaseFirst(currency, get().myCurrencies),
+        }),
+
+      adoptFirstWalletCurrency: (currency) => {
+        if (get().baseCurrencyChosen) return;
+        set({
+          baseCurrency: currency,
+          myCurrencies: withBaseFirst(currency, get().myCurrencies),
+        });
+      },
+
+      toggleMyCurrency: (currency) => {
+        const { baseCurrency, myCurrencies } = get();
+        if (currency === baseCurrency) return; // the base currency can't be removed
+        set({
+          myCurrencies: myCurrencies.includes(currency)
+            ? myCurrencies.filter((c) => c !== currency)
+            : [...myCurrencies, currency],
+        });
+      },
+
+      setDefaultRemindDaysBefore: (days) => set({ defaultRemindDaysBefore: days }),
+
+      setLastUsedWallet: (walletId) => set({ lastUsedWalletId: walletId }),
+    }),
+    persistOptions('et.settings.v1', settingsSchema, (s: SettingsState) => ({
+      baseCurrency: s.baseCurrency,
+      baseCurrencyChosen: s.baseCurrencyChosen,
+      myCurrencies: s.myCurrencies,
+      defaultRemindDaysBefore: s.defaultRemindDaysBefore,
+      lastUsedWalletId: s.lastUsedWalletId,
+    })),
+  ),
+);
