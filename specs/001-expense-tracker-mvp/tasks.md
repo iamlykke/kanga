@@ -75,9 +75,9 @@ Commit: `chore: scaffold Expo SDK 58 app with strict TS, lint and jest`.
 
 ### App shell
 
-- [ ] T022 Build the root layout: ThemeProvider, i18n init, a startup gate that keeps the splash screen until Drizzle `useMigrations` succeeds, the category seed runs and the settings/rates stores have hydrated (a blocking error screen if a migration fails), and a rates refresh on start and on foreground (AppState), in `src/app/_layout.tsx`
-- [ ] T023 Build the tab layout with 4 tabs (Главная, Кошельки, Регулярные, Долги), icons, the settings gear in each tab header and placeholder screens, then run an unslop pass, in `src/app/(tabs)/_layout.tsx`, `src/app/(tabs)/index.tsx`, `src/app/(tabs)/wallets.tsx`, `src/app/(tabs)/recurring.tsx` and `src/app/(tabs)/debts.tsx`
-- [ ] T024 Register modal routes (`expense/new`, `wallet/new`, `recurring/new`, `debt/new` and their `[id]` versions) and a `settings` stack with placeholder screens, in `src/app/_layout.tsx` and the route files listed in plan.md
+- [x] T022 Build the root layout: ThemeProvider, i18n init, a startup gate that keeps the splash screen until Drizzle `useMigrations` succeeds, the category seed runs and the settings/rates stores have hydrated (a blocking error screen if a migration fails), and a rates refresh on start and on foreground (AppState), in `src/app/_layout.tsx`
+- [x] T023 Build the tab layout with 4 tabs (Главная, Кошельки, Регулярные, Долги), icons, the settings gear in each tab header and placeholder screens, then run an unslop pass, in `src/app/(tabs)/_layout.tsx`, `src/app/(tabs)/index.tsx`, `src/app/(tabs)/wallets.tsx`, `src/app/(tabs)/recurring.tsx` and `src/app/(tabs)/debts.tsx`
+- [x] T024 Register modal routes (`expense/new`, `wallet/new`, `recurring/new`, `debt/new` and their `[id]` versions) and a `settings` stack with placeholder screens, in `src/app/_layout.tsx` and the route files listed in plan.md
 
 **Checkpoint**: four tabs switch, the gear opens Settings, modals open and close; data survives an app restart (check with a temporary debug value); tests pass.
 Commit: `feat: add foundation (lib, theme, i18n, stores, navigation)`.

@@ -49,6 +49,32 @@ export const ru = {
   settings: {
     title: 'Настройки',
     open: 'Открыть настройки',
+    currencies: 'Мои валюты',
+    baseCurrency: 'Основная валюта',
+    categories: 'Категории',
+  },
+  screens: {
+    home: 'Траты',
+    wallets: 'Кошельки',
+    recurring: 'Регулярные',
+    debts: 'Долги',
+    expenseNew: 'Добавить трату',
+    expenseEdit: 'Трата',
+    walletNew: 'Новый кошелёк',
+    walletDetail: 'Кошелёк',
+    recurringNew: 'Регулярный платёж',
+    recurringEdit: 'Регулярный платёж',
+    debtNew: 'Новый долг',
+    debtEdit: 'Долг',
+  },
+  placeholder: {
+    title: 'Экран в работе',
+    body: 'Он появится на следующих этапах.',
+    dbReady: 'База готова: категорий — {{count}}',
+  },
+  startup: {
+    errorTitle: 'Не удалось открыть данные',
+    errorBody: 'Закройте приложение и откройте снова.',
   },
   date: {
     today: 'Сегодня',
