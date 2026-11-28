@@ -63,8 +63,8 @@ Commit: `chore: scaffold Expo SDK 58 app with strict TS, lint and jest`.
 
 ### Shared UI primitives
 
-- [ ] T016 Build `Screen`, `Card`, `Button` (primary/secondary, 44 pt minimum hit area), `Chip`, `Segmented`, `FormRow`, `TextField`, `AmountInput`, `ColorPicker` (8 `UserColor` circles), `LetterCircle` and `EmptyState`, using only theme tokens and `t()` keys, then run an unslop pass, in `src/shared/ui/`
-- [ ] T017 Build `TotalCard` (one label + one number, optional «≈» prefix and the «без учёта других валют» caption) and `AddRow` (dashed «+ Новый …» card), then run an unslop pass, in `src/shared/ui/TotalCard.tsx` and `src/shared/ui/AddRow.tsx`
+- [x] T016 Build `Screen`, `Card`, `Button` (primary/secondary, 44 pt minimum hit area), `Chip`, `Segmented`, `FormRow`, `TextField`, `AmountInput`, `ColorPicker` (8 `UserColor` circles), `LetterCircle` and `EmptyState`, using only theme tokens and `t()` keys, then run an unslop pass, in `src/shared/ui/`
+- [x] T017 Build `TotalCard` (one label + one number, optional «≈» prefix and the «без учёта других валют» caption) and `AddRow` (dashed «+ Новый …» card), then run an unslop pass, in `src/shared/ui/TotalCard.tsx` and `src/shared/ui/AddRow.tsx`
 
 ### Database, stores and persistence
 

@@ -17,7 +17,7 @@ export const USER_COLORS: readonly UserColor[] = [
 ];
 
 interface UserColorTokens {
-  /** Filled circles and tiles with white content. */
+  /** Filled circles and tiles with white content; white on it reaches 4.5:1. */
   solid: string;
   /** Pale backgrounds such as category tiles. */
   tint: string;
@@ -74,23 +74,23 @@ export const lightTheme: Theme = {
     surfaceMuted: '#F1EFE8',
     textPrimary: '#2C2C2A',
     textSecondary: '#5F5E5A',
-    textMuted: '#888780',
+    textMuted: '#6B6A65',
     border: '#D3D1C7',
     borderStrong: '#B4B2A9',
     accent: '#534AB7',
     accentPressed: '#3C3489',
     accentTint: '#EEEDFE',
     onAccent: '#FFFFFF',
-    onAccentMuted: '#CECBF6',
+    onAccentMuted: '#D4D1F7',
     danger: '#A32D2D',
     user: {
       violet: { solid: '#534AB7', tint: '#EEEDFE', onTint: '#534AB7' },
-      teal: { solid: '#1D9E75', tint: '#E1F5EE', onTint: '#0F6E56' },
-      blue: { solid: '#378ADD', tint: '#E6F1FB', onTint: '#185FA5' },
-      coral: { solid: '#D85A30', tint: '#FAECE7', onTint: '#993C1D' },
-      pink: { solid: '#D4537E', tint: '#FBEAF0', onTint: '#993556' },
-      amber: { solid: '#BA7517', tint: '#FAEEDA', onTint: '#854F0B' },
-      green: { solid: '#639922', tint: '#EAF3DE', onTint: '#3B6D11' },
+      teal: { solid: '#198663', tint: '#E1F5EE', onTint: '#0F6E56' },
+      blue: { solid: '#3078C1', tint: '#E6F1FB', onTint: '#185FA5' },
+      coral: { solid: '#C5522C', tint: '#FAECE7', onTint: '#993C1D' },
+      pink: { solid: '#C24C73', tint: '#FBEAF0', onTint: '#993556' },
+      amber: { solid: '#A56814', tint: '#FAEEDA', onTint: '#854F0B' },
+      green: { solid: '#54821D', tint: '#EAF3DE', onTint: '#3B6D11' },
       gray: { solid: '#5F5E5A', tint: '#F1EFE8', onTint: '#5F5E5A' },
     },
   },

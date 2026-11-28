@@ -15,6 +15,16 @@ export const ru = {
     approx: '≈ {{value}}',
     withoutOtherCurrencies: 'без учёта других валют',
   },
+  colors: {
+    violet: 'Фиолетовый',
+    teal: 'Бирюзовый',
+    blue: 'Синий',
+    coral: 'Коралловый',
+    pink: 'Розовый',
+    amber: 'Янтарный',
+    green: 'Зелёный',
+    gray: 'Серый',
+  },
   tabs: {
     home: 'Главная',
     wallets: 'Кошельки',
