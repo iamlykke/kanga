@@ -38,7 +38,7 @@ so English and a dark theme can be added later without touching screens.
 - `i18next` and `react-i18next`, `expo-localization`
 - `@react-native-community/datetimepicker`, `expo-crypto` (UUIDs)
 
-**Storage**: SQLite file `expense-tracker.db` (tables per data-model.md, Drizzle migrations
+**Storage**: SQLite file `keeptab.db` (tables per data-model.md, Drizzle migrations
 run on start); AsyncStorage keys `et.settings.v1` and `et.rates.v1` for settings and rates.
 The SQLite file and AsyncStorage are included in Android Auto Backup (`allowBackup`).
 
