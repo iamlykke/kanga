@@ -49,12 +49,12 @@ Commit: `chore: scaffold Expo SDK 58 app with strict TS, lint and jest`.
 
 ### Domain lib (pure functions, tested)
 
-- [ ] T008 [P] Implement money helpers `toMinor`, `fromMinor`, `formatMoney` (Intl, RSD shown with 0 fraction digits, non-breaking thousands separator) and `parseAmountInput` in `src/shared/lib/money.ts` with tests in `src/shared/lib/money.test.ts`
-- [ ] T009 [P] Implement date helpers `today()`, `isSameMonth`, `dayLabel` («Сегодня», «Вчера», `d MMMM` in ru) and `monthName` in `src/shared/lib/dates.ts` with tests in `src/shared/lib/dates.test.ts`
-- [ ] T010 [P] Implement `addPeriod(date, period, anchorDay)` with the month-end rule and `rollForward(nextDate, period, anchorDay, today)` per data-model.md `RecurringPayment.anchorDay` and `RecurringPayment.nextDate`, in `src/shared/lib/period.ts` with tests (31 Jan → 28/29 Feb → 31 Mar; 3 missed months; weekly; yearly 29 Feb) in `src/shared/lib/period.test.ts`
-- [ ] T011 [P] Implement `convert(money, to, rates)` returning `null` on a missing rate, and `sumInBase(moneys, base, rates)` returning `{ totalMinor, approx, partial }` per data-model.md "Rates cache", in `src/shared/lib/convert.ts` with tests in `src/shared/lib/convert.test.ts`
-- [ ] T012 [P] Implement `newId()` on `expo-crypto` `randomUUID` in `src/shared/lib/id.ts`
-- [ ] T013 [P] Add the currency list (ISO code, Russian name) and the `CurrencyCode` branded type in `src/entities/rates/currencies.ts`
+- [x] T008 [P] Implement money helpers `toMinor`, `fromMinor`, `formatMoney` (Intl, RSD shown with 0 fraction digits, non-breaking thousands separator) and `parseAmountInput` in `src/shared/lib/money.ts` with tests in `src/shared/lib/money.test.ts`
+- [x] T009 [P] Implement date helpers `today()`, `isSameMonth`, `dayLabel` («Сегодня», «Вчера», `d MMMM` in ru) and `monthName` in `src/shared/lib/dates.ts` with tests in `src/shared/lib/dates.test.ts`
+- [x] T010 [P] Implement `addPeriod(date, period, anchorDay)` with the month-end rule and `rollForward(nextDate, period, anchorDay, today)` per data-model.md `RecurringPayment.anchorDay` and `RecurringPayment.nextDate`, in `src/shared/lib/period.ts` with tests (31 Jan → 28/29 Feb → 31 Mar; 3 missed months; weekly; yearly 29 Feb) in `src/shared/lib/period.test.ts`
+- [x] T011 [P] Implement `convert(money, to, rates)` returning `null` on a missing rate, and `sumInBase(moneys, base, rates)` returning `{ totalMinor, approx, partial }` per data-model.md "Rates cache", in `src/shared/lib/convert.ts` with tests in `src/shared/lib/convert.test.ts`
+- [x] T012 [P] Implement `newId()` on `expo-crypto` `randomUUID` in `src/shared/lib/id.ts`
+- [x] T013 [P] Add the currency list and the `CurrencyCode` branded type in `src/shared/lib/currency.ts` (in shared, so lib code does not depend on entities)
 
 ### Theme and i18n
 

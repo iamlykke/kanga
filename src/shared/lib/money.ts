@@ -1,0 +1,75 @@
+import type { CurrencyCode } from './currency';
+
+/**
+ * Money is stored as an integer number of minor units (cents, kopecks) to avoid float drift.
+ * The number of minor digits per currency comes from Intl, except where everyday use differs:
+ * nobody counts Serbian para, so RSD is whole dinars.
+ */
+const MINOR_DIGIT_OVERRIDES: Readonly<Partial<Record<string, number>>> = { RSD: 0 };
+
+const digitsCache = new Map<string, number>();
+
+export function minorDigits(currency: CurrencyCode): number {
+  const cached = digitsCache.get(currency);
+  if (cached !== undefined) return cached;
+
+  const digits =
+    MINOR_DIGIT_OVERRIDES[currency] ??
+    new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions()
+      .maximumFractionDigits ??
+    2;
+  digitsCache.set(currency, digits);
+  return digits;
+}
+
+export function toMinor(amount: number, currency: CurrencyCode): number {
+  return Math.round(amount * 10 ** minorDigits(currency));
+}
+
+export function fromMinor(amountMinor: number, currency: CurrencyCode): number {
+  return amountMinor / 10 ** minorDigits(currency);
+}
+
+/**
+ * Parses what the user typed into an amount field ("1 200,50", "1200.5") into minor units.
+ * Returns null for anything that isn't a non-negative number with at most the currency's
+ * number of fraction digits. Uses string math, so no float rounding is involved.
+ */
+export function parseAmountInput(text: string, currency: CurrencyCode): number | null {
+  const normalized = text.replace(/[\s  ]/g, '').replace(',', '.');
+  if (!/^\d+(\.\d*)?$/.test(normalized)) return null;
+
+  const digits = minorDigits(currency);
+  const [intPart = '0', fracPart = ''] = normalized.split('.');
+  if (fracPart.length > digits) return null;
+
+  const minor = Number(intPart) * 10 ** digits + Number(fracPart.padEnd(digits, '0') || '0');
+  return Number.isSafeInteger(minor) ? minor : null;
+}
+
+const formatterCache = new Map<string, Intl.NumberFormat>();
+
+function formatter(currency: CurrencyCode, fractionDigits: number, locale: string) {
+  const key = `${locale}|${currency}|${fractionDigits}`;
+  let f = formatterCache.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits,
+    });
+    formatterCache.set(key, f);
+  }
+  return f;
+}
+
+/**
+ * Formats minor units for display: "1 200 RSD", "12,99 €", "15 €".
+ * Whole amounts drop the ",00" so cards stay calm.
+ */
+export function formatMoney(amountMinor: number, currency: CurrencyCode, locale = 'ru-RU'): string {
+  const digits = minorDigits(currency);
+  const isWhole = amountMinor % 10 ** digits === 0;
+  return formatter(currency, isWhole ? 0 : digits, locale).format(fromMinor(amountMinor, currency));
+}
