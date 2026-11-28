@@ -73,3 +73,37 @@ export function formatMoney(amountMinor: number, currency: CurrencyCode, locale 
   const isWhole = amountMinor % 10 ** digits === 0;
   return formatter(currency, isWhole ? 0 : digits, locale).format(fromMinor(amountMinor, currency));
 }
+
+export interface MoneyPart {
+  text: string;
+  isCurrency: boolean;
+}
+
+/**
+ * The formatted amount split into the number and the currency, in the locale's order, so the
+ * UI can set the currency smaller and muted: «58 350» «RSD», «12,99» «€».
+ */
+export function formatMoneyParts(
+  amountMinor: number,
+  currency: CurrencyCode,
+  locale = 'ru-RU',
+): MoneyPart[] {
+  const digits = minorDigits(currency);
+  const isWhole = amountMinor % 10 ** digits === 0;
+  const f = formatter(currency, isWhole ? 0 : digits, locale);
+  const value = fromMinor(amountMinor, currency);
+
+  // Older engines without formatToParts still get a correct, single-run string.
+  if (typeof f.formatToParts !== 'function') return [{ text: f.format(value), isCurrency: false }];
+
+  const parts: MoneyPart[] = [];
+  for (const part of f.formatToParts(value)) {
+    const isCurrency = part.type === 'currency';
+    const last = parts.at(-1);
+    if (last && last.isCurrency === isCurrency) last.text += part.value;
+    else parts.push({ text: part.value, isCurrency });
+  }
+  // Drop the separator space next to the currency (trim() covers non-breaking spaces too);
+  // the UI spaces the two runs itself.
+  return parts.map((p) => ({ ...p, text: p.text.trim() })).filter((p) => p.text !== '');
+}

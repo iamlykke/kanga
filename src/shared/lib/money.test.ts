@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 import { asCurrencyCode } from './currency';
-import { formatMoney, fromMinor, minorDigits, parseAmountInput, toMinor } from './money';
+import {
+  formatMoney,
+  formatMoneyParts,
+  fromMinor,
+  minorDigits,
+  parseAmountInput,
+  toMinor,
+} from './money';
 
 const RSD = asCurrencyCode('RSD');
 const EUR = asCurrencyCode('EUR');
@@ -50,4 +57,25 @@ describe('formatMoney', () => {
   it('formats euros with cents', () => expect(plain(formatMoney(1299, EUR))).toBe('12,99 €'));
   it('drops ,00 for whole euros', () => expect(plain(formatMoney(1500, EUR))).toBe('15 €'));
   it('formats negative balances', () => expect(plain(formatMoney(-500, RSD))).toBe('-500 RSD'));
+});
+
+describe('formatMoneyParts', () => {
+  const runs = (minor: number, currency: Parameters<typeof formatMoneyParts>[1]) =>
+    formatMoneyParts(minor, currency).map((p) => [plain(p.text), p.isCurrency]);
+
+  it('splits dinars', () =>
+    expect(runs(58350, RSD)).toEqual([
+      ['58 350', false],
+      ['RSD', true],
+    ]));
+  it('splits euros', () =>
+    expect(runs(1299, EUR)).toEqual([
+      ['12,99', false],
+      ['€', true],
+    ]));
+  it('keeps the minus with the number', () =>
+    expect(runs(-500, RSD)).toEqual([
+      ['-500', false],
+      ['RSD', true],
+    ]));
 });
