@@ -1,4 +1,8 @@
 <!--
+Sync Impact Report (1.4.2)
+- Version change: 1.4.1 → 1.4.2 (PATCH: naming)
+- Project renamed Keeptab → "Kanga" (Keeptab and Keeptabs were taken); branding built around a kangaroo
+
 Sync Impact Report (1.4.1)
 - Version change: 1.4.0 → 1.4.1 (PATCH: naming)
 - Project name resolved: "Keeptab" (TODO(PROJECT_NAME) closed)
@@ -44,7 +48,7 @@ Sync Impact Report (1.0.0)
     pivot to full expense tracking); "Expense Tracker" is the working name
 -->
 
-# Keeptab Constitution
+# Kanga Constitution
 
 ## Core Principles
 
@@ -157,4 +161,4 @@ principle or materially expanding guidance, PATCH for wording fixes. Every plan
 (`/speckit-plan`) and analysis (`/speckit-analyze`) MUST check compliance with these
 principles. Any deviation requires a written justification in the plan.
 
-**Version**: 1.4.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.4.2 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
