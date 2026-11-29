@@ -6,6 +6,9 @@ import { i18n } from '@/shared/i18n';
 
 export const REMINDERS_CHANNEL_ID = 'reminders';
 
+/** Resolves to whether our own Android channel exists; on iOS there are no channels. */
+let channelReady: Promise<boolean> = Promise.resolve(false);
+
 /** Show reminders even while the app is open. Call once at startup. */
 export function configureNotifications(): void {
   Notifications.setNotificationHandler({
@@ -17,10 +20,17 @@ export function configureNotifications(): void {
     }),
   });
   if (Platform.OS === 'android') {
-    void Notifications.setNotificationChannelAsync(REMINDERS_CHANNEL_ID, {
+    channelReady = Notifications.setNotificationChannelAsync(REMINDERS_CHANNEL_ID, {
       name: i18n.t('recurring.channelName'),
       importance: AndroidImportance.DEFAULT,
-    });
+    })
+      .then(() => true)
+      .catch((e: unknown) => {
+        // Expo Go on some Android versions rejects channel creation (a native NullPointerException).
+        // Reminders still go out on the default channel, so this must not crash startup.
+        console.warn('[notifications] reminders channel unavailable, using the default one', e);
+        return false;
+      });
   }
 }
 
@@ -35,6 +45,7 @@ export async function scheduleReminders(
   reminders: readonly ScheduledReminder[],
 ): Promise<string[]> {
   const ids: string[] = [];
+  const channelId = (await channelReady) ? REMINDERS_CHANNEL_ID : undefined;
   for (const reminder of reminders) {
     ids.push(
       await Notifications.scheduleNotificationAsync({
@@ -42,7 +53,7 @@ export async function scheduleReminders(
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: reminder.fireAt,
-          channelId: REMINDERS_CHANNEL_ID,
+          channelId,
         },
       }),
     );
