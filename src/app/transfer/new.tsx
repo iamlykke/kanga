@@ -1,0 +1,55 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+
+import { useRates } from '@/entities/rates/store';
+import { useSettings } from '@/entities/settings/store';
+import { addTransfer } from '@/entities/transfer/repo';
+import { TransferForm } from '@/entities/transfer/ui/TransferForm';
+import { walletsQuery } from '@/entities/wallet/queries';
+import { db } from '@/shared/db/client';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { Screen } from '@/shared/ui/Screen';
+
+export default function NewTransferScreen() {
+  const { t } = useTranslation();
+  const { data: wallets, updatedAt } = useLiveQuery(walletsQuery(db));
+  const lastUsedWalletId = useSettings((s) => s.lastUsedWalletId);
+  const rates = useRates((s) => s.cache);
+
+  if (updatedAt === undefined) return null; // first read not done yet
+
+  if (wallets.length < 2) {
+    return (
+      <Screen edges={['bottom']}>
+        <EmptyState
+          icon="wallet-outline"
+          title={t('transfer.needTwoTitle')}
+          body={t('transfer.needTwoBody')}
+          action={{ label: t('wallet.add'), onPress: () => router.replace('/wallet/new') }}
+        />
+      </Screen>
+    );
+  }
+
+  // Money usually leaves the wallet you spend from most, so start there.
+  const fromId = wallets.find((w) => w.id === lastUsedWalletId)?.id ?? wallets[0]!.id;
+  const toId =
+    wallets.find((w) => w.id !== fromId && w.quickPick)?.id ??
+    wallets.find((w) => w.id !== fromId)!.id;
+
+  return (
+    <Screen edges={['bottom']}>
+      <TransferForm
+        wallets={wallets}
+        defaultFromId={fromId}
+        defaultToId={toId}
+        rates={rates}
+        onSubmit={(input) => {
+          addTransfer(db, input);
+          router.back();
+        }}
+      />
+    </Screen>
+  );
+}

@@ -38,9 +38,13 @@ export const categories = sqliteTable('categories', {
   sortOrder: integer('sort_order').notNull().default(0),
 });
 
-export type OperationKind = 'expense' | 'topup' | 'adjustment';
+export type OperationKind = 'expense' | 'topup' | 'adjustment' | 'transfer_out' | 'transfer_in';
 
-/** Expenses, top-ups and balance corrections: everything that changes a wallet's balance. */
+/**
+ * Expenses, top-ups, balance corrections and transfers: everything that changes a wallet's
+ * balance. A transfer is two rows, `transfer_out` on the source wallet and `transfer_in` on the
+ * destination, sharing one `transferId`; each amount is in its own wallet's currency.
+ */
 export const operations = sqliteTable(
   'operations',
   {
@@ -49,10 +53,12 @@ export const operations = sqliteTable(
       .notNull()
       .references(() => wallets.id),
     kind: text('kind').$type<OperationKind>().notNull(),
-    /** Positive for expenses and top-ups; a signed delta for adjustments. */
+    /** Positive for expenses, top-ups and transfers; a signed delta for adjustments. */
     amountMinor: integer('amount_minor').notNull(),
     categoryId: text('category_id').references(() => categories.id),
     note: text('note'),
+    /** Links the two halves of a transfer; null for every other kind. */
+    transferId: text('transfer_id'),
     date: text('date').$type<IsoDate>().notNull(),
     createdAt: text('created_at').notNull(),
     updatedAt: text('updated_at').notNull(),
@@ -60,7 +66,15 @@ export const operations = sqliteTable(
   (t) => [
     index('operations_wallet_idx').on(t.walletId),
     index('operations_date_idx').on(t.date),
-    check('operations_kind_check', sql`${t.kind} in ('expense', 'topup', 'adjustment')`),
+    index('operations_transfer_idx').on(t.transferId),
+    check(
+      'operations_kind_check',
+      sql`${t.kind} in ('expense', 'topup', 'adjustment', 'transfer_out', 'transfer_in')`,
+    ),
+    check(
+      'operations_transfer_id_check',
+      sql`(${t.kind} in ('transfer_out', 'transfer_in')) = (${t.transferId} is not null)`,
+    ),
     check(
       'operations_expense_category_check',
       sql`${t.kind} <> 'expense' or ${t.categoryId} is not null`,

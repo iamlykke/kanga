@@ -1,4 +1,5 @@
-import { and, between, desc, eq } from 'drizzle-orm';
+import { and, between, desc, eq, ne } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/sqlite-core';
 
 import type { Db } from '@/shared/db/client';
 import { categories, operations, wallets } from '@/shared/db/schema';
@@ -36,3 +37,35 @@ export const monthExpensesQuery = (db: Db, month: IsoDate) => {
     .where(and(eq(operations.kind, 'expense'), between(operations.date, start, end)))
     .orderBy(desc(operations.date), desc(operations.createdAt));
 };
+
+const peer = alias(operations, 'peer');
+const peerWallet = alias(wallets, 'peer_wallet');
+
+/**
+ * Every operation of one wallet, newest first, for its history. Expenses bring their category;
+ * transfer halves bring the other wallet's name (deleted wallets too, history keeps them).
+ */
+export const walletHistoryQuery = (db: Db, walletId: string) =>
+  db
+    .select({
+      id: operations.id,
+      kind: operations.kind,
+      amountMinor: operations.amountMinor,
+      date: operations.date,
+      note: operations.note,
+      transferId: operations.transferId,
+      currency: wallets.currency,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      peerWalletName: peerWallet.name,
+    })
+    .from(operations)
+    .innerJoin(wallets, eq(operations.walletId, wallets.id))
+    .leftJoin(categories, eq(operations.categoryId, categories.id))
+    .leftJoin(peer, and(eq(peer.transferId, operations.transferId), ne(peer.id, operations.id)))
+    .leftJoin(peerWallet, eq(peer.walletId, peerWallet.id))
+    .where(eq(operations.walletId, walletId))
+    .orderBy(desc(operations.date), desc(operations.createdAt));
+
+export type WalletHistoryRow = Awaited<ReturnType<typeof walletHistoryQuery>>[number];

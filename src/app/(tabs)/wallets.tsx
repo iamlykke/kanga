@@ -10,6 +10,7 @@ import { formatMoney } from '@/shared/lib/money';
 import { makeStyles } from '@/shared/theme';
 import { AddRow } from '@/shared/ui/AddRow';
 import { EmptyState } from '@/shared/ui/EmptyState';
+import { Fab, FAB_SIZE } from '@/shared/ui/Fab';
 import { Screen } from '@/shared/ui/Screen';
 import { TabHeader } from '@/shared/ui/TabHeader';
 import { TotalCard } from '@/shared/ui/TotalCard';
@@ -21,9 +22,21 @@ export default function WalletsScreen() {
   const baseCurrency = useSettings((s) => s.baseCurrency);
   const openWallet = useCallback((id: string) => router.push(`/wallet/${id}`), []);
   const addWallet = () => router.push('/wallet/new');
+  const openTransfer = () => router.push('/transfer/new');
 
   return (
-    <Screen>
+    <Screen
+      overlay={
+        wallets.length > 0 ? (
+          <Fab
+            icon="swap-horizontal"
+            label={t('transfer.open')}
+            accessibilityLabel={t('transfer.open')}
+            onPress={openTransfer}
+          />
+        ) : null
+      }
+    >
       <TabHeader title={t('screens.wallets')} />
       {wallets.length === 0 ? (
         <EmptyState
@@ -48,6 +61,8 @@ export default function WalletsScreen() {
               <AddRow label={t('wallet.add')} onPress={addWallet} />
             </View>
           </View>
+          {/* Keeps «Новый кошелёк» clear of the «Перевод» button when the list is long. */}
+          <View style={styles.fabSpace} />
         </>
       )}
     </Screen>
@@ -58,4 +73,5 @@ const useStyles = makeStyles((t) => ({
   // Cards sit close together (8 px), as approved for the Wallets tab.
   list: { gap: t.spacing.sm },
   add: { marginTop: t.spacing.xs },
+  fabSpace: { height: FAB_SIZE },
 }));

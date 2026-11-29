@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import type { Db, DbOrTx } from '@/shared/db/client';
 import { operations, wallets, type OperationKind } from '@/shared/db/schema';
@@ -163,4 +163,14 @@ export function updateExpense(
 /** Deleting an expense gives the money back to its wallet, since balances are derived (FR-009). */
 export function deleteExpense(db: Db, id: string): void {
   db.delete(operations).where(eq(operations.id, id)).run();
+}
+
+/**
+ * Deletes a top-up or a balance correction from a wallet's history; the balance follows.
+ * Expenses and transfers have their own delete functions.
+ */
+export function deleteBalanceOperation(db: Db, id: string): void {
+  db.delete(operations)
+    .where(and(eq(operations.id, id), inArray(operations.kind, ['topup', 'adjustment'])))
+    .run();
 }

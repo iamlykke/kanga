@@ -11,9 +11,11 @@ interface ScreenProps {
   scroll?: boolean;
   /** Modal sheets already sit below the status bar. */
   edges?: readonly Edge[];
+  /** Floats above the content and doesn't scroll with it, e.g. a `Fab`. */
+  overlay?: ReactNode;
 }
 
-export function Screen({ children, scroll = true, edges = ['top'] }: ScreenProps) {
+export function Screen({ children, scroll = true, edges = ['top'], overlay }: ScreenProps) {
   const styles = useStyles();
   return (
     <SafeAreaView style={styles.safe} edges={edges}>
@@ -31,6 +33,7 @@ export function Screen({ children, scroll = true, edges = ['top'] }: ScreenProps
       ) : (
         <View style={[styles.content, styles.fill]}>{children}</View>
       )}
+      {overlay}
     </SafeAreaView>
   );
 }

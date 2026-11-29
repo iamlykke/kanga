@@ -116,15 +116,18 @@ export function roundToHundred(amounts: readonly number[]): number[] {
   return result;
 }
 
-export interface DaySection {
+export interface DaySection<T = MonthExpense> {
   date: IsoDate;
   label: DayLabel;
-  data: MonthExpense[];
+  data: T[];
 }
 
 /** Rows (already newest first) grouped into day sections, keeping their order. */
-export function groupByDay(rows: readonly MonthExpense[], todayDate: IsoDate): DaySection[] {
-  const sections: DaySection[] = [];
+export function groupByDay<T extends { date: IsoDate }>(
+  rows: readonly T[],
+  todayDate: IsoDate,
+): DaySection<T>[] {
+  const sections: DaySection<T>[] = [];
   for (const row of rows) {
     const last = sections.at(-1);
     if (last && last.date === row.date) last.data.push(row);

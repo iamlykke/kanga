@@ -23,6 +23,14 @@ describe('walletBalance', () => {
       ]),
     ).toBe(58350));
 
+  it('subtracts money sent away and adds money received by transfer', () =>
+    expect(
+      walletBalance(1000, [
+        { walletId: 'w', kind: 'transfer_out', total: 300 },
+        { walletId: 'w', kind: 'transfer_in', total: 50 },
+      ]),
+    ).toBe(750));
+
   it('can go negative', () =>
     expect(walletBalance(100, [{ walletId: 'w', kind: 'expense', total: 300 }])).toBe(-200));
 });

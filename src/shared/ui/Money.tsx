@@ -10,18 +10,21 @@ interface MoneyProps {
   currency: CurrencyCode;
   /** `amount` for card balances, `body` for list rows. */
   size?: 'amount' | 'body';
+  /** «+» for money coming in, «−» for a negative correction; nothing for spending. */
+  sign?: '+' | '−';
 }
 
 /** An amount in its own currency, with the currency set smaller and muted: «58 350 RSD». */
-export function Money({ amountMinor, currency, size = 'amount' }: MoneyProps) {
+export function Money({ amountMinor, currency, size = 'amount', sign }: MoneyProps) {
   const parts = formatMoneyParts(amountMinor, currency);
   return (
     <AppText
       variant={size}
       weight="medium"
       numberOfLines={1}
-      accessibilityLabel={formatMoney(amountMinor, currency)}
+      accessibilityLabel={`${sign ?? ''}${formatMoney(amountMinor, currency)}`}
     >
+      {sign}
       {parts.map((part, i) => (
         <Text key={i}>
           {i > 0 ? ' ' : ''}

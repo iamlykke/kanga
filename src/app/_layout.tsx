@@ -115,6 +115,11 @@ function RootStack() {
       <Stack.Screen name="expense/[id]" options={{ ...modal, title: t('screens.expenseEdit') }} />
       <Stack.Screen name="wallet/new" options={{ ...modal, title: t('screens.walletNew') }} />
       <Stack.Screen name="wallet/[id]" options={{ ...modal, title: t('screens.walletDetail') }} />
+      <Stack.Screen
+        name="wallet/edit/[id]"
+        options={{ ...modal, title: t('screens.walletEdit') }}
+      />
+      <Stack.Screen name="transfer/new" options={{ ...modal, title: t('screens.transferNew') }} />
       <Stack.Screen name="recurring/new" options={{ ...modal, title: t('screens.recurringNew') }} />
       <Stack.Screen
         name="recurring/[id]"

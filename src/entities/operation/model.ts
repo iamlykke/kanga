@@ -9,7 +9,8 @@ import { isoDateSchema } from '@/shared/lib/zod';
 /**
  * A wallet operation as the app sees it (data-model.md: Operation.kind, Operation.amountMinor,
  * Operation.note). The table stores all kinds in one shape; this union makes the rules explicit:
- * only expenses have a category and a note. Currency is always the wallet's.
+ * only expenses have a category and a note, only transfer halves have a transfer id. Currency is
+ * always the wallet's.
  */
 interface OperationBase {
   id: string;
@@ -23,7 +24,8 @@ interface OperationBase {
 export type Operation =
   | (OperationBase & { kind: 'expense'; categoryId: string; note: string | null })
   | (OperationBase & { kind: 'topup' })
-  | (OperationBase & { kind: 'adjustment' });
+  | (OperationBase & { kind: 'adjustment' })
+  | (OperationBase & { kind: 'transfer_out' | 'transfer_in'; transferId: string });
 
 export function toOperation(row: OperationRow): Operation {
   const base: OperationBase = {
@@ -42,6 +44,10 @@ export function toOperation(row: OperationRow): Operation {
       return { ...base, kind: 'topup' };
     case 'adjustment':
       return { ...base, kind: 'adjustment' };
+    case 'transfer_out':
+    case 'transfer_in':
+      if (row.transferId === null) throw new Error(`Transfer half ${row.id} has no transfer id`);
+      return { ...base, kind: row.kind, transferId: row.transferId };
   }
 }
 

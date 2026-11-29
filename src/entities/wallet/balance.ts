@@ -11,15 +11,17 @@ export interface KindTotal {
 
 /**
  * A wallet's balance is derived, never stored (research.md §4):
- * starting amount + top-ups + corrections − expenses.
+ * starting amount + top-ups + corrections + transfers in − expenses − transfers out.
  */
 export function walletBalance(initialMinor: number, totals: readonly KindTotal[]): number {
   return totals.reduce((balance, { kind, total }) => {
     switch (kind) {
       case 'expense':
+      case 'transfer_out':
         return balance - total;
       case 'topup':
       case 'adjustment':
+      case 'transfer_in':
         return balance + total;
     }
   }, initialMinor);
