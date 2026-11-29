@@ -44,7 +44,10 @@ export function AmountInput({
         onChangeText={onChangeText}
         keyboardType="decimal-pad"
         placeholder="0"
-        placeholderTextColor={theme.colors.textMuted}
+        // The hero placeholder is pale so it never reads as an entered «0».
+        placeholderTextColor={hero ? theme.colors.borderStrong : theme.colors.textMuted}
+        // A caret drawn through 48 pt digits looks broken; the underline marks the field.
+        caretHidden={hero}
         selectionColor={theme.colors.accent}
         autoFocus={autoFocus}
         accessibilityLabel={accessibilityLabel}

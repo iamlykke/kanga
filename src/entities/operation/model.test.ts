@@ -33,7 +33,7 @@ describe('expenseFormSchema', () => {
 
   it.each([
     ['a zero amount', { amount: '0' }, 'errors.amountPositive'],
-    ['an empty amount', { amount: '' }, 'errors.amountInvalid'],
+    ['an empty amount', { amount: '' }, 'errors.amountRequired'],
     ['cents in dinars', { amount: '10,5' }, 'errors.amountInvalid'],
     ['no category', { categoryId: '' }, 'errors.categoryRequired'],
     ['no wallet', { walletId: '' }, 'errors.walletRequired'],

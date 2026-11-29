@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { seedCategoriesIfEmpty } from '@/entities/category/repo';
 import { refreshRatesIfStale } from '@/entities/rates/fetchRates';
@@ -73,10 +74,12 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <ThemeProvider>
-      <StatusBar style="dark" />
-      <RootStack />
-    </ThemeProvider>
+    <KeyboardProvider>
+      <ThemeProvider>
+        <StatusBar style="dark" />
+        <RootStack />
+      </ThemeProvider>
+    </KeyboardProvider>
   );
 }
 

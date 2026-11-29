@@ -43,6 +43,7 @@ export const ru = {
   errors: {
     nameRequired: 'Введите название',
     nameTooLong: 'Не длиннее 40 символов',
+    amountRequired: 'Введите сумму',
     amountInvalid: 'Введите сумму, например 1 200',
     amountPositive: 'Сумма должна быть больше нуля',
     walletRequired: 'Выберите кошелёк',

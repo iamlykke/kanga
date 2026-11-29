@@ -62,6 +62,10 @@ export function expenseFormSchema(currencyOf: (walletId: string) => CurrencyCode
     .superRefine((value, ctx) => {
       const currency = currencyOf(value.walletId);
       if (!currency) return; // reported by walletId
+      if (value.amount.trim() === '') {
+        ctx.addIssue({ code: 'custom', path: ['amount'], message: 'errors.amountRequired' });
+        return;
+      }
       const minor = parseAmountInput(value.amount, currency);
       if (minor === null) {
         ctx.addIssue({ code: 'custom', path: ['amount'], message: 'errors.amountInvalid' });

@@ -45,6 +45,7 @@ export function AmountPromptSheet({
   };
 
   const submit = () => {
+    if (text.trim() === '') return setError('errors.amountRequired');
     const minor = parseAmountInput(text, currency);
     if (minor === null) return setError('errors.amountInvalid');
     if (minor === 0 && !allowZero) return setError('errors.amountPositive');
