@@ -28,6 +28,12 @@ describe('light theme contrast (constitution, Principle VII: 4.5:1)', () => {
     ['text on accent', c.onAccent, c.accent],
     ['muted text on accent', c.onAccentMuted, c.accent],
     ['accent text on its tint', c.accent, c.accentTint],
+    ['accent text on the screen', c.accent, c.background],
+    ['danger text on the screen', c.danger, c.background],
+    ['danger text pressed', c.danger, c.dangerTint],
+    ['text on danger', c.onAccent, c.danger],
+    ['success text on its tint', c.success, c.successTint],
+    ['success text pressed', c.success, c.successTintPressed],
   ])('%s', (_, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

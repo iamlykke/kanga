@@ -100,7 +100,7 @@ function ConfirmDialog({
                 <>
                   <Button
                     label={content.confirmLabel ?? t('common.ok')}
-                    variant={content.destructive ? 'danger' : 'primary'}
+                    variant={content.destructive ? 'destructive' : 'primary'}
                     onPress={act}
                   />
                   <Button label={t('common.cancel')} variant="secondary" onPress={onClose} />

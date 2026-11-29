@@ -55,7 +55,15 @@ export interface Theme {
     onAccent: string;
     /** Secondary text on `accent`, e.g. the label on the total card. */
     onAccentMuted: string;
+    /** Deleting: red text on screens, the fill of «Удалить» in a dialog. */
     danger: string;
+    dangerPressed: string;
+    /** Pressed state of a red text button. */
+    dangerTint: string;
+    /** Good outcomes, like «Вернули» on a debt: green text on a green tint. */
+    success: string;
+    successTint: string;
+    successTintPressed: string;
     /** Dims the screen behind sheets and dialogs. */
     scrim: string;
     user: Record<UserColor, UserColorTokens>;
@@ -97,6 +105,11 @@ export const lightTheme: Theme = {
     onAccent: '#FFFFFF',
     onAccentMuted: '#D4D1F7',
     danger: '#A32D2D',
+    dangerPressed: '#7F1F1F',
+    dangerTint: '#FBE4E4',
+    success: '#1B6B3F',
+    successTint: '#DFF3E7',
+    successTintPressed: '#C8EAD5',
     scrim: 'rgba(44, 44, 42, 0.45)',
     user: {
       violet: { solid: '#534AB7', tint: '#DEDBFB', onTint: '#3C3489' },

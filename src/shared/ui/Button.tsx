@@ -5,11 +5,17 @@ import { makeStyles, useTheme } from '@/shared/theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 
+type Variant = 'primary' | 'secondary' | 'danger' | 'destructive' | 'success';
+
 interface ButtonProps {
   label: string;
   onPress: () => void;
-  /** One primary button per screen; everything else is secondary; `danger` for deleting. */
-  variant?: 'primary' | 'secondary' | 'danger';
+  /**
+   * Only the main action of a view gets a fill: `primary` (accent) or, in a delete dialog,
+   * `destructive` (red). `secondary` and `danger` are text buttons in accent and red, with no
+   * plate behind them. `success` is a green tint for good outcomes like «Вернули».
+   */
+  variant?: Variant;
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
@@ -25,12 +31,19 @@ export function Button({
 }: ButtonProps) {
   const theme = useTheme();
   const styles = useStyles();
-  const isPrimary = variant === 'primary';
-  const contentColor = isPrimary
-    ? theme.colors.onAccent
-    : variant === 'danger'
-      ? theme.colors.danger
-      : theme.colors.accentPressed;
+  const c = theme.colors;
+  const look: Record<Variant, { color: string; rest: object; pressed: object }> = {
+    primary: { color: c.onAccent, rest: styles.primary, pressed: styles.primaryPressed },
+    secondary: { color: c.accent, rest: styles.text, pressed: styles.secondaryPressed },
+    danger: { color: c.danger, rest: styles.text, pressed: styles.dangerPressed },
+    destructive: {
+      color: c.onAccent,
+      rest: styles.destructive,
+      pressed: styles.destructivePressed,
+    },
+    success: { color: c.success, rest: styles.success, pressed: styles.successPressed },
+  };
+  const { color: contentColor, rest, pressed: pressedStyle } = look[variant];
   const inactive = disabled || loading;
 
   return (
@@ -42,8 +55,8 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: loading }}
       style={({ pressed }) => [
         styles.base,
-        isPrimary ? styles.primary : styles.secondary,
-        pressed && (isPrimary ? styles.primaryPressed : styles.secondaryPressed),
+        rest,
+        pressed && pressedStyle,
         inactive && styles.inactive,
       ]}
     >
@@ -78,8 +91,13 @@ const useStyles = makeStyles((t) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
   primary: { backgroundColor: t.colors.accent },
   primaryPressed: { backgroundColor: t.colors.accentPressed },
-  // Darker than the screen so it reads as a button on the gray background and inside white cards.
-  secondary: { backgroundColor: t.colors.surfacePressed },
-  secondaryPressed: { backgroundColor: t.colors.border },
+  // Text buttons: no plate at rest, a tint of their own colour while pressed.
+  text: { backgroundColor: 'transparent' },
+  secondaryPressed: { backgroundColor: t.colors.accentTint },
+  dangerPressed: { backgroundColor: t.colors.dangerTint },
+  destructive: { backgroundColor: t.colors.danger },
+  destructivePressed: { backgroundColor: t.colors.dangerPressed },
+  success: { backgroundColor: t.colors.successTint },
+  successPressed: { backgroundColor: t.colors.successTintPressed },
   inactive: { opacity: 0.5 },
 }));

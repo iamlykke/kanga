@@ -77,7 +77,7 @@ export const DebtCard = memo(function DebtCard({ debt, today, onOpen, onSettle }
       <View style={styles.action}>
         <Button
           label={t(debt.direction === 'i_owe' ? 'debt.settleMine' : 'debt.settleTheirs')}
-          variant="secondary"
+          variant="success"
           icon="check"
           onPress={() => onSettle(debt)}
         />
