@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  Animated,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-  type TextInputInstance,
-} from 'react-native';
+import { Animated, Pressable, Text, TextInput, View, type TextInputInstance } from 'react-native';
 
 import { makeStyles, useTheme } from '@/shared/theme';
 
@@ -157,10 +150,11 @@ const useStyles = makeStyles((t) => ({
     gap: t.spacing.sm,
     minHeight: 60,
     borderRadius: t.radius.md,
-    backgroundColor: t.colors.surfaceMuted,
+    backgroundColor: t.colors.surface,
     paddingHorizontal: t.spacing.lg,
     borderWidth: 1,
-    borderColor: 'transparent',
+    // White with a hairline, so a field reads both on the warm screen and on white sheets.
+    borderColor: t.colors.border,
   },
   fieldText: {
     flex: 1,

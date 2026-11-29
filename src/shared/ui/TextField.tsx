@@ -41,12 +41,13 @@ const useStyles = makeStyles((t) => ({
   input: {
     minHeight: 52,
     borderRadius: t.radius.md,
-    backgroundColor: t.colors.surfaceMuted,
+    backgroundColor: t.colors.surface,
     paddingHorizontal: t.spacing.lg,
     fontSize: t.font.size.bodyLarge,
     color: t.colors.textPrimary,
     borderWidth: 1,
-    borderColor: 'transparent',
+    // White with a hairline, so a field reads both on the warm screen and on white sheets.
+    borderColor: t.colors.border,
   },
   invalid: { borderColor: t.colors.danger },
   wrap: { justifyContent: 'center' },

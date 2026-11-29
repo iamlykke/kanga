@@ -162,11 +162,11 @@ Commit: `feat(categories): custom categories and favorites`.
 
 **Independent Test**: quickstart.md scenario 5
 
-- [ ] T049 [P] [US5] Define the Debt zod schema, the repo (`createDebt`, `updateDebt`, `settleDebt` which deletes the row) and `debtsQuery`, per data-model.md `Debt.direction`, `Debt.person`, `Debt.amountMinor`, `Debt.dueDate` and `Debt.note`, in `src/entities/debt/model.ts`, `src/entities/debt/repo.ts` and `src/entities/debt/queries.ts`
-- [ ] T050 [US5] Implement the pure `splitAndSortDebts(rows, today)` (by direction; overdue first, then by due date, then undated) and `isOverdue`, in `src/entities/debt/sort.ts` with tests in `src/entities/debt/sort.test.ts`
-- [ ] T051 [P] [US5] Build `DebtCard` (no avatar; name and amount on the top row, the note wrapping in full, the due line or «Просрочен с …» with an icon, a full-width «Вернул»/«Вернули» button), then run an unslop pass, in `src/entities/debt/ui/DebtCard.tsx`
-- [ ] T052 [P] [US5] Build `DebtForm` (Segmented «Я должен / Мне должны» switching the label «Кому» / «Кто должен», name, amount with currency chips from `Settings.myCurrencies`, note «За что», optional «Вернуть до»), then run an unslop pass, in `src/entities/debt/ui/DebtForm.tsx`
-- [ ] T053 [US5] Wire the Debts tab (two sections, AddRow «Новый долг», EmptyState) and the create/edit routes, then run an unslop pass, in `src/app/(tabs)/debts.tsx`, `src/app/debt/new.tsx` and `src/app/debt/[id].tsx`
+- [x] T049 [P] [US5] Define the Debt zod schema, the repo (`createDebt`, `updateDebt`, `settleDebt` which deletes the row) and `debtsQuery`, per data-model.md `Debt.direction`, `Debt.person`, `Debt.amountMinor`, `Debt.dueDate` and `Debt.note`, in `src/entities/debt/model.ts`, `src/entities/debt/repo.ts` and `src/entities/debt/queries.ts`
+- [x] T050 [US5] Implement the pure `splitAndSortDebts(rows, today)` (by direction; overdue first, then by due date, then undated) and `isOverdue`, in `src/entities/debt/sort.ts` with tests in `src/entities/debt/sort.test.ts`
+- [x] T051 [P] [US5] Build `DebtCard` (no avatar; name and amount on the top row, the note wrapping in full, the due line or «Просрочен с …» with an icon, a full-width «Вернул»/«Вернули» button), then run an unslop pass, in `src/entities/debt/ui/DebtCard.tsx`
+- [x] T052 [P] [US5] Build `DebtForm` (Segmented «Я должен / Мне должны» switching the label «Кому» / «Кто должен», name, amount with currency chips from `Settings.myCurrencies`, note «За что», optional «Вернуть до»), then run an unslop pass, in `src/entities/debt/ui/DebtForm.tsx`
+- [x] T053 [US5] Wire the Debts tab (two sections, AddRow «Новый долг», EmptyState) and the create/edit routes, then run an unslop pass, in `src/app/(tabs)/debts.tsx`, `src/app/debt/new.tsx` and `src/app/debt/[id].tsx`
 
 **Checkpoint**: quickstart scenario 5 passes.
 Commit: `feat(debts): debts in both directions`.
