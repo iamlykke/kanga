@@ -128,7 +128,7 @@ const useStyles = makeStyles((t) => ({
     borderBottomWidth: 1,
     borderBottomColor: t.colors.surfaceMuted,
   },
-  rowPressed: { backgroundColor: t.colors.surfaceMuted },
+  rowPressed: { backgroundColor: t.colors.surfacePressed },
   code: { width: 48, fontVariant: ['tabular-nums'] },
   name: { flex: 1 },
   empty: { textAlign: 'center', paddingVertical: t.spacing.xl },

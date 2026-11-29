@@ -95,7 +95,7 @@ const useStyles = makeStyles((t) => ({
     minHeight: 56,
     paddingHorizontal: t.spacing.lg,
   },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
+  pressed: { backgroundColor: t.colors.surfacePressed },
   label: { flex: 1 },
   value: { flexShrink: 1, maxWidth: '45%' },
 }));

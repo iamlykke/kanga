@@ -33,6 +33,11 @@ export interface Theme {
     surface: string;
     /** Inputs, segmented controls and rows that sit on a card. */
     surfaceMuted: string;
+    /**
+     * Pressed state of anything white (cards, rows, chips). A step darker than `background`, so a
+     * pressed row never takes the screen colour and seems to vanish.
+     */
+    surfacePressed: string;
     textPrimary: string;
     textSecondary: string;
     textMuted: string;
@@ -74,6 +79,7 @@ export const lightTheme: Theme = {
     background: '#F1EFE8',
     surface: '#FFFFFF',
     surfaceMuted: '#F1EFE8',
+    surfacePressed: '#E6E2D7',
     textPrimary: '#2C2C2A',
     textSecondary: '#5F5E5A',
     textMuted: '#6B6A65',

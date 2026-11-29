@@ -58,5 +58,5 @@ const useStyles = makeStyles((t) => ({
     gap: t.spacing.xs + 2,
   },
   selected: { borderColor: t.colors.accent, backgroundColor: t.colors.accentTint },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
+  pressed: { backgroundColor: t.colors.surfacePressed },
 }));

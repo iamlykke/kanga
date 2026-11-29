@@ -36,5 +36,5 @@ const useStyles = makeStyles((t) => ({
     minHeight: 72,
     justifyContent: 'center',
   },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
+  pressed: { backgroundColor: t.colors.surfacePressed },
 }));

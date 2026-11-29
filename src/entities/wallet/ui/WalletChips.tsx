@@ -95,6 +95,6 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.sm,
     paddingHorizontal: t.spacing.sm,
   },
-  sheetRowPressed: { backgroundColor: t.colors.surfaceMuted },
+  sheetRowPressed: { backgroundColor: t.colors.surfacePressed },
   sheetName: { flex: 1 },
 }));

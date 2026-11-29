@@ -77,7 +77,7 @@ const useStyles = makeStyles((t) => ({
   },
   first: { borderTopLeftRadius: t.radius.lg, borderTopRightRadius: t.radius.lg },
   last: { borderBottomLeftRadius: t.radius.lg, borderBottomRightRadius: t.radius.lg },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
+  pressed: { backgroundColor: t.colors.surfacePressed },
   tile: {
     width: 40,
     height: 40,

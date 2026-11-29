@@ -69,7 +69,7 @@ const useStyles = makeStyles((t) => ({
     paddingHorizontal: t.spacing.lg,
     backgroundColor: t.colors.surface,
   },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
+  pressed: { backgroundColor: t.colors.surfacePressed },
   code: { width: 48, fontVariant: ['tabular-nums'] },
   text: { flex: 1, minWidth: 0 },
 }));

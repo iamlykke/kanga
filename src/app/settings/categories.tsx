@@ -127,7 +127,7 @@ const useStyles = makeStyles((t) => ({
     paddingLeft: t.spacing.lg,
     paddingVertical: t.spacing.sm,
   },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
+  pressed: { backgroundColor: t.colors.surfacePressed },
   tile: {
     width: 36,
     height: 36,
