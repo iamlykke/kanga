@@ -129,7 +129,13 @@ export const ru = {
   placeholder: {
     title: 'Экран в работе',
     body: 'Он появится на следующих этапах.',
-    dbReady: 'База готова: категорий — {{count}}',
+  },
+  home: {
+    spentIn: 'Потрачено в {{month}}',
+    percent: '{{value}} %',
+    lessThanPercent: '<1 %',
+    emptyTitle: 'В этом месяце трат пока нет',
+    emptyBody: 'Запишите первую — итог и доли по категориям появятся здесь.',
   },
   startup: {
     errorTitle: 'Не удалось открыть данные',

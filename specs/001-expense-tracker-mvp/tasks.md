@@ -131,10 +131,10 @@ Commit: `feat(expenses): add, edit and delete expenses`.
 
 **Independent Test**: quickstart.md scenario 3
 
-- [ ] T042 [US3] Add `monthExpensesQuery(month)` (expenses joined with wallet currency and category, `date` in the month, newest first) in `src/entities/operation/queries.ts`, and the pure `monthSpent(rows, base, rates)`, `categoryShares(rows, base, rates)` (top 5 plus «Другое», largest-remainder rounding to 100%) and `groupByDay(rows, today)` in `src/entities/operation/aggregate.ts` with tests in `src/entities/operation/aggregate.test.ts`
-- [ ] T043 [P] [US3] Build `CategoryBar` (segmented bar of shares plus a legend with percentages), then run an unslop pass, in `src/entities/category/ui/CategoryBar.tsx`
-- [ ] T044 [P] [US3] Build `ExpenseRow` (category icon tile, note or category name, category subtitle, one amount in its currency; memoized for FlatList), then run an unslop pass, in `src/entities/operation/ui/ExpenseRow.tsx`
-- [ ] T045 [US3] Wire Home: TotalCard «Потрачено в <месяц>», CategoryBar, a SectionList grouped by day, the «+» button and an EmptyState inviting the first expense, then run an unslop pass, in `src/app/(tabs)/index.tsx`
+- [x] T042 [US3] Add `monthExpensesQuery(month)` (expenses joined with wallet currency and category, `date` in the month, newest first) in `src/entities/operation/queries.ts`, and the pure `monthSpent(rows, base, rates)`, `categoryShares(rows, base, rates)` (top 5 plus «Другое», largest-remainder rounding to 100%) and `groupByDay(rows, today)` in `src/entities/operation/aggregate.ts` with tests in `src/entities/operation/aggregate.test.ts`
+- [x] T043 [P] [US3] Build `CategoryBar` (segmented bar of shares plus a legend with percentages), then run an unslop pass, in `src/entities/category/ui/CategoryBar.tsx`
+- [x] T044 [P] [US3] Build `ExpenseRow` (category icon tile, note or category name, category subtitle, one amount in its currency; memoized for FlatList), then run an unslop pass, in `src/entities/operation/ui/ExpenseRow.tsx`
+- [x] T045 [US3] Wire Home: TotalCard «Потрачено в <месяц>», CategoryBar, a SectionList grouped by day, the «+» button and an EmptyState inviting the first expense, then run an unslop pass, in `src/app/(tabs)/index.tsx`
 
 **Checkpoint**: quickstart scenario 3 passes; scrolling 200+ test expenses stays smooth.
 Commit: `feat(home): month total, category shares and expenses by day`.
