@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
 
 import { recurringByIdQuery } from '@/entities/recurring/queries';
 import {
@@ -17,9 +16,11 @@ import { fromMinor } from '@/shared/lib/money';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 export default function RecurringScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, updatedAt } = useLiveQuery(recurringByIdQuery(db, id), [id]);
   if (updatedAt === undefined) return null;
@@ -34,7 +35,7 @@ export default function RecurringScreen() {
   }
 
   const confirmDelete = () =>
-    Alert.alert(t('recurring.deleteTitle', { name: payment.name }), t('recurring.deleteBody'), [
+    alert(t('recurring.deleteTitle', { name: payment.name }), t('recurring.deleteBody'), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -79,6 +80,7 @@ export default function RecurringScreen() {
         icon="delete-outline"
         onPress={confirmDelete}
       />
+      {dialog}
     </Screen>
   );
 }

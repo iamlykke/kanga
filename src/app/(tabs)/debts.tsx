@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 
 import { debtsQuery } from '@/entities/debt/queries';
 import { settleDebt } from '@/entities/debt/repo';
@@ -18,9 +18,11 @@ import { AppText } from '@/shared/ui/AppText';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
 import { TabHeader } from '@/shared/ui/TabHeader';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 export default function DebtsScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const styles = useStyles();
   const { data } = useLiveQuery(debtsQuery(db));
   const { iOwe, owedToMe } = useMemo(() => splitAndSortDebts(data), [data]);
@@ -30,7 +32,7 @@ export default function DebtsScreen() {
   const open = useCallback((id: string) => router.push(`/debt/${id}`), []);
   const settle = useCallback(
     (debt: Debt) =>
-      Alert.alert(
+      alert(
         t('debt.settleTitle'),
         t('debt.settleBody', {
           person: debt.person,
@@ -41,7 +43,7 @@ export default function DebtsScreen() {
           { text: t('debt.settleConfirm'), onPress: () => settleDebt(db, debt.id) },
         ],
       ),
-    [t],
+    [alert, t],
   );
 
   return (
@@ -75,6 +77,7 @@ export default function DebtsScreen() {
           </View>
         </>
       )}
+      {dialog}
     </Screen>
   );
 }

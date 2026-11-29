@@ -8,6 +8,7 @@ export const ru = {
     cancel: 'Отмена',
     delete: 'Удалить',
     close: 'Закрыть',
+    ok: 'Понятно',
     back: 'Назад',
     other: 'Другая',
     more: 'Ещё',

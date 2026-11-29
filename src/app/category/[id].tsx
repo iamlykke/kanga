@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
 
 import { otherCategoryNames } from '@/entities/category/model';
 import { categoriesQuery } from '@/entities/category/queries';
@@ -12,9 +11,11 @@ import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 export default function CategoryScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: categories, updatedAt } = useLiveQuery(categoriesQuery(db));
   if (updatedAt === undefined) return null;
@@ -35,7 +36,7 @@ export default function CategoryScreen() {
       count === 0
         ? t('category.deleteBodyEmpty')
         : t('category.deleteBody', { count, fallback: fallback?.name ?? '' });
-    Alert.alert(t('category.deleteTitle', { name: category.name }), body, [
+    alert(t('category.deleteTitle', { name: category.name }), body, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -74,6 +75,7 @@ export default function CategoryScreen() {
           onPress={confirmDelete}
         />
       )}
+      {dialog}
     </Screen>
   );
 }

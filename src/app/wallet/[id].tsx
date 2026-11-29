@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, SectionList, View } from 'react-native';
+import { Pressable, SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { groupByDay, type DaySection } from '@/entities/operation/aggregate';
@@ -22,10 +22,12 @@ import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
 import { TotalCard } from '@/shared/ui/TotalCard';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 /** A wallet: balance, «Пополнить» / «Изменить баланс», and everything that moved its money. */
 export default function WalletScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const theme = useTheme();
   const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -38,11 +40,11 @@ export default function WalletScreen() {
 
   const confirmDelete = useCallback(
     (title: string, body: string, remove: () => void) =>
-      Alert.alert(title, body, [
+      alert(title, body, [
         { text: t('common.cancel'), style: 'cancel' },
         { text: t('common.delete'), style: 'destructive', onPress: remove },
       ]),
-    [t],
+    [alert, t],
   );
 
   const openRow = useCallback(
@@ -155,6 +157,7 @@ export default function WalletScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       />
+      {dialog}
     </SafeAreaView>
   );
 }

@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router } from 'expo-router';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { canAddFavorite } from '@/entities/category/model';
 import { categoriesQuery } from '@/entities/category/queries';
@@ -14,10 +14,13 @@ import { AddRow } from '@/shared/ui/AddRow';
 import { AppText } from '@/shared/ui/AppText';
 import { Icon } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
+import { PressableSurface } from '@/shared/ui/PressableSurface';
 
 /** All categories with a star for favorites; a row opens the category to rename or delete. */
 export default function CategoriesScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const styles = useStyles();
   const { data: categories } = useLiveQuery(categoriesQuery(db));
   const favoritesFull = !canAddFavorite(categories);
@@ -26,10 +29,10 @@ export default function CategoriesScreen() {
   const toggle = useCallback(
     (category: Category) => {
       if (!setFavorite(db, category.id, !category.isFavorite)) {
-        Alert.alert(t('category.favoritesFullTitle'), t('category.favoritesFullBody'));
+        alert(t('category.favoritesFullTitle'), t('category.favoritesFullBody'));
       }
     },
-    [t],
+    [alert, t],
   );
 
   return (
@@ -49,6 +52,7 @@ export default function CategoriesScreen() {
         ))}
       </View>
       <AddRow label={t('category.new')} onPress={() => router.push('/category/new')} />
+      {dialog}
     </Screen>
   );
 }
@@ -74,11 +78,11 @@ const CategoryRow = memo(function CategoryRow({
 
   return (
     <View style={styles.row}>
-      <Pressable
+      <PressableSurface
         onPress={() => onOpen(category.id)}
         accessibilityRole="button"
         accessibilityLabel={category.name}
-        style={({ pressed }) => [styles.main, pressed && styles.pressed]}
+        style={styles.main}
       >
         <View style={[styles.tile, { backgroundColor: tokens.tint }]}>
           <Icon name={category.icon} size={20} color={tokens.onTint} />
@@ -86,7 +90,7 @@ const CategoryRow = memo(function CategoryRow({
         <AppText variant="body" numberOfLines={1} style={styles.name}>
           {category.name}
         </AppText>
-      </Pressable>
+      </PressableSurface>
       <Pressable
         onPress={() => onToggle(category)}
         accessibilityRole="switch"
@@ -127,7 +131,6 @@ const useStyles = makeStyles((t) => ({
     paddingLeft: t.spacing.lg,
     paddingVertical: t.spacing.sm,
   },
-  pressed: { backgroundColor: t.colors.surfacePressed },
   tile: {
     width: 36,
     height: 36,

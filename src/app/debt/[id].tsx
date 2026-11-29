@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
 
 import { debtQuery } from '@/entities/debt/queries';
 import { debtFieldsFromForm, settleDebt, updateDebt } from '@/entities/debt/repo';
@@ -11,9 +10,11 @@ import { fromMinor } from '@/shared/lib/money';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 export default function DebtScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, updatedAt } = useLiveQuery(debtQuery(db, id), [id]);
   if (updatedAt === undefined) return null;
@@ -28,7 +29,7 @@ export default function DebtScreen() {
   }
 
   const confirmDelete = () =>
-    Alert.alert(t('debt.deleteTitle'), t('debt.deleteBody'), [
+    alert(t('debt.deleteTitle'), t('debt.deleteBody'), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -64,6 +65,7 @@ export default function DebtScreen() {
         icon="delete-outline"
         onPress={confirmDelete}
       />
+      {dialog}
     </Screen>
   );
 }

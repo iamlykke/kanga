@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { makeStyles, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
+import { PressableSurface } from './PressableSurface';
 
 interface SettingsRowProps {
   icon: IconName;
@@ -49,14 +50,14 @@ export function SettingsRow({ icon, label, value, onPress, external = false }: S
     );
   }
   return (
-    <Pressable
+    <PressableSurface
       onPress={onPress}
       accessibilityRole={external ? 'link' : 'button'}
       accessibilityLabel={value ? `${label}: ${value}` : label}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={styles.row}
     >
       {content}
-    </Pressable>
+    </PressableSurface>
   );
 }
 
@@ -95,7 +96,6 @@ const useStyles = makeStyles((t) => ({
     minHeight: 56,
     paddingHorizontal: t.spacing.lg,
   },
-  pressed: { backgroundColor: t.colors.surfacePressed },
   label: { flex: 1 },
   value: { flexShrink: 1, maxWidth: '45%' },
 }));

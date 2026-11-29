@@ -1,6 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
 
 import { useSettings } from '@/entities/settings/store';
 import { softDeleteWallet, updateWallet, walletHasOperations } from '@/entities/wallet/repo';
@@ -10,10 +9,12 @@ import { db } from '@/shared/db/client';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 /** «Настройки кошелька»: name, currency, colour, quick pick, delete. Opened from the wallet's header. */
 export default function WalletSettingsScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { wallets } = useWallets();
   const wallet = wallets.find((w) => w.id === id);
@@ -27,7 +28,7 @@ export default function WalletSettingsScreen() {
   }
 
   const confirmDelete = () =>
-    Alert.alert(t('wallet.deleteTitle', { name: wallet.name }), t('wallet.deleteBody'), [
+    alert(t('wallet.deleteTitle', { name: wallet.name }), t('wallet.deleteBody'), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -74,6 +75,7 @@ export default function WalletSettingsScreen() {
         icon="delete-outline"
         onPress={confirmDelete}
       />
+      {dialog}
     </Screen>
   );
 }

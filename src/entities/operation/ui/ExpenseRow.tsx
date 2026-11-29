@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { formatMoney } from '@/shared/lib/money';
 import { makeStyles, useTheme } from '@/shared/theme';
@@ -8,6 +8,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { Money } from '@/shared/ui/Money';
 
 import type { MonthExpense } from '../aggregate';
+import { PressableSurface } from '@/shared/ui/PressableSurface';
 
 interface ExpenseRowProps {
   expense: MonthExpense;
@@ -34,18 +35,13 @@ export const ExpenseRow = memo(function ExpenseRow({
   const amount = formatMoney(expense.amountMinor, expense.currency);
 
   return (
-    <Pressable
+    <PressableSurface
       onPress={() => onPress(expense.id)}
       accessibilityRole="button"
       accessibilityLabel={
         expense.note ? `${expense.note}, ${expense.categoryName}, ${amount}` : `${title}, ${amount}`
       }
-      style={({ pressed }) => [
-        styles.row,
-        isFirst && styles.first,
-        isLast && styles.last,
-        pressed && styles.pressed,
-      ]}
+      style={[styles.row, isFirst && styles.first, isLast && styles.last]}
     >
       <View style={[styles.tile, { backgroundColor: tokens.tint }]}>
         <Icon name={expense.categoryIcon} size={20} color={tokens.onTint} />
@@ -61,7 +57,7 @@ export const ExpenseRow = memo(function ExpenseRow({
         ) : null}
       </View>
       <Money amountMinor={expense.amountMinor} currency={expense.currency} size="body" />
-    </Pressable>
+    </PressableSurface>
   );
 });
 
@@ -77,7 +73,6 @@ const useStyles = makeStyles((t) => ({
   },
   first: { borderTopLeftRadius: t.radius.lg, borderTopRightRadius: t.radius.lg },
   last: { borderBottomLeftRadius: t.radius.lg, borderBottomRightRadius: t.radius.lg },
-  pressed: { backgroundColor: t.colors.surfacePressed },
   tile: {
     width: 40,
     height: 40,

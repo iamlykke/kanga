@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { makeStyles, useTheme } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
@@ -8,6 +8,7 @@ import { Icon, type IconName } from '@/shared/ui/Icon';
 import { Money } from '@/shared/ui/Money';
 
 import type { WalletHistoryRow } from '../queries';
+import { PressableSurface } from '@/shared/ui/PressableSurface';
 
 interface HistoryRowProps {
   row: WalletHistoryRow;
@@ -89,15 +90,10 @@ export const HistoryRow = memo(function HistoryRow({
   })();
 
   return (
-    <Pressable
+    <PressableSurface
       onPress={() => onPress(row)}
       accessibilityRole="button"
-      style={({ pressed }) => [
-        styles.row,
-        isFirst && styles.first,
-        isLast && styles.last,
-        pressed && styles.pressed,
-      ]}
+      style={[styles.row, isFirst && styles.first, isLast && styles.last]}
     >
       <View style={[styles.tile, { backgroundColor: look.tint }]}>
         <Icon name={look.icon} size={20} color={look.onTint} />
@@ -118,7 +114,7 @@ export const HistoryRow = memo(function HistoryRow({
         size="body"
         sign={look.sign}
       />
-    </Pressable>
+    </PressableSurface>
   );
 });
 
@@ -134,7 +130,6 @@ const useStyles = makeStyles((t) => ({
   },
   first: { borderTopLeftRadius: t.radius.lg, borderTopRightRadius: t.radius.lg },
   last: { borderBottomLeftRadius: t.radius.lg, borderBottomRightRadius: t.radius.lg },
-  pressed: { backgroundColor: t.colors.surfacePressed },
   tile: {
     width: 40,
     height: 40,

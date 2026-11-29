@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'react-native';
 
 import { categoriesQuery } from '@/entities/category/queries';
 import { expenseQuery } from '@/entities/operation/queries';
@@ -13,9 +12,11 @@ import { fromMinor } from '@/shared/lib/money';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
+import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 export default function EditExpenseScreen() {
   const { t } = useTranslation();
+  const { alert, dialog } = useConfirm();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: rows, updatedAt } = useLiveQuery(expenseQuery(db, id), [id]);
   const { data: allWallets } = useLiveQuery(allWalletsQuery(db));
@@ -39,7 +40,7 @@ export default function EditExpenseScreen() {
   );
 
   const confirmDelete = () =>
-    Alert.alert(t('expense.deleteTitle'), t('expense.deleteBody'), [
+    alert(t('expense.deleteTitle'), t('expense.deleteBody'), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -80,6 +81,7 @@ export default function EditExpenseScreen() {
         icon="delete-outline"
         onPress={confirmDelete}
       />
+      {dialog}
     </Screen>
   );
 }

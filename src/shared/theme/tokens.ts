@@ -38,6 +38,11 @@ export interface Theme {
      * pressed row never takes the screen colour and seems to vanish.
      */
     surfacePressed: string;
+    /**
+     * Pressed white list rows and cards. Lighter than the grey icon tiles (`user.gray.tint`), so a
+     * grey tile doesn't melt into a pressed row.
+     */
+    rowPressed: string;
     textPrimary: string;
     textSecondary: string;
     textMuted: string;
@@ -80,6 +85,7 @@ export const lightTheme: Theme = {
     surface: '#FFFFFF',
     surfaceMuted: '#EFEFF4',
     surfacePressed: '#E3E3EA',
+    rowPressed: '#F1F1F5',
     textPrimary: '#2C2C2A',
     textSecondary: '#5F5E5A',
     textMuted: '#6B6A65',

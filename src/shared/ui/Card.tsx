@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { makeStyles } from '@/shared/theme';
+import { PressableSurface } from './PressableSurface';
 
 interface CardProps {
   children: ReactNode;
@@ -16,14 +17,14 @@ export function Card({ children, onPress, accessibilityLabel, style }: CardProps
   if (!onPress) return <View style={[styles.card, style]}>{children}</View>;
 
   return (
-    <Pressable
+    <PressableSurface
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}
+      style={[styles.card, style]}
     >
       {children}
-    </Pressable>
+    </PressableSurface>
   );
 }
 
@@ -36,5 +37,4 @@ const useStyles = makeStyles((t) => ({
     minHeight: 72,
     justifyContent: 'center',
   },
-  pressed: { backgroundColor: t.colors.surfacePressed },
 }));
