@@ -2,7 +2,7 @@ import { count, eq, max } from 'drizzle-orm';
 
 import type { Db } from '@/shared/db/client';
 import { categories, operations, type Category } from '@/shared/db/schema';
-import { i18n } from '@/shared/i18n';
+import { i18n, starterNameIn, SUPPORTED_LANGUAGES, type Language } from '@/shared/i18n';
 import { newId } from '@/shared/lib/id';
 
 import { canAddFavorite, type CategoryFormValues } from './model';
@@ -28,6 +28,27 @@ export async function seedCategoriesIfEmpty(db: Db): Promise<void> {
       sortOrder: index,
     })),
   );
+}
+
+/**
+ * After a language switch: starter categories still named as we seeded them, in any language,
+ * get their name in the new one. A category the user renamed keeps the name they gave it.
+ */
+export function relocalizeStarterCategories(db: Db, language: Language): void {
+  db.transaction((tx) => {
+    for (const starter of STARTER_CATEGORIES) {
+      const ours = SUPPORTED_LANGUAGES.map((lang) => starterNameIn(lang, starter.id));
+      const target = starterNameIn(language, starter.id);
+      const row = tx
+        .select({ name: categories.name })
+        .from(categories)
+        .where(eq(categories.id, starter.id))
+        .get();
+      if (row && row.name !== target && ours.includes(row.name)) {
+        tx.update(categories).set({ name: target }).where(eq(categories.id, starter.id)).run();
+      }
+    }
+  });
 }
 
 /** Adds a category after the existing ones; it is not a favorite until the user marks it. */

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, View } from 'react-native';
 
 import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
+import type { LanguageChoice } from '@/shared/i18n';
 import { useSettings } from '@/entities/settings/store';
 import {
   getNotificationPermission,
@@ -17,6 +18,8 @@ import { Screen } from '@/shared/ui/Screen';
 import { Segmented } from '@/shared/ui/Segmented';
 import { SettingsGroup, SettingsRow } from '@/shared/ui/SettingsRow';
 
+const LANGUAGE_CHOICES: readonly LanguageChoice[] = ['system', 'ru', 'en'];
+
 /** ExchangeRate-API's free endpoint asks for this attribution link. */
 const RATES_URL = 'https://www.exchangerate-api.com';
 
@@ -27,6 +30,8 @@ export default function SettingsScreen() {
   const myCurrencies = useSettings((s) => s.myCurrencies);
   const remindDays = useSettings((s) => s.defaultRemindDaysBefore);
   const setRemindDays = useSettings((s) => s.setDefaultRemindDaysBefore);
+  const language = useSettings((s) => s.language);
+  const setLanguage = useSettings((s) => s.setLanguage);
   const [permission, setPermission] = useState<NotificationPermission>('undetermined');
 
   useFocusEffect(
@@ -69,6 +74,19 @@ export default function SettingsScreen() {
 
       <SettingsGroup title={t('settings.groupLook')}>
         <AccentRow />
+        <View style={styles.inline}>
+          <SettingsRow icon="translate" label={t('settings.language')} />
+          <View style={styles.segmented}>
+            <Segmented
+              options={LANGUAGE_CHOICES.map((choice) => ({
+                value: choice,
+                label: t(`settings.languages.${choice}`),
+              }))}
+              value={language}
+              onChange={setLanguage}
+            />
+          </View>
+        </View>
       </SettingsGroup>
 
       <SettingsGroup title={t('settings.groupReminders')}>
@@ -113,7 +131,7 @@ export default function SettingsScreen() {
   );
 }
 
-/** «Цвет акцента»: one swatch per accent; the whole app recolours as soon as one is tapped. */
+/** «Акцентный цвет»: one swatch per accent; the whole app recolours as soon as one is tapped. */
 function AccentRow() {
   const { t } = useTranslation();
   const theme = useTheme();

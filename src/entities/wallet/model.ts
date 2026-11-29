@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { parseAmountInput } from '@/shared/lib/money';
+import { formatDecimalInput, parseAmountInput } from '@/shared/lib/money';
 import { currencyCodeSchema } from '@/shared/lib/zod';
 import { USER_COLORS, type UserColor } from '@/shared/theme/tokens';
 
@@ -50,5 +50,5 @@ export function parseFeeBp(text: string): number | null {
 
 /** 150 → «1,5»; 0 → empty, so the field shows its «0» placeholder. */
 export function formatFeeInput(bp: number): string {
-  return bp === 0 ? '' : String(bp / 100).replace('.', ',');
+  return bp === 0 ? '' : formatDecimalInput(bp / 100);
 }

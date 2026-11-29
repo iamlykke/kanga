@@ -70,7 +70,9 @@ export function Button({
             weight="medium"
             numberOfLines={1}
             adjustsFontSizeToFit
-            style={{ color: contentColor }}
+            // With adjustsFontSizeToFit, Android can give the text a wider box than its glyphs
+            // and draw them at its left edge; centring inside the box keeps the label centred.
+            style={[styles.label, { color: contentColor }]}
           >
             {label}
           </AppText>
@@ -89,6 +91,7 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
+  label: { textAlign: 'center', flexShrink: 1 },
   primary: { backgroundColor: t.colors.accent },
   primaryPressed: { backgroundColor: t.colors.accentPressed },
   // Text buttons: no plate at rest, a tint of their own colour while pressed.

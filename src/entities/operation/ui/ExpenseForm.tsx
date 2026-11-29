@@ -10,6 +10,7 @@ import type { Category, Wallet } from '@/shared/db/schema';
 import { errorText } from '@/shared/i18n';
 import type { Rates } from '@/shared/lib/convert';
 import type { CurrencyCode } from '@/shared/lib/currency';
+import { formatDecimalInput } from '@/shared/lib/money';
 import { makeStyles } from '@/shared/theme';
 import { AmountInput } from '@/shared/ui/AmountInput';
 import { AppText } from '@/shared/ui/AppText';
@@ -239,5 +240,5 @@ const useStyles = makeStyles((t) => ({
 
 /** 100 basis points → «1», 150 → «1,5». */
 function formatFee(bp: number): string {
-  return String(bp / 100).replace('.', ',');
+  return formatDecimalInput(bp / 100);
 }

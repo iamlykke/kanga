@@ -1,4 +1,5 @@
-import '@/shared/i18n';
+// First, so translations are ready before any module reads them.
+import { applyLanguage, resolveLanguage } from '@/shared/i18n';
 
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack } from 'expo-router';
@@ -9,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
-import { seedCategoriesIfEmpty } from '@/entities/category/repo';
+import { relocalizeStarterCategories, seedCategoriesIfEmpty } from '@/entities/category/repo';
 import { syncRecurring } from '@/entities/recurring/schedule';
 import { refreshRatesIfStale } from '@/entities/rates/fetchRates';
 import { useRates } from '@/entities/rates/store';
@@ -27,6 +28,24 @@ configureNotifications();
 const PERSISTED_STORES = [useSettings, useRates] as const;
 
 /**
+ * Applies the language from settings: once they load (before any screen renders) and whenever
+ * the user picks another one. Untouched starter categories follow the language.
+ */
+function syncLanguage() {
+  const language = resolveLanguage(useSettings.getState().language);
+  applyLanguage(language);
+  relocalizeStarterCategories(db, language);
+}
+useSettings.persist.onFinishHydration(() =>
+  applyLanguage(resolveLanguage(useSettings.getState().language)),
+);
+if (useSettings.persist.hasHydrated())
+  applyLanguage(resolveLanguage(useSettings.getState().language));
+useSettings.subscribe((state, prev) => {
+  if (state.language !== prev.language) syncLanguage();
+});
+
+/**
  * Keeps the splash screen up until the database is migrated, starter categories are seeded and
  * settings are loaded, so no screen ever reads half-ready data (plan.md, startup gate).
  */
@@ -37,11 +56,13 @@ function useAppReady(): { ready: boolean; error: Error | undefined } {
   const [seedError, setSeedError] = useState<Error>();
 
   useEffect(() => {
-    if (!migration.success) return;
+    // Settings first: starter categories are seeded in the user's language.
+    if (!migration.success || !hydrated) return;
     seedCategoriesIfEmpty(db)
+      .then(() => relocalizeStarterCategories(db, resolveLanguage(useSettings.getState().language)))
       .then(() => setSeeded(true))
       .catch((e: unknown) => setSeedError(e instanceof Error ? e : new Error(String(e))));
-  }, [migration.success]);
+  }, [migration.success, hydrated]);
 
   return { ready: seeded && hydrated, error: migration.error ?? seedError };
 }
@@ -68,6 +89,8 @@ function useForegroundRefresh(enabled: boolean) {
 export default function RootLayout() {
   const { ready, error } = useAppReady();
   const accent = useSettings((s) => s.accent);
+  const { i18n } = useTranslation();
+  const language = i18n.language;
   useForegroundRefresh(ready);
 
   useEffect(() => {
@@ -88,7 +111,8 @@ export default function RootLayout() {
     <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
       <ThemeProvider accent={accent}>
         <StatusBar style="dark" />
-        <RootStack />
+        {/* A new language remounts the screens, so memoised rows and money re-render too. */}
+        <RootStack key={language} />
       </ThemeProvider>
     </KeyboardProvider>
   );

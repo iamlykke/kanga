@@ -87,7 +87,7 @@ export interface Theme {
   hitTarget: number;
 }
 
-/** Accent colours the user can pick in settings («Цвет акцента»). */
+/** Accent colours the user can pick in settings («Акцентный цвет»). */
 export type Accent = 'violet' | 'brown';
 export const ACCENTS: readonly Accent[] = ['violet', 'brown'];
 

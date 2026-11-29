@@ -1,10 +1,11 @@
-import { describe, expect, it } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 
 import { asIsoDate } from '@/shared/lib/dates';
 
-import { CURRENCY_CODES } from '@/shared/lib/currency';
+import { asCurrencyCode, CURRENCY_CODES } from '@/shared/lib/currency';
+import { formatAmountInput, formatMoney } from '@/shared/lib/money';
 
-import { currencyName, formatDayMonth, i18n, monthPrepositional } from './index';
+import { applyLanguage, currencyName, formatDayMonth, i18n, monthPrepositional } from './index';
 
 describe('i18n', () => {
   it('formats day and month in the genitive', () =>
@@ -27,4 +28,37 @@ describe('i18n', () => {
     expect(name).not.toBe(`currency.${code}`);
     expect(name.length).toBeGreaterThan(2);
   });
+});
+
+describe('English', () => {
+  beforeAll(() => applyLanguage('en'));
+  afterAll(() => applyLanguage('ru'));
+
+  it('formats day and month', () =>
+    expect(formatDayMonth(asIsoDate('2026-11-28'))).toBe('28 November'));
+
+  it('reads «Spent in November»', () =>
+    expect(i18n.t('home.spentIn', { month: monthPrepositional(asIsoDate('2026-11-05')) })).toBe(
+      'Spent in November',
+    ));
+
+  it.each([
+    [1, '1 payment'],
+    [2, '2 payments'],
+    [21, '21 payments'],
+  ])('pluralizes %i', (count, expected) =>
+    expect(i18n.t('plural.payments', { count })).toBe(expected),
+  );
+
+  it.each(CURRENCY_CODES)('has an English name for %s', (code) => {
+    const name = currencyName(code);
+    expect(name).not.toBe(`currency.${code}`);
+    expect(name).toMatch(/^[A-Z]/);
+  });
+
+  it('formats money with English separators', () =>
+    expect(formatMoney(124000, asCurrencyCode('EUR'))).toBe('€1,240'));
+
+  it('uses a decimal point in prefilled amounts', () =>
+    expect(formatAmountInput(9950, asCurrencyCode('EUR'))).toBe('99.5'));
 });

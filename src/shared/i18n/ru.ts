@@ -235,8 +235,10 @@ export const ru = {
     groupReminders: 'Напоминания',
     groupAbout: 'О приложении',
     groupLook: 'Оформление',
-    accent: 'Цвет акцента',
+    accent: 'Акцентный цвет',
     accents: { violet: 'Фиолетовый', brown: 'Коричневый' },
+    language: 'Язык',
+    languages: { system: 'Как в системе', ru: 'Русский', en: 'English' },
     defaultRemind: 'Напоминать о платежах',
     notifications: 'Уведомления',
     notificationsOn: 'Включены',
@@ -375,3 +377,18 @@ export const ru = {
 } as const;
 
 export type Resources = typeof ru;
+
+type FewOrMany = `${string}_few` | `${string}_many`;
+
+/**
+ * Shape every other language must match: the same keys with any strings. Russian-only plural
+ * forms (_few, _many) are optional, since most languages need just _one and _other.
+ */
+export type LocaleResources = {
+  [K in keyof Resources as K extends FewOrMany ? never : K]: Widen<Resources[K]>;
+};
+type Widen<T> = T extends string
+  ? string
+  : { [K in keyof T as K extends FewOrMany ? never : K]: Widen<T[K]> } & {
+      [K in keyof T as K extends FewOrMany ? K : never]?: string;
+    };

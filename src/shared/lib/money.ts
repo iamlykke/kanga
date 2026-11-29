@@ -1,4 +1,5 @@
 import type { CurrencyCode } from './currency';
+import { appLocale } from './locale';
 
 /**
  * Money is stored as an integer number of minor units (cents, kopecks) to avoid float drift.
@@ -30,9 +31,15 @@ export function fromMinor(amountMinor: number, currency: CurrencyCode): number {
   return amountMinor / 10 ** minorDigits(currency);
 }
 
-/** Minor units as text for an amount field, with a decimal comma: 9950 EUR → "99,5". */
+/** A number as text for an input, with the language's decimal mark: 1.5 → "1,5" / "1.5". */
+export function formatDecimalInput(value: number, locale = appLocale()): string {
+  const text = String(value);
+  return locale.startsWith('ru') ? text.replace('.', ',') : text;
+}
+
+/** Minor units as text for an amount field: 9950 EUR → "99,5" or "99.5". Parsing reads either. */
 export function formatAmountInput(amountMinor: number, currency: CurrencyCode): string {
-  return String(fromMinor(amountMinor, currency)).replace('.', ',');
+  return formatDecimalInput(fromMinor(amountMinor, currency));
 }
 
 /**
@@ -73,7 +80,11 @@ function formatter(currency: CurrencyCode, fractionDigits: number, locale: strin
  * Formats minor units for display: "1 200 RSD", "12,99 €", "15 €".
  * Whole amounts drop the ",00" so cards stay calm.
  */
-export function formatMoney(amountMinor: number, currency: CurrencyCode, locale = 'ru-RU'): string {
+export function formatMoney(
+  amountMinor: number,
+  currency: CurrencyCode,
+  locale = appLocale(),
+): string {
   const digits = minorDigits(currency);
   const isWhole = amountMinor % 10 ** digits === 0;
   return formatter(currency, isWhole ? 0 : digits, locale).format(fromMinor(amountMinor, currency));
@@ -91,7 +102,7 @@ export interface MoneyPart {
 export function formatMoneyParts(
   amountMinor: number,
   currency: CurrencyCode,
-  locale = 'ru-RU',
+  locale = appLocale(),
 ): MoneyPart[] {
   const digits = minorDigits(currency);
   const isWhole = amountMinor % 10 ** digits === 0;
