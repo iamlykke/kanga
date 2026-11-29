@@ -1,5 +1,12 @@
-import { useRef } from 'react';
-import { Pressable, TextInput, type TextInputInstance } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+  type TextInputInstance,
+} from 'react-native';
 
 import { makeStyles, useTheme } from '@/shared/theme';
 
@@ -29,56 +36,120 @@ export function AmountInput({
   const theme = useTheme();
   const styles = useStyles();
   const input = useRef<TextInputInstance>(null);
+  const [focused, setFocused] = useState(false);
+  const [blink] = useState(() => new Animated.Value(1));
   const hero = size === 'hero';
+  const showCaret = hero && focused;
 
+  useEffect(() => {
+    if (!showCaret) return;
+    blink.setValue(1);
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(blink, { toValue: 0, duration: 0, delay: 530, useNativeDriver: true }),
+        Animated.timing(blink, { toValue: 1, duration: 0, delay: 530, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+    // Restart on each keystroke so the caret stays solid while typing, like a native one.
+  }, [showCaret, blink, value]);
+
+  if (!hero) {
+    return (
+      <Pressable
+        onPress={() => input.current?.focus()}
+        style={[styles.field, invalid && styles.invalid]}
+        accessible={false}
+      >
+        <TextInput
+          ref={input}
+          value={value}
+          onChangeText={onChangeText}
+          keyboardType="decimal-pad"
+          placeholder="0"
+          placeholderTextColor={theme.colors.textMuted}
+          selectionColor={theme.colors.accent}
+          autoFocus={autoFocus}
+          accessibilityLabel={accessibilityLabel}
+          style={styles.fieldText}
+        />
+        <AppText variant="bodyLarge" tone="muted">
+          {currency}
+        </AppText>
+      </Pressable>
+    );
+  }
+
+  // Hero: the native caret on Android spans the whole 48 pt line box and can't be resized,
+  // so the real TextInput is an invisible layer that only takes keystrokes, and the amount,
+  // caret and currency are drawn as one baseline-aligned row.
   return (
-    // Tapping anywhere on the field focuses the input, including on the currency label.
-    <Pressable
-      onPress={() => input.current?.focus()}
-      style={[hero ? styles.hero : styles.field, invalid && styles.invalid]}
-      accessible={false}
-    >
+    <View style={[styles.hero, invalid && styles.invalid]}>
+      <View style={styles.heroRow} importantForAccessibility="no-hide-descendants">
+        {/* A zero-width space keeps the line height and baseline while the field is empty. */}
+        <Text style={styles.heroText}>{value || '​'}</Text>
+        {/* A childless view's baseline is its bottom edge, so it stands on the digits' baseline. */}
+        <Animated.View style={[styles.caret, { opacity: showCaret ? blink : 0 }]} />
+        <AppText variant="title" tone="muted" style={styles.heroCurrency}>
+          {currency}
+        </AppText>
+      </View>
       <TextInput
         ref={input}
         value={value}
         onChangeText={onChangeText}
         keyboardType="decimal-pad"
-        placeholder="0"
-        // The hero placeholder is pale so it never reads as an entered «0».
-        placeholderTextColor={hero ? theme.colors.borderStrong : theme.colors.textMuted}
-        // A caret drawn through 48 pt digits looks broken; the underline marks the field.
-        caretHidden={hero}
-        selectionColor={theme.colors.accent}
+        caretHidden
+        contextMenuHidden
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         autoFocus={autoFocus}
         accessibilityLabel={accessibilityLabel}
-        style={hero ? styles.heroText : styles.fieldText}
+        style={styles.hiddenInput}
       />
-      <AppText variant={hero ? 'title' : 'bodyLarge'} tone="muted">
-        {currency}
-      </AppText>
-    </Pressable>
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   hero: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'center',
-    gap: t.spacing.sm,
+    alignSelf: 'center',
+    minWidth: 160,
     paddingVertical: t.spacing.sm,
     borderBottomWidth: 2,
     borderBottomColor: t.colors.accent,
-    alignSelf: 'center',
-    minWidth: 160,
+  },
+  heroRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'center',
   },
   heroText: {
     fontSize: 48,
     fontWeight: t.font.weight.semibold,
     color: t.colors.textPrimary,
     fontVariant: ['tabular-nums'],
-    padding: 0,
-    textAlign: 'center',
+  },
+  caret: {
+    // About the digit height of a 48 pt font, dipping slightly below the baseline.
+    width: 2,
+    height: 38,
+    marginLeft: 2,
+    borderRadius: 1,
+    transform: [{ translateY: 3 }],
+    backgroundColor: t.colors.accent,
+  },
+  heroCurrency: { marginLeft: t.spacing.sm },
+  // Covers the whole field so any tap focuses it; opacity 0 still takes focus and input.
+  hiddenInput: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    opacity: 0,
+    color: 'transparent',
   },
   field: {
     flexDirection: 'row',

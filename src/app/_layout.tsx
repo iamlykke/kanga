@@ -74,7 +74,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <KeyboardProvider>
+    <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
       <ThemeProvider>
         <StatusBar style="dark" />
         <RootStack />
