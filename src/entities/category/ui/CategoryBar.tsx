@@ -45,8 +45,12 @@ export function CategoryBar({ shares }: CategoryBarProps) {
         ))}
       </View>
       <View style={styles.legend}>
-        {items.map((item) => (
-          <View key={item.key} style={styles.legendItem}>
+        {items.map((item, index) => (
+          <View
+            key={item.key}
+            // The gap between the columns is split, so both reach the bar's edges.
+            style={[styles.legendItem, index % 2 === 0 ? styles.leftColumn : styles.rightColumn]}
+          >
             <View style={[styles.dot, { backgroundColor: item.color }]} />
             <AppText variant="footnote" tone="secondary" numberOfLines={1} style={styles.name}>
               {item.name}
@@ -72,13 +76,13 @@ const useStyles = makeStyles((t) => ({
   segment: { flexBasis: 0, minWidth: 4 },
   legend: { flexDirection: 'row', flexWrap: 'wrap', rowGap: t.spacing.sm },
   legendItem: {
-    // Two equal columns; the right padding is the gap between them.
     width: '50%',
-    paddingRight: t.spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     gap: t.spacing.sm,
   },
+  leftColumn: { paddingRight: t.spacing.md },
+  rightColumn: { paddingLeft: t.spacing.md },
   dot: { width: 8, height: 8, borderRadius: 4 },
   name: { flex: 1, minWidth: 0 },
   percent: { fontVariant: ['tabular-nums'] },
