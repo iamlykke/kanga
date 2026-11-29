@@ -147,9 +147,9 @@ Commit: `feat(home): month total, category shares and expenses by day`.
 
 **Independent Test**: quickstart.md scenario 4
 
-- [ ] T046 [US4] Add `createCategory`, `renameCategory`, `toggleFavorite` (max 7, per data-model.md `Category.isFavorite`) and `removeCategory` (in one transaction, reassigns its expenses to the fallback category; blocked for `Category.isFallback`) to the category repo, in `src/entities/category/repo.ts`
-- [ ] T047 [US4] Build the categories settings screen: a list with favorite toggles, create and rename sheets (name per data-model.md `Category.name`, an icon from a fixed set, ColorPicker), and delete with a confirmation, then run an unslop pass, in `src/app/settings/categories.tsx` and `src/entities/category/ui/CategoryForm.tsx`
-- [ ] T048 [US4] Let «Ещё» in CategoryGrid open the full list with «Создать категорию», then run an unslop pass, in `src/entities/category/ui/CategoryGrid.tsx`
+- [x] T046 [US4] Add `createCategory`, `renameCategory`, `toggleFavorite` (max 7, per data-model.md `Category.isFavorite`) and `removeCategory` (in one transaction, reassigns its expenses to the fallback category; blocked for `Category.isFallback`) to the category repo, in `src/entities/category/repo.ts`
+- [x] T047 [US4] Build the categories settings screen: a list with favorite toggles, create and rename sheets (name per data-model.md `Category.name`, an icon from a fixed set, ColorPicker), and delete with a confirmation, then run an unslop pass, in `src/app/settings/categories.tsx` and `src/entities/category/ui/CategoryForm.tsx`
+- [x] T048 [US4] Let «Ещё» in CategoryGrid open the full list with «Создать категорию», then run an unslop pass, in `src/entities/category/ui/CategoryGrid.tsx`
 
 **Checkpoint**: quickstart scenario 4 passes.
 Commit: `feat(categories): custom categories and favorites`.

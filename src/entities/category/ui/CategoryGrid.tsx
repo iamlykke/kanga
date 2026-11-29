@@ -1,4 +1,5 @@
-import { memo, useState } from 'react';
+import { router } from 'expo-router';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -6,6 +7,7 @@ import type { Category } from '@/shared/db/schema';
 import { makeStyles, useTheme } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
+import { AddRow } from '@/shared/ui/AddRow';
 import { Icon, type IconName } from '@/shared/ui/Icon';
 
 import { MAX_FAVORITE_CATEGORIES } from '../starter';
@@ -24,6 +26,25 @@ export function CategoryGrid({ categories, value, onChange }: CategoryGridProps)
   const { t } = useTranslation();
   const styles = useStyles();
   const [allOpen, setAllOpen] = useState(false);
+  // Ids that existed when «Создать категорию» was tapped; the one that appears after it is the
+  // new category, and it gets selected when the user comes back to the form.
+  const idsBeforeCreate = useRef<Set<string> | null>(null);
+
+  useEffect(() => {
+    const before = idsBeforeCreate.current;
+    if (!before) return;
+    const created = categories.find((c) => !before.has(c.id));
+    if (created) {
+      idsBeforeCreate.current = null;
+      onChange(created.id);
+    }
+  }, [categories, onChange]);
+
+  const createCategory = () => {
+    idsBeforeCreate.current = new Set(categories.map((c) => c.id));
+    setAllOpen(false);
+    router.push('/category/new');
+  };
 
   const favorites = categories.filter((c) => c.isFavorite).slice(0, MAX_FAVORITE_CATEGORIES);
   const selected = categories.find((c) => c.id === value);
@@ -69,6 +90,9 @@ export function CategoryGrid({ categories, value, onChange }: CategoryGridProps)
               }}
             />
           ))}
+        </View>
+        <View style={styles.create}>
+          <AddRow label={t('category.create')} onPress={createCategory} />
         </View>
       </BottomSheet>
     </>
@@ -137,5 +161,6 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  create: { marginTop: t.spacing.xl },
   dashed: { borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong },
 }));
