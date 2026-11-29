@@ -2,6 +2,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import type { Db, DbOrTx } from '@/shared/db/client';
 import { operations, wallets, type OperationKind } from '@/shared/db/schema';
+import type { CurrencyCode } from '@/shared/lib/currency';
 import { today, type IsoDate } from '@/shared/lib/dates';
 import { newId } from '@/shared/lib/id';
 
@@ -85,6 +86,14 @@ export interface ExpenseInput {
   amountMinor: number;
   date: IsoDate;
   note: string | null;
+  /** The receipt amount when paid in another currency than the wallet's; null otherwise. */
+  paid?: { amountMinor: number; currency: CurrencyCode } | null;
+}
+
+function paidColumns(input: ExpenseInput) {
+  const paid = input.paid ?? null;
+  if (paid) assertPositive(paid.amountMinor);
+  return { paidAmountMinor: paid?.amountMinor ?? null, paidCurrency: paid?.currency ?? null };
 }
 
 function assertPositive(amountMinor: number) {
@@ -107,6 +116,7 @@ export function addExpense(db: Db, input: ExpenseInput, now: Date = new Date()):
       amountMinor: input.amountMinor,
       date: input.date,
       note: input.note?.trim() || null,
+      ...paidColumns(input),
       createdAt: stamp,
       updatedAt: stamp,
     })
@@ -153,6 +163,7 @@ export function updateExpense(
         amountMinor: input.amountMinor,
         date: input.date,
         note: input.note?.trim() || null,
+        ...paidColumns(input),
         updatedAt: now.toISOString(),
       })
       .where(eq(operations.id, id))

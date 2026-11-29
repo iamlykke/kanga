@@ -32,7 +32,12 @@ export const ExpenseRow = memo(function ExpenseRow({
   const styles = useStyles();
   const tokens = theme.colors.user[expense.categoryColor];
   const title = expense.note ?? expense.categoryName;
-  const amount = formatMoney(expense.amountMinor, expense.currency);
+  // A trip expense shows what the receipt said; the wallet debit is inside the expense.
+  const shown =
+    expense.paidAmountMinor !== null && expense.paidCurrency !== null
+      ? { amountMinor: expense.paidAmountMinor, currency: expense.paidCurrency }
+      : { amountMinor: expense.amountMinor, currency: expense.currency };
+  const amount = formatMoney(shown.amountMinor, shown.currency);
 
   return (
     <PressableSurface
@@ -56,7 +61,7 @@ export const ExpenseRow = memo(function ExpenseRow({
           </AppText>
         ) : null}
       </View>
-      <Money amountMinor={expense.amountMinor} currency={expense.currency} size="body" />
+      <Money amountMinor={shown.amountMinor} currency={shown.currency} size="body" />
     </PressableSurface>
   );
 });

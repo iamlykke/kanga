@@ -30,6 +30,8 @@ function expense(
     date: asIsoDate('2026-11-20'),
     note: null,
     currency: RSD,
+    paidAmountMinor: null,
+    paidCurrency: null,
     categoryId,
     categoryName: categoryId,
     categoryIcon: 'cart-outline',

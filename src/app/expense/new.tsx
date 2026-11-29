@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { categoriesQuery } from '@/entities/category/queries';
 import { addExpense } from '@/entities/operation/repo';
 import { ExpenseForm } from '@/entities/operation/ui/ExpenseForm';
+import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import { walletsQuery } from '@/entities/wallet/queries';
 import { db } from '@/shared/db/client';
@@ -28,6 +29,8 @@ export default function NewExpenseScreen() {
   const { data: wallets, updatedAt } = useLiveQuery(walletsQuery(db));
   const { data: categories } = useLiveQuery(categoriesQuery(db));
   const lastUsedWalletId = useSettings((s) => s.lastUsedWalletId);
+  const myCurrencies = useSettings((s) => s.myCurrencies);
+  const rates = useRates((s) => s.cache);
 
   if (updatedAt === undefined) return null; // first read not done yet
 
@@ -44,15 +47,22 @@ export default function NewExpenseScreen() {
     );
   }
 
+  const walletId = defaultWalletId(wallets, lastUsedWalletId);
+  const walletCurrency = wallets.find((w) => w.id === walletId)?.currency ?? wallets[0]!.currency;
+
   return (
     <Screen edges={['bottom']}>
       <ExpenseForm
         wallets={wallets}
         categories={categories}
         autoFocusAmount
+        myCurrencies={myCurrencies}
+        rates={rates}
         defaultValues={{
           amount: '',
-          walletId: defaultWalletId(wallets, lastUsedWalletId),
+          currency: walletCurrency,
+          debit: '',
+          walletId,
           categoryId: '',
           date: today(),
           note: '',
@@ -64,6 +74,7 @@ export default function NewExpenseScreen() {
             amountMinor: values.amountMinor,
             date: values.date,
             note: values.note,
+            paid: values.paid,
           });
           useSettings.getState().setLastUsedWallet(values.walletId);
           router.back();

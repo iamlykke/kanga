@@ -25,6 +25,8 @@ export const monthExpensesQuery = (db: Db, month: IsoDate) => {
       date: operations.date,
       note: operations.note,
       currency: wallets.currency,
+      paidAmountMinor: operations.paidAmountMinor,
+      paidCurrency: operations.paidCurrency,
       categoryId: categories.id,
       categoryName: categories.name,
       categoryIcon: categories.icon,

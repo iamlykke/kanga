@@ -9,7 +9,11 @@ export interface MonthExpense {
   amountMinor: number;
   date: IsoDate;
   note: string | null;
+  /** The wallet's currency; totals use `amountMinor` in it. */
   currency: CurrencyCode;
+  /** What the receipt said when paid in another currency; rows show this. */
+  paidAmountMinor: number | null;
+  paidCurrency: CurrencyCode | null;
   categoryId: string;
   categoryName: string;
   categoryIcon: Category['icon'];

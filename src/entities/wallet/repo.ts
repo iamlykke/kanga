@@ -5,7 +5,9 @@ import { operations, wallets, type Wallet } from '@/shared/db/schema';
 import { newId } from '@/shared/lib/id';
 
 export type NewWallet = Pick<Wallet, 'name' | 'currency' | 'initialMinor' | 'color' | 'quickPick'>;
-export type WalletPatch = Partial<Pick<Wallet, 'name' | 'currency' | 'color' | 'quickPick'>>;
+export type WalletPatch = Partial<
+  Pick<Wallet, 'name' | 'currency' | 'color' | 'quickPick' | 'fxFeeBp'>
+>;
 
 export function liveWalletCount(db: Db): number {
   return db.select({ n: count() }).from(wallets).where(isNull(wallets.deletedAt)).get()?.n ?? 0;

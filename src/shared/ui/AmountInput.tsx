@@ -14,6 +14,8 @@ interface AmountInputProps {
   size?: 'hero' | 'field';
   autoFocus?: boolean;
   invalid?: boolean;
+  /** Muted mark before a field amount, e.g. «≈» while it is an estimate. */
+  prefix?: string;
   accessibilityLabel: string;
 }
 
@@ -24,6 +26,7 @@ export function AmountInput({
   size = 'field',
   autoFocus,
   invalid = false,
+  prefix,
   accessibilityLabel,
 }: AmountInputProps) {
   const theme = useTheme();
@@ -55,6 +58,11 @@ export function AmountInput({
         style={[styles.field, invalid && styles.invalid]}
         accessible={false}
       >
+        {prefix ? (
+          <AppText variant="bodyLarge" tone="muted" style={styles.fieldPrefix}>
+            {prefix}
+          </AppText>
+        ) : null}
         <TextInput
           ref={input}
           value={value}
@@ -162,6 +170,7 @@ const useStyles = makeStyles((t) => ({
     // White with a visible outline, so a field reads both on the warm screen and on white sheets.
     borderColor: t.colors.borderStrong,
   },
+  fieldPrefix: { fontSize: 24 },
   fieldText: {
     flex: 1,
     fontSize: 24,

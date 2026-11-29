@@ -21,6 +21,11 @@ export const wallets = sqliteTable('wallets', {
   initialMinor: integer('initial_minor').notNull().default(0),
   color: text('color').$type<UserColor>().notNull(),
   quickPick: integer('quick_pick', { mode: 'boolean' }).notNull().default(true),
+  /**
+   * The bank's fee on payments in another currency, in basis points (100 = 1 %). Added on top
+   * of the converted amount when an expense is paid in a foreign currency from this wallet.
+   */
+  fxFeeBp: integer('fx_fee_bp').notNull().default(0),
   createdAt: text('created_at').notNull(),
   /** Soft delete: hidden everywhere, but past expenses keep pointing at it. */
   deletedAt: text('deleted_at'),
@@ -57,6 +62,12 @@ export const operations = sqliteTable(
     amountMinor: integer('amount_minor').notNull(),
     categoryId: text('category_id').references(() => categories.id),
     note: text('note'),
+    /**
+     * An expense paid in another currency: what the receipt said, e.g. 12,50 EUR. `amountMinor`
+     * stays what left the wallet, in the wallet's currency. Both null when they match.
+     */
+    paidAmountMinor: integer('paid_amount_minor'),
+    paidCurrency: text('paid_currency').$type<CurrencyCode>(),
     /** Links the two halves of a transfer; null for every other kind. */
     transferId: text('transfer_id'),
     date: text('date').$type<IsoDate>().notNull(),

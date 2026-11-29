@@ -13,10 +13,17 @@ interface CurrencyChipsProps {
   myCurrencies: readonly CurrencyCode[];
   value: CurrencyCode;
   onChange: (currency: CurrencyCode) => void;
+  /** Centre the chips, e.g. under the big amount. */
+  centered?: boolean;
 }
 
 /** The user's own currencies as chips, every other currency behind «Другая». */
-export function CurrencyChips({ myCurrencies, value, onChange }: CurrencyChipsProps) {
+export function CurrencyChips({
+  myCurrencies,
+  value,
+  onChange,
+  centered = false,
+}: CurrencyChipsProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -25,7 +32,7 @@ export function CurrencyChips({ myCurrencies, value, onChange }: CurrencyChipsPr
   const shown = myCurrencies.includes(value) ? myCurrencies : [...myCurrencies, value];
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, centered && styles.centered]}>
       {shown.map((code) => (
         <Chip key={code} label={code} selected={code === value} onPress={() => onChange(code)} />
       ))}
@@ -46,4 +53,5 @@ export function CurrencyChips({ myCurrencies, value, onChange }: CurrencyChipsPr
 
 const useStyles = makeStyles((t) => ({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm },
+  centered: { justifyContent: 'center' },
 }));

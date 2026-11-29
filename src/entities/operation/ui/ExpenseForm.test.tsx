@@ -17,6 +17,7 @@ const wallet = (id: string, name: string, quickPick = true): Wallet => ({
   initialMinor: 0,
   color: 'violet',
   quickPick,
+  fxFeeBp: 100,
   createdAt: '2026-11-01T00:00:00.000Z',
   deletedAt: null,
 });
@@ -44,8 +45,12 @@ async function renderForm(onSubmit: (values: ExpenseSubmit) => void) {
         <ExpenseForm
           wallets={[wallet('personal', 'Личный'), wallet('business', 'Бизнес')]}
           categories={[food]}
+          myCurrencies={[asCurrencyCode('RSD'), asCurrencyCode('EUR')]}
+          rates={{ base: asCurrencyCode('EUR'), rates: { EUR: 1, RSD: 117 } }}
           defaultValues={{
             amount: '',
+            currency: asCurrencyCode('RSD'),
+            debit: '',
             walletId: 'business',
             categoryId: '',
             date: asIsoDate('2026-11-29'),
@@ -89,6 +94,23 @@ describe('ExpenseForm', () => {
       amountMinor: 150,
       walletId: 'business',
       categoryId: 'food',
+    });
+  });
+
+  it('pays in another currency: debits the wallet at the rate plus its fee', async () => {
+    const onSubmit = jest.fn<(values: ExpenseSubmit) => void>();
+    await renderForm(onSubmit);
+    await fireEvent.changeText(screen.getByLabelText('Сумма'), '10');
+    await fireEvent.press(screen.getByRole('button', { name: 'EUR' }));
+    // 10 EUR × 117 = 1 170 RSD, +1 % fee = 1 181,7, rounded to whole dinars.
+    expect(await screen.findByDisplayValue('1182')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Сохранить' }));
+
+    await screen.findByLabelText('Сумма');
+    expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({
+      amountMinor: 1182,
+      paid: { amountMinor: 1000, currency: 'EUR' },
     });
   });
 });

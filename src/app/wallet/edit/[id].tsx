@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSettings } from '@/entities/settings/store';
 import { softDeleteWallet, updateWallet, walletHasOperations } from '@/entities/wallet/repo';
+import { formatFeeInput, parseFeeBp } from '@/entities/wallet/model';
 import { WalletForm } from '@/entities/wallet/ui/WalletForm';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
@@ -47,7 +48,7 @@ export default function WalletSettingsScreen() {
     <Screen edges={['bottom']}>
       <WalletForm
         // Remount when the wallet changes so the form shows the saved values.
-        key={`${wallet.id}:${wallet.name}:${wallet.color}:${wallet.quickPick}:${wallet.currency}`}
+        key={`${wallet.id}:${wallet.name}:${wallet.color}:${wallet.quickPick}:${wallet.currency}:${wallet.fxFeeBp}`}
         mode="edit"
         currencyLocked={walletHasOperations(db, wallet.id)}
         defaultValues={{
@@ -56,6 +57,7 @@ export default function WalletSettingsScreen() {
           currency: wallet.currency,
           color: wallet.color,
           quickPick: wallet.quickPick,
+          fee: formatFeeInput(wallet.fxFeeBp),
         }}
         submitLabel={t('common.save')}
         onSubmit={(values) => {
@@ -64,6 +66,7 @@ export default function WalletSettingsScreen() {
             currency: values.currency,
             color: values.color,
             quickPick: values.quickPick,
+            fxFeeBp: parseFeeBp(values.fee) ?? 0,
           });
           router.back();
         }}

@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -24,7 +25,6 @@ interface WalletFormProps {
   /** The currency can't change once the wallet has operations (Wallet.currency). */
   currencyLocked?: boolean;
   submitLabel: string;
-  submitVariant?: 'primary' | 'secondary';
   onSubmit: (values: WalletFormValues) => void;
 }
 
@@ -33,17 +33,18 @@ export function WalletForm({
   mode,
   currencyLocked = false,
   submitLabel,
-  submitVariant = 'primary',
   onSubmit,
 }: WalletFormProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const myCurrencies = useSettings((s) => s.myCurrencies);
-  const { control, handleSubmit, formState } = useForm<WalletFormValues>({
+  const { control, handleSubmit, formState, setValue } = useForm<WalletFormValues>({
     resolver: zodResolver(walletFormSchema),
     defaultValues,
   });
   const currency = useWatch({ control, name: 'currency' });
+  // The fee field shows only once the switch is on; a saved fee turns it on.
+  const [feeOn, setFeeOn] = useState(defaultValues.fee !== '');
   const { errors } = formState;
 
   return (
@@ -119,6 +120,42 @@ export function WalletForm({
         />
       </FormRow>
 
+      {mode === 'edit' && (
+        <View style={styles.fee}>
+          <SwitchRow
+            title={t('wallet.fxFee')}
+            hint={t('wallet.fxFeeHint')}
+            value={feeOn}
+            onChange={(on) => {
+              setFeeOn(on);
+              // Off means no fee: clear the percent so it saves as 0.
+              if (!on) setValue('fee', '', { shouldValidate: formState.isSubmitted });
+            }}
+          />
+          {feeOn && (
+            <Controller
+              control={control}
+              name="fee"
+              render={({ field }) => (
+                <AmountInput
+                  value={field.value}
+                  onChangeText={field.onChange}
+                  currency="%"
+                  autoFocus={defaultValues.fee === ''}
+                  invalid={errors.fee !== undefined}
+                  accessibilityLabel={t('wallet.fxFee')}
+                />
+              )}
+            />
+          )}
+          {errors.fee && (
+            <AppText variant="footnote" tone="danger" accessibilityLiveRegion="polite">
+              {errorText(errors.fee.message)}
+            </AppText>
+          )}
+        </View>
+      )}
+
       <Controller
         control={control}
         name="quickPick"
@@ -132,7 +169,7 @@ export function WalletForm({
         )}
       />
 
-      <Button label={submitLabel} variant={submitVariant} onPress={handleSubmit(onSubmit)} />
+      <Button label={submitLabel} onPress={handleSubmit(onSubmit)} />
     </View>
   );
 }
@@ -140,4 +177,5 @@ export function WalletForm({
 const useStyles = makeStyles((t) => ({
   form: { gap: t.spacing.xl },
   locked: { gap: t.spacing.xs },
+  fee: { gap: t.spacing.sm },
 }));

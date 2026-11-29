@@ -22,6 +22,7 @@ export default function NewWalletScreen() {
           currency: baseCurrency,
           color: 'violet',
           quickPick: true,
+          fee: '',
         }}
         submitLabel={t('wallet.create')}
         onSubmit={(values) => {
