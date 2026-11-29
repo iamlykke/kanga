@@ -20,6 +20,9 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={({ route }) => ({
         headerShown: false,
+        // A short cross-fade, just enough that switching tabs doesn't feel like a cut.
+        animation: 'fade',
+        transitionSpec: { animation: 'timing', config: { duration: 150 } },
         sceneStyle: { backgroundColor: theme.colors.background },
         tabBarActiveTintColor: theme.colors.accent,
         tabBarInactiveTintColor: theme.colors.textMuted,
