@@ -14,7 +14,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.iamlykke.kanga",
+      "package": "com.lykkedev.kanga",
       "allowBackup": true
     },
     "web": {
