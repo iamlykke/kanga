@@ -42,7 +42,7 @@ export function RecurringForm({ defaultValues, mode, submitLabel, onSubmit }: Re
       <FormRow label={t('recurring.name')} error={errorText(errors.name?.message)}>
         {/* The circle previews the card as the name and color change. */}
         <View style={styles.nameRow}>
-          <LetterCircle name={name || '·'} color={color} size={48} />
+          <LetterCircle name={name} color={color} size={48} />
           <View style={styles.nameField}>
             <Controller
               control={control}
