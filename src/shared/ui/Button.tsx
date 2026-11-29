@@ -78,7 +78,7 @@ const useStyles = makeStyles((t) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
   primary: { backgroundColor: t.colors.accent },
   primaryPressed: { backgroundColor: t.colors.accentPressed },
-  // Darker than the screen so it reads as a button on the warm background and inside white cards.
+  // Darker than the screen so it reads as a button on the gray background and inside white cards.
   secondary: { backgroundColor: t.colors.surfacePressed },
   secondaryPressed: { backgroundColor: t.colors.border },
   inactive: { opacity: 0.5 },

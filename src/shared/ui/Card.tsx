@@ -10,7 +10,7 @@ interface CardProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** White card on the warm background; tappable when `onPress` is given. */
+/** White card on the gray background; tappable when `onPress` is given. */
 export function Card({ children, onPress, accessibilityLabel, style }: CardProps) {
   const styles = useStyles();
   if (!onPress) return <View style={[styles.card, style]}>{children}</View>;
