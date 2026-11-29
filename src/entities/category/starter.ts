@@ -39,7 +39,7 @@ export const STARTER_CATEGORIES: readonly StarterCategory[] = [
   { id: 'mobile', icon: 'cellphone', color: 'teal', isFavorite: false },
   { id: 'internet', icon: 'wifi', color: 'blue', isFavorite: false },
   { id: 'utilities', icon: 'lightning-bolt-outline', color: 'amber', isFavorite: false },
-  { id: 'other', icon: 'dots-horizontal', color: 'gray', isFavorite: false },
+  { id: 'other', icon: 'tag-outline', color: 'gray', isFavorite: false },
 ];
 
 export const MAX_FAVORITE_CATEGORIES = 7;

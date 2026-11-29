@@ -86,7 +86,10 @@ export function CategoryForm({
                     onPress={() => field.onChange(icon)}
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
-                    accessibilityLabel={t('category.iconA11y', { n: index + 1, total: CATEGORY_ICONS.length })}
+                    accessibilityLabel={t('category.iconA11y', {
+                      n: index + 1,
+                      total: CATEGORY_ICONS.length,
+                    })}
                     style={styles.cell}
                   >
                     <View style={[styles.ring, selected && styles.ringSelected]}>

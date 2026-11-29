@@ -42,7 +42,8 @@ export function Segmented<T extends string>({ options, value, onChange }: Segmen
 const useStyles = makeStyles((t) => ({
   track: {
     flexDirection: 'row',
-    backgroundColor: t.colors.surfaceMuted,
+    // One step darker than the screen, so the unselected options still read as a control.
+    backgroundColor: t.colors.surfacePressed,
     borderRadius: t.radius.sm,
     padding: 3,
   },

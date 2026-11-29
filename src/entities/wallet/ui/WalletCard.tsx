@@ -21,12 +21,19 @@ export const WalletCard = memo(function WalletCard({ wallet, onPress }: WalletCa
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
-  const status = wallet.quickPick ? t('wallet.quickPick') : t('wallet.quickPickOff');
+  // Quick pick is on for almost every wallet, so only the exception gets a line.
+  const hiddenNote = wallet.quickPick ? null : t('wallet.quickPickOff');
 
   return (
     <Card
       onPress={() => onPress(wallet.id)}
-      accessibilityLabel={`${wallet.name}, ${formatMoney(wallet.balanceMinor, wallet.currency)}, ${status}`}
+      accessibilityLabel={[
+        wallet.name,
+        formatMoney(wallet.balanceMinor, wallet.currency),
+        hiddenNote,
+      ]
+        .filter(Boolean)
+        .join(', ')}
     >
       <View style={styles.row}>
         <View style={[styles.tile, { backgroundColor: theme.colors.user[wallet.color].solid }]}>
@@ -36,9 +43,11 @@ export const WalletCard = memo(function WalletCard({ wallet, onPress }: WalletCa
           <AppText variant="bodyLarge" weight="medium" numberOfLines={1}>
             {wallet.name}
           </AppText>
-          <AppText variant="footnote" tone="muted" numberOfLines={1}>
-            {status}
-          </AppText>
+          {hiddenNote ? (
+            <AppText variant="footnote" tone="muted" numberOfLines={1}>
+              {hiddenNote}
+            </AppText>
+          ) : null}
         </View>
         <Money amountMinor={wallet.balanceMinor} currency={wallet.currency} />
       </View>

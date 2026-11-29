@@ -71,8 +71,11 @@ const useStyles = makeStyles((t) => ({
     minHeight: 52,
     paddingHorizontal: t.spacing.lg,
     borderRadius: t.radius.md,
-    backgroundColor: t.colors.surfaceMuted,
+    // Same as a text field: white with an outline, visible on the warm screen.
+    backgroundColor: t.colors.surface,
+    borderWidth: 1,
+    borderColor: t.colors.borderStrong,
   },
-  pressed: { backgroundColor: t.colors.border },
+  pressed: { backgroundColor: t.colors.surfacePressed },
   label: { flex: 1 },
 }));

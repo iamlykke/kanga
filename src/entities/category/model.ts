@@ -43,7 +43,7 @@ export const CATEGORY_ICONS: readonly IconName[] = [
   'briefcase-outline',
   'bank-outline',
   'cash',
-  'dots-horizontal',
+  'tag-outline',
 ];
 
 /**

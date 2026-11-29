@@ -22,7 +22,7 @@ export function SwitchRow({ title, hint, value, onChange }: SwitchRowProps) {
       accessibilityState={{ checked: value }}
       accessibilityLabel={title}
       accessibilityHint={hint}
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <View style={styles.text}>
         <AppText variant="bodyLarge" weight="medium">
@@ -54,7 +54,11 @@ const useStyles = makeStyles((t) => ({
     paddingHorizontal: t.spacing.lg,
     paddingVertical: t.spacing.md,
     borderRadius: t.radius.md,
-    backgroundColor: t.colors.surfaceMuted,
+    // Same as a text field: white with an outline, visible on the warm screen.
+    backgroundColor: t.colors.surface,
+    borderWidth: 1,
+    borderColor: t.colors.borderStrong,
   },
+  pressed: { backgroundColor: t.colors.surfacePressed },
   text: { flex: 1, gap: 2 },
 }));
