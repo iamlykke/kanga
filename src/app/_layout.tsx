@@ -10,16 +10,19 @@ import { AppState } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { seedCategoriesIfEmpty } from '@/entities/category/repo';
+import { syncRecurring } from '@/entities/recurring/schedule';
 import { refreshRatesIfStale } from '@/entities/rates/fetchRates';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import { db } from '@/shared/db/client';
 import migrations from '@/shared/db/migrations/migrations';
 import { useHydrated } from '@/shared/lib/useHydrated';
+import { configureNotifications } from '@/shared/notifications/scheduler';
 import { ThemeProvider, useTheme } from '@/shared/theme';
 import { StartupError } from '@/shared/ui/StartupError';
 
 void SplashScreen.preventAutoHideAsync();
+configureNotifications();
 
 const PERSISTED_STORES = [useSettings, useRates] as const;
 
@@ -43,13 +46,20 @@ function useAppReady(): { ready: boolean; error: Error | undefined } {
   return { ready: seeded && hydrated, error: migration.error ?? seedError };
 }
 
-/** Exchange rates refresh on start and whenever the app comes back to the foreground. */
-function useRatesRefresh(enabled: boolean) {
+/**
+ * On start and whenever the app comes back to the foreground: refresh exchange rates, move past
+ * recurring dates forward and top their reminders back up.
+ */
+function useForegroundRefresh(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
-    void refreshRatesIfStale();
+    const refresh = () => {
+      void refreshRatesIfStale();
+      syncRecurring(db).catch((e: unknown) => console.warn('[recurring] sync failed', e));
+    };
+    refresh();
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void refreshRatesIfStale();
+      if (state === 'active') refresh();
     });
     return () => subscription.remove();
   }, [enabled]);
@@ -57,7 +67,7 @@ function useRatesRefresh(enabled: boolean) {
 
 export default function RootLayout() {
   const { ready, error } = useAppReady();
-  useRatesRefresh(ready);
+  useForegroundRefresh(ready);
 
   useEffect(() => {
     if (ready || error) void SplashScreen.hideAsync();

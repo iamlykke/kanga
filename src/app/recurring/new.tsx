@@ -1,5 +1,47 @@
-import { PlaceholderScreen } from '@/shared/ui/PlaceholderScreen';
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
-export default function Placeholder() {
-  return <PlaceholderScreen />;
+import { createRecurring, recurringFieldsFromForm } from '@/entities/recurring/repo';
+import { recurringByIdQuery } from '@/entities/recurring/queries';
+import { rescheduleRecurring } from '@/entities/recurring/schedule';
+import { RecurringForm } from '@/entities/recurring/ui/RecurringForm';
+import { useSettings } from '@/entities/settings/store';
+import { db } from '@/shared/db/client';
+import { addDays, today } from '@/shared/lib/dates';
+import { ensureNotificationPermission } from '@/shared/notifications/permissions';
+import { Screen } from '@/shared/ui/Screen';
+
+export default function NewRecurringScreen() {
+  const { t } = useTranslation();
+  const baseCurrency = useSettings((s) => s.baseCurrency);
+  const remindDaysBefore = useSettings((s) => s.defaultRemindDaysBefore);
+
+  return (
+    <Screen edges={['bottom']}>
+      <RecurringForm
+        mode="create"
+        defaultValues={{
+          name: '',
+          color: 'violet',
+          amount: '',
+          currency: baseCurrency,
+          period: 'month',
+          nextDate: addDays(today(), 1),
+          remindDaysBefore,
+        }}
+        submitLabel={t('recurring.create')}
+        onSubmit={(values) => {
+          const id = createRecurring(db, recurringFieldsFromForm(values));
+          router.back();
+          // The first payment is when reminders start to matter, so that's when we ask.
+          void ensureNotificationPermission()
+            .then(() => {
+              const payment = recurringByIdQuery(db, id).get();
+              return payment ? rescheduleRecurring(db, payment) : undefined;
+            })
+            .catch((e: unknown) => console.warn('[recurring] schedule failed', e));
+        }}
+      />
+    </Screen>
+  );
 }
