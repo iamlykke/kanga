@@ -1,9 +1,9 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { PlatformPressable } from 'expo-router/react-navigation';
 import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/shared/theme';
 import { Icon, type IconName } from '@/shared/ui/Icon';
+import { TabBarButton } from '@/shared/ui/TabBarButton';
 
 const TAB_ICONS: Record<string, { active: IconName; idle: IconName }> = {
   index: { active: 'home', idle: 'home-outline' },
@@ -28,11 +28,7 @@ export default function TabsLayout() {
           borderTopColor: theme.colors.border,
         },
         tabBarLabelStyle: { fontSize: theme.font.size.caption },
-        // The default Android ripple is borderless and gets cut off by the short bar.
-        // A plain fade on press reads cleaner on both platforms.
-        tabBarButton: (props) => (
-          <PlatformPressable {...props} android_ripple={{ color: 'transparent' }} pressOpacity={0.5} />
-        ),
+        tabBarButton: (props) => <TabBarButton {...props} />,
         tabBarIcon: ({ focused }) => {
           const icons = TAB_ICONS[route.name];
           return icons ? (
