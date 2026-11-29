@@ -76,9 +76,14 @@ export function AmountInput({
 
   // Hero: the native caret on Android spans the whole 48 pt line box and can't be resized,
   // so the real TextInput is an invisible layer that only takes keystrokes, and the amount,
-  // caret and currency are drawn as one baseline-aligned row.
+  // caret and currency are drawn as one baseline-aligned row. Neither platform delivers taps to
+  // a fully transparent view, so the field itself is the tap target and focuses the input.
   return (
-    <View style={[styles.hero, invalid && styles.invalid]}>
+    <Pressable
+      onPress={() => input.current?.focus()}
+      style={[styles.hero, invalid && styles.invalid]}
+      accessible={false}
+    >
       <View style={styles.heroRow} importantForAccessibility="no-hide-descendants">
         {/* A zero-width space keeps the line height and baseline while the field is empty. */}
         <Text style={styles.heroText}>{value || '​'}</Text>
@@ -100,8 +105,9 @@ export function AmountInput({
         autoFocus={autoFocus}
         accessibilityLabel={accessibilityLabel}
         style={styles.hiddenInput}
+        pointerEvents="none"
       />
-    </View>
+    </Pressable>
   );
 }
 
@@ -134,7 +140,7 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: t.colors.accent,
   },
   heroCurrency: { marginLeft: t.spacing.sm },
-  // Covers the whole field so any tap focuses it; opacity 0 still takes focus and input.
+  // Invisible but focusable from code; taps go to the field around it.
   hiddenInput: {
     position: 'absolute',
     top: 0,
