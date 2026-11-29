@@ -30,6 +30,11 @@ export function fromMinor(amountMinor: number, currency: CurrencyCode): number {
   return amountMinor / 10 ** minorDigits(currency);
 }
 
+/** Minor units as text for an amount field, with a decimal comma: 9950 EUR → "99,5". */
+export function formatAmountInput(amountMinor: number, currency: CurrencyCode): string {
+  return String(fromMinor(amountMinor, currency)).replace('.', ',');
+}
+
 /**
  * Parses what the user typed into an amount field ("1 200,50", "1200.5") into minor units.
  * Returns null for anything that isn't a non-negative number with at most the currency's

@@ -1,6 +1,6 @@
 import { convert, type Rates } from '@/shared/lib/convert';
 import type { CurrencyCode } from '@/shared/lib/currency';
-import { fromMinor, parseAmountInput } from '@/shared/lib/money';
+import { formatAmountInput, parseAmountInput } from '@/shared/lib/money';
 
 /** What the transfer form holds: two wallets and the raw text of both amount fields. */
 export interface TransferDraft {
@@ -85,5 +85,5 @@ export function suggestCreditText(
     rates,
   );
   if (converted === null) return '';
-  return String(fromMinor(converted, toCurrency)).replace('.', ',');
+  return formatAmountInput(converted, toCurrency);
 }

@@ -1,30 +1,27 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { groupByDay, type DaySection } from '@/entities/operation/aggregate';
 import { walletHistoryQuery, type WalletHistoryRow } from '@/entities/operation/queries';
-import { addTopup, deleteBalanceOperation, setBalance } from '@/entities/operation/repo';
+import { deleteBalanceOperation } from '@/entities/operation/repo';
 import { HistoryRow } from '@/entities/operation/ui/HistoryRow';
 import { deleteTransfer } from '@/entities/transfer/repo';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
 import { formatDayMonth } from '@/shared/i18n';
 import { today, type DayLabel } from '@/shared/lib/dates';
-import { formatMoney, fromMinor } from '@/shared/lib/money';
+import { formatMoney } from '@/shared/lib/money';
 import { makeStyles, useTheme } from '@/shared/theme';
-import { AmountPromptSheet } from '@/shared/ui/AmountPromptSheet';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
 import { TotalCard } from '@/shared/ui/TotalCard';
-
-type Sheet = 'topup' | 'balance' | null;
 
 /** A wallet: balance, «Пополнить» / «Изменить баланс», and everything that moved its money. */
 export default function WalletScreen() {
@@ -35,7 +32,6 @@ export default function WalletScreen() {
   const { wallets } = useWallets();
   const wallet = wallets.find((w) => w.id === id);
   const { data: history } = useLiveQuery(walletHistoryQuery(db, id), [id]);
-  const [sheet, setSheet] = useState<Sheet>(null);
 
   const todayDate = today();
   const sections = useMemo(() => groupByDay(history, todayDate), [history, todayDate]);
@@ -98,13 +94,17 @@ export default function WalletScreen() {
       />
       <View style={styles.actions}>
         <View style={styles.action}>
-          <Button label={t('wallet.topUp')} icon="plus" onPress={() => setSheet('topup')} />
+          <Button
+            label={t('wallet.topUp')}
+            icon="plus"
+            onPress={() => router.push(`/wallet/amount/${wallet.id}?kind=topup`)}
+          />
         </View>
         <View style={styles.action}>
           <Button
             label={t('wallet.setBalance')}
             variant="secondary"
-            onPress={() => setSheet('balance')}
+            onPress={() => router.push(`/wallet/amount/${wallet.id}?kind=balance`)}
           />
         </View>
       </View>
@@ -155,27 +155,6 @@ export default function WalletScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       />
-
-      {sheet === 'topup' && (
-        <AmountPromptSheet
-          visible
-          title={t('wallet.topUpTitle')}
-          currency={wallet.currency}
-          onSubmit={(minor) => addTopup(db, wallet.id, minor)}
-          onClose={() => setSheet(null)}
-        />
-      )}
-      {sheet === 'balance' && (
-        <AmountPromptSheet
-          visible
-          title={t('wallet.setBalanceTitle')}
-          currency={wallet.currency}
-          initialText={String(Math.max(0, fromMinor(wallet.balanceMinor, wallet.currency)))}
-          allowZero
-          onSubmit={(minor) => setBalance(db, wallet.id, minor)}
-          onClose={() => setSheet(null)}
-        />
-      )}
     </SafeAreaView>
   );
 }
