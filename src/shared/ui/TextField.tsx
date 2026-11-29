@@ -46,8 +46,8 @@ const useStyles = makeStyles((t) => ({
     fontSize: t.font.size.bodyLarge,
     color: t.colors.textPrimary,
     borderWidth: 1,
-    // White with a hairline, so a field reads both on the warm screen and on white sheets.
-    borderColor: t.colors.border,
+    // White with a visible outline, so a field reads both on the warm screen and on white sheets.
+    borderColor: t.colors.borderStrong,
   },
   invalid: { borderColor: t.colors.danger },
   wrap: { justifyContent: 'center' },

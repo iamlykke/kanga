@@ -48,7 +48,7 @@ const useStyles = makeStyles((t) => ({
   },
   segment: {
     flex: 1,
-    minHeight: t.hitTarget - 2,
+    minHeight: t.hitTarget,
     // Nested radius: track radius minus its padding.
     borderRadius: t.radius.sm - 3,
     alignItems: 'center',

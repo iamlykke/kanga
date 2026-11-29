@@ -78,7 +78,7 @@ export function CategoryForm({
           name="icon"
           render={({ field }) => (
             <View style={styles.icons} accessibilityRole="radiogroup">
-              {CATEGORY_ICONS.map((icon) => {
+              {CATEGORY_ICONS.map((icon, index) => {
                 const selected = icon === field.value;
                 return (
                   <Pressable
@@ -86,7 +86,7 @@ export function CategoryForm({
                     onPress={() => field.onChange(icon)}
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
-                    accessibilityLabel={icon}
+                    accessibilityLabel={t('category.iconA11y', { n: index + 1, total: CATEGORY_ICONS.length })}
                     style={styles.cell}
                   >
                     <View style={[styles.ring, selected && styles.ringSelected]}>
