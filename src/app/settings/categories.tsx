@@ -84,8 +84,8 @@ const CategoryRow = memo(function CategoryRow({
         accessibilityLabel={category.name}
         style={styles.main}
       >
-        <View style={[styles.tile, { backgroundColor: tokens.tint }]}>
-          <Icon name={category.icon} size={20} color={tokens.onTint} />
+        <View style={[styles.tile, { backgroundColor: tokens.solid }]}>
+          <Icon name={category.icon} size={20} color={theme.colors.onAccent} />
         </View>
         <AppText variant="body" numberOfLines={1} style={styles.name}>
           {category.name}

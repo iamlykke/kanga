@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { asCurrencyCode, isCurrencyCode, type CurrencyCode } from '@/shared/lib/currency';
 import { currencyCodeSchema } from '@/shared/lib/zod';
+import { ACCENTS, type Accent } from '@/shared/theme/tokens';
 
 export const REMIND_DAYS_OPTIONS = [0, 1, 3, 7] as const;
 export type RemindDaysBefore = (typeof REMIND_DAYS_OPTIONS)[number];
@@ -15,6 +16,8 @@ export const settingsSchema = z.object({
   myCurrencies: z.array(currencyCodeSchema).min(1),
   defaultRemindDaysBefore: z.union(REMIND_DAYS_OPTIONS.map((n) => z.literal(n))),
   lastUsedWalletId: z.string().nullable(),
+  /** «Цвет акцента». Settings saved before it existed fall back to violet instead of failing. */
+  accent: z.enum(ACCENTS as [Accent, ...Accent[]]).catch('violet'),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -32,6 +35,7 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     myCurrencies: [base],
     defaultRemindDaysBefore: 1,
     lastUsedWalletId: null,
+    accent: 'violet',
   };
 }
 

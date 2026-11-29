@@ -1,13 +1,20 @@
-import { createContext, type ReactNode } from 'react';
+import { createContext, useMemo, type ReactNode } from 'react';
 
-import { lightTheme, type Theme } from './tokens';
+import { buildTheme, lightTheme, type Accent, type Theme } from './tokens';
 
 export const ThemeContext = createContext<Theme>(lightTheme);
 
 /**
- * Light theme only in the MVP. A dark theme will pick a `Theme` here from the system or the
- * user's setting; components already read everything through `useTheme`.
+ * Light theme with the accent the user picked in settings. A dark theme will be one more input
+ * here; components already read everything through `useTheme`.
  */
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  return <ThemeContext.Provider value={lightTheme}>{children}</ThemeContext.Provider>;
+export function ThemeProvider({
+  accent = 'violet',
+  children,
+}: {
+  accent?: Accent;
+  children: ReactNode;
+}) {
+  const theme = useMemo(() => buildTheme(accent), [accent]);
+  return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }

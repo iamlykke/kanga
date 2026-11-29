@@ -128,8 +128,15 @@ const CategoryTile = memo(function CategoryTile({
       style={styles.cell}
     >
       <View style={[styles.ring, selected && styles.ringSelected]}>
-        <View style={[styles.tile, { backgroundColor: tokens.tint }, dashed && styles.dashed]}>
-          <Icon name={icon} size={22} color={tokens.onTint} />
+        {/* Categories are solid like wallet tiles; the dashed «Ещё» stays a pale placeholder. */}
+        <View
+          style={[
+            styles.tile,
+            { backgroundColor: dashed ? tokens.tint : tokens.solid },
+            dashed && styles.dashed,
+          ]}
+        >
+          <Icon name={icon} size={22} color={dashed ? tokens.onTint : theme.colors.onAccent} />
         </View>
       </View>
       <AppText

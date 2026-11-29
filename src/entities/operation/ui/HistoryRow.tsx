@@ -20,6 +20,7 @@ interface HistoryRowProps {
 
 interface RowLook {
   icon: IconName;
+  /** Solid tile colour, like wallet tiles; the icon on it is white. */
   tint: string;
   onTint: string;
   title: string;
@@ -50,8 +51,8 @@ export const HistoryRow = memo(function HistoryRow({
         const category = row.categoryName ?? '';
         return {
           icon: row.categoryIcon ?? 'tag-outline',
-          tint: tokens.tint,
-          onTint: tokens.onTint,
+          tint: tokens.solid,
+          onTint: theme.colors.onAccent,
           title: row.note ?? category,
           subtitle: row.note ? category : null,
         };
@@ -59,8 +60,8 @@ export const HistoryRow = memo(function HistoryRow({
       case 'topup':
         return {
           icon: 'plus',
-          tint: theme.colors.accentTint,
-          onTint: theme.colors.accent,
+          tint: theme.colors.accent,
+          onTint: theme.colors.onAccent,
           title: t('wallet.topupRow'),
           subtitle: null,
           sign: '+',
@@ -68,8 +69,8 @@ export const HistoryRow = memo(function HistoryRow({
       case 'adjustment':
         return {
           icon: 'pencil-outline',
-          tint: gray.tint,
-          onTint: gray.onTint,
+          tint: gray.solid,
+          onTint: theme.colors.onAccent,
           title: t('wallet.adjustmentRow'),
           subtitle: null,
           sign: row.amountMinor > 0 ? '+' : '−',
@@ -78,8 +79,8 @@ export const HistoryRow = memo(function HistoryRow({
       case 'transfer_in':
         return {
           icon: 'swap-horizontal',
-          tint: gray.tint,
-          onTint: gray.onTint,
+          tint: gray.solid,
+          onTint: theme.colors.onAccent,
           title: row.peerWalletName ?? '',
           subtitle: t(
             row.kind === 'transfer_out' ? 'wallet.transferOutRow' : 'wallet.transferInRow',

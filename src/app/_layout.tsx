@@ -67,6 +67,7 @@ function useForegroundRefresh(enabled: boolean) {
 
 export default function RootLayout() {
   const { ready, error } = useAppReady();
+  const accent = useSettings((s) => s.accent);
   useForegroundRefresh(ready);
 
   useEffect(() => {
@@ -85,7 +86,7 @@ export default function RootLayout() {
 
   return (
     <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
-      <ThemeProvider>
+      <ThemeProvider accent={accent}>
         <StatusBar style="dark" />
         <RootStack />
       </ThemeProvider>

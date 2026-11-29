@@ -1,3 +1,11 @@
 export { ThemeProvider } from './ThemeProvider';
-export { lightTheme, USER_COLORS, type Theme, type UserColor } from './tokens';
+export {
+  ACCENTS,
+  buildTheme,
+  lightTheme,
+  USER_COLORS,
+  type Accent,
+  type Theme,
+  type UserColor,
+} from './tokens';
 export { makeStyles, useTheme } from './useTheme';

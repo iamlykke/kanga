@@ -87,7 +87,37 @@ export interface Theme {
   hitTarget: number;
 }
 
-export const lightTheme: Theme = {
+/** Accent colours the user can pick in settings («Цвет акцента»). */
+export type Accent = 'violet' | 'brown';
+export const ACCENTS: readonly Accent[] = ['violet', 'brown'];
+
+interface AccentTokens {
+  accent: string;
+  accentPressed: string;
+  accentTint: string;
+  onAccentMuted: string;
+}
+
+/**
+ * Violet is the original accent; brown comes from the Kanga app icon (#A8693E), darkened so
+ * white text on it keeps 4.5:1.
+ */
+const ACCENT_TOKENS: Record<Accent, AccentTokens> = {
+  violet: {
+    accent: '#534AB7',
+    accentPressed: '#3C3489',
+    accentTint: '#EEEDFE',
+    onAccentMuted: '#D4D1F7',
+  },
+  brown: {
+    accent: '#8B5531',
+    accentPressed: '#6B3F22',
+    accentTint: '#F5EAE0',
+    onAccentMuted: '#F0DFD0',
+  },
+};
+
+const baseLightTheme: Theme = {
   colors: {
     background: '#EFEFF4',
     surface: '#FFFFFF',
@@ -139,3 +169,13 @@ export const lightTheme: Theme = {
   },
   hitTarget: 44,
 };
+
+/** The light theme with the chosen accent. */
+export function buildTheme(accent: Accent): Theme {
+  return {
+    ...baseLightTheme,
+    colors: { ...baseLightTheme.colors, ...ACCENT_TOKENS[accent] },
+  };
+}
+
+export const lightTheme: Theme = buildTheme('violet');

@@ -48,8 +48,8 @@ export const ExpenseRow = memo(function ExpenseRow({
       }
       style={[styles.row, isFirst && styles.first, isLast && styles.last]}
     >
-      <View style={[styles.tile, { backgroundColor: tokens.tint }]}>
-        <Icon name={expense.categoryIcon} size={20} color={tokens.onTint} />
+      <View style={[styles.tile, { backgroundColor: tokens.solid }]}>
+        <Icon name={expense.categoryIcon} size={20} color={theme.colors.onAccent} />
       </View>
       <View style={styles.text}>
         <AppText variant="body" weight="medium" numberOfLines={1}>

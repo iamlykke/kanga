@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { lightTheme, USER_COLORS } from './tokens';
+import { ACCENTS, buildTheme, lightTheme, USER_COLORS } from './tokens';
 
 // WCAG 2.1 relative luminance and contrast ratio.
 function luminance(hex: string): number {
@@ -44,5 +44,18 @@ describe('light theme contrast (constitution, Principle VII: 4.5:1)', () => {
 
   it.each(USER_COLORS)('icons on %s tint', (color) => {
     expect(contrast(c.user[color].onTint, c.user[color].tint)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe.each(ACCENTS)('accent %s', (accent) => {
+  const a = buildTheme(accent).colors;
+  it.each([
+    ['text on accent', a.onAccent, a.accent],
+    ['muted text on accent', a.onAccentMuted, a.accent],
+    ['accent text on its tint', a.accent, a.accentTint],
+    ['accent text on the screen', a.accent, a.background],
+    ['accent text on cards', a.accent, a.surface],
+  ])('%s', (_, fg, bg) => {
+    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 });

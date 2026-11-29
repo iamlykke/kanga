@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 
 import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
 import { useSettings } from '@/entities/settings/store';
@@ -10,7 +10,9 @@ import {
   getNotificationPermission,
   type NotificationPermission,
 } from '@/shared/notifications/permissions';
-import { makeStyles } from '@/shared/theme';
+import { ACCENTS, buildTheme, makeStyles, useTheme, type Accent } from '@/shared/theme';
+import { AppText } from '@/shared/ui/AppText';
+import { Icon } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
 import { Segmented } from '@/shared/ui/Segmented';
 import { SettingsGroup, SettingsRow } from '@/shared/ui/SettingsRow';
@@ -65,6 +67,10 @@ export default function SettingsScreen() {
         />
       </SettingsGroup>
 
+      <SettingsGroup title={t('settings.groupLook')}>
+        <AccentRow />
+      </SettingsGroup>
+
       <SettingsGroup title={t('settings.groupReminders')}>
         <View style={styles.inline}>
           <SettingsRow icon="bell-outline" label={t('settings.defaultRemind')} />
@@ -107,7 +113,65 @@ export default function SettingsScreen() {
   );
 }
 
+/** «Цвет акцента»: one swatch per accent; the whole app recolours as soon as one is tapped. */
+function AccentRow() {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const styles = useStyles();
+  const accent = useSettings((s) => s.accent);
+  const setAccent = useSettings((s) => s.setAccent);
+
+  return (
+    <View style={styles.accentRow}>
+      <Icon name="palette-outline" size={22} color={theme.colors.textSecondary} />
+      <AppText variant="bodyLarge" style={styles.accentLabel} numberOfLines={1}>
+        {t('settings.accent')}
+      </AppText>
+      <View style={styles.swatches} accessibilityRole="radiogroup">
+        {ACCENTS.map((option: Accent) => {
+          const selected = option === accent;
+          return (
+            <Pressable
+              key={option}
+              onPress={() => setAccent(option)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: selected }}
+              accessibilityLabel={t(`settings.accents.${option}`)}
+              hitSlop={6}
+              style={[styles.swatchRing, selected && { borderColor: theme.colors.textPrimary }]}
+            >
+              <View
+                style={[styles.swatch, { backgroundColor: buildTheme(option).colors.accent }]}
+              />
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 const useStyles = makeStyles((t) => ({
+  accentRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    minHeight: 56,
+    paddingHorizontal: t.spacing.lg,
+  },
+  accentLabel: { flex: 1 },
+  swatches: { flexDirection: 'row', gap: t.spacing.sm },
+  // A 2 px ring with a 2 px gap marks the chosen accent, like the colour picker in forms.
+  swatchRing: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  swatch: { width: 28, height: 28, borderRadius: 14 },
   inline: { paddingBottom: t.spacing.lg },
   segmented: { paddingHorizontal: t.spacing.lg },
 }));

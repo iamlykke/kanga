@@ -96,13 +96,13 @@ export function CategoryForm({
                       <View
                         style={[
                           styles.tile,
-                          { backgroundColor: selected ? tokens.tint : theme.colors.surface },
+                          { backgroundColor: selected ? tokens.solid : theme.colors.surface },
                         ]}
                       >
                         <Icon
                           name={icon}
                           size={22}
-                          color={selected ? tokens.onTint : theme.colors.textSecondary}
+                          color={selected ? theme.colors.onAccent : theme.colors.textSecondary}
                         />
                       </View>
                     </View>

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { CurrencyCode } from '@/shared/lib/currency';
+import type { Accent } from '@/shared/theme/tokens';
 import { persistOptions } from '@/shared/lib/persist';
 
 import {
@@ -20,6 +21,7 @@ interface SettingsActions {
   toggleMyCurrency: (currency: CurrencyCode) => void;
   setDefaultRemindDaysBefore: (days: RemindDaysBefore) => void;
   setLastUsedWallet: (walletId: string | null) => void;
+  setAccent: (accent: Accent) => void;
 }
 
 export type SettingsState = Settings & SettingsActions;
@@ -57,6 +59,8 @@ export const useSettings = create<SettingsState>()(
       setDefaultRemindDaysBefore: (days) => set({ defaultRemindDaysBefore: days }),
 
       setLastUsedWallet: (walletId) => set({ lastUsedWalletId: walletId }),
+
+      setAccent: (accent) => set({ accent }),
     }),
     persistOptions('et.settings.v1', settingsSchema, (s: SettingsState) => ({
       baseCurrency: s.baseCurrency,
@@ -64,6 +68,7 @@ export const useSettings = create<SettingsState>()(
       myCurrencies: s.myCurrencies,
       defaultRemindDaysBefore: s.defaultRemindDaysBefore,
       lastUsedWalletId: s.lastUsedWalletId,
+      accent: s.accent,
     })),
   ),
 );
