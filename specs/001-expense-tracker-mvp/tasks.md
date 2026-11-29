@@ -197,9 +197,9 @@ Commit: `feat(recurring): recurring payments with local reminders`.
 
 **Independent Test**: quickstart.md scenario 7
 
-- [ ] T060 [US7] Build the Settings screen with groups Валюты (base currency, «Мои валюты»), Траты (Категории), Напоминания (default days, notification status) and О приложении (privacy policy link, rates attribution, version), then run an unslop pass, in `src/app/settings/index.tsx`
-- [ ] T061 [P] [US7] Build «Мои валюты» (checked currencies on top, the base currency locked, search, then the rest) per data-model.md `Settings.myCurrencies`, then run an unslop pass, in `src/app/settings/currencies.tsx`
-- [ ] T062 [P] [US7] Build the base currency picker per data-model.md `Settings.baseCurrency` (choosing one also adds it to «Мои валюты»), then run an unslop pass, in `src/app/settings/base-currency.tsx`
+- [x] T060 [US7] Build the Settings screen with groups Валюты (base currency, «Мои валюты»), Траты (Категории), Напоминания (default days, notification status) and О приложении (privacy policy link, rates attribution, version), then run an unslop pass, in `src/app/settings/index.tsx`
+- [x] T061 [P] [US7] Build «Мои валюты» (checked currencies on top, the base currency locked, search, then the rest) per data-model.md `Settings.myCurrencies`, then run an unslop pass, in `src/app/settings/currencies.tsx`
+- [x] T062 [P] [US7] Build the base currency picker per data-model.md `Settings.baseCurrency` (choosing one also adds it to «Мои валюты»), then run an unslop pass, in `src/app/settings/base-currency.tsx`
 
 **Checkpoint**: quickstart scenario 7 passes; totals switch currency while row amounts stay unchanged.
 Commit: `feat(settings): base currency, my currencies and reminders`.

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Modal, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { currencyName } from '@/shared/i18n';
+import { currencyName, searchCurrencies } from '@/shared/i18n';
 import { CURRENCY_CODES, type CurrencyCode } from '@/shared/lib/currency';
 import { makeStyles, useTheme } from '@/shared/theme';
 
@@ -25,15 +25,7 @@ export function CurrencyPicker({ visible, selected, onSelect, onClose }: Currenc
   const styles = useStyles();
   const [query, setQuery] = useState('');
 
-  const items = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase('ru');
-    return CURRENCY_CODES.filter(
-      (code) =>
-        q === '' ||
-        code.toLowerCase().includes(q) ||
-        currencyName(code).toLocaleLowerCase('ru').includes(q),
-    );
-  }, [query]);
+  const items = useMemo(() => searchCurrencies(CURRENCY_CODES, query), [query]);
 
   const close = () => {
     setQuery('');

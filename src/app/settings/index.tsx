@@ -1,65 +1,113 @@
-import { router } from 'expo-router';
+import Constants from 'expo-constants';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Linking, View } from 'react-native';
 
-import { makeStyles, useTheme } from '@/shared/theme';
-import { AppText } from '@/shared/ui/AppText';
-import { Icon, type IconName } from '@/shared/ui/Icon';
+import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
+import { useSettings } from '@/entities/settings/store';
+import {
+  getNotificationPermission,
+  type NotificationPermission,
+} from '@/shared/notifications/permissions';
+import { makeStyles } from '@/shared/theme';
 import { Screen } from '@/shared/ui/Screen';
+import { Segmented } from '@/shared/ui/Segmented';
+import { SettingsGroup, SettingsRow } from '@/shared/ui/SettingsRow';
 
-// Only «Категории» for now; currencies, reminders and «О приложении» come with US7 (T060).
+/** ExchangeRate-API's free endpoint asks for this attribution link. */
+const RATES_URL = 'https://www.exchangerate-api.com';
+
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const styles = useStyles();
+  const baseCurrency = useSettings((s) => s.baseCurrency);
+  const myCurrencies = useSettings((s) => s.myCurrencies);
+  const remindDays = useSettings((s) => s.defaultRemindDaysBefore);
+  const setRemindDays = useSettings((s) => s.setDefaultRemindDaysBefore);
+  const [permission, setPermission] = useState<NotificationPermission>('undetermined');
+
+  useFocusEffect(
+    useCallback(() => {
+      void getNotificationPermission().then(setPermission);
+    }, []),
+  );
+
+  const notificationsValue =
+    permission === 'granted'
+      ? t('settings.notificationsOn')
+      : permission === 'denied'
+        ? t('settings.notificationsOff')
+        : t('settings.notificationsAsk');
+
   return (
     <Screen edges={['bottom']}>
-      <View style={styles.card}>
+      <SettingsGroup title={t('settings.groupCurrencies')}>
+        <SettingsRow
+          icon="cash-multiple"
+          label={t('settings.baseCurrency')}
+          value={baseCurrency}
+          onPress={() => router.push('/settings/base-currency')}
+        />
+        <SettingsRow
+          icon="format-list-checks"
+          label={t('settings.currencies')}
+          value={myCurrencies.join(', ')}
+          onPress={() => router.push('/settings/currencies')}
+        />
+      </SettingsGroup>
+
+      <SettingsGroup title={t('settings.groupExpenses')}>
         <SettingsRow
           icon="shape-outline"
           label={t('settings.categories')}
           onPress={() => router.push('/settings/categories')}
         />
-      </View>
+      </SettingsGroup>
+
+      <SettingsGroup title={t('settings.groupReminders')}>
+        <View style={styles.inline}>
+          <SettingsRow icon="bell-outline" label={t('settings.defaultRemind')} />
+          <View style={styles.segmented}>
+            <Segmented
+              options={REMIND_DAYS_OPTIONS.map((d) => ({
+                value: String(d) as `${RemindDaysBefore}`,
+                label: t(`recurring.remindOptions.${d}`),
+              }))}
+              value={String(remindDays) as `${RemindDaysBefore}`}
+              onChange={(v) => setRemindDays(Number(v) as RemindDaysBefore)}
+            />
+          </View>
+        </View>
+        <SettingsRow
+          icon={permission === 'denied' ? 'bell-off-outline' : 'bell-check-outline'}
+          label={t('settings.notifications')}
+          value={notificationsValue}
+          // Only a refusal needs a way out: the system won't ask again, so we send to settings.
+          onPress={permission === 'denied' ? () => void Linking.openSettings() : undefined}
+          external
+        />
+      </SettingsGroup>
+
+      <SettingsGroup title={t('settings.groupAbout')}>
+        <SettingsRow
+          icon="swap-horizontal"
+          label={t('settings.rates')}
+          value={t('settings.ratesSource')}
+          onPress={() => void Linking.openURL(RATES_URL)}
+          external
+        />
+        <SettingsRow
+          icon="information-outline"
+          label={t('settings.version')}
+          value={Constants.expoConfig?.version ?? '—'}
+        />
+      </SettingsGroup>
     </Screen>
   );
 }
 
-function SettingsRow({
-  icon,
-  label,
-  onPress,
-}: {
-  icon: IconName;
-  label: string;
-  onPress: () => void;
-}) {
-  const theme = useTheme();
-  const styles = useStyles();
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-    >
-      <Icon name={icon} size={22} color={theme.colors.textSecondary} />
-      <AppText variant="bodyLarge" style={styles.label}>
-        {label}
-      </AppText>
-      <Icon name="chevron-right" size={22} color={theme.colors.textMuted} />
-    </Pressable>
-  );
-}
-
 const useStyles = makeStyles((t) => ({
-  card: { backgroundColor: t.colors.surface, borderRadius: t.radius.lg, overflow: 'hidden' },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: t.spacing.md,
-    minHeight: 56,
-    paddingHorizontal: t.spacing.lg,
-  },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
-  label: { flex: 1 },
+  inline: { paddingBottom: t.spacing.lg },
+  segmented: { paddingHorizontal: t.spacing.lg },
 }));

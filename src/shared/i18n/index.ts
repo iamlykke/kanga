@@ -56,6 +56,16 @@ export function currencyName(code: CurrencyCode): string {
   return i18n.t(`currency.${code as keyof (typeof ru)['currency']}`);
 }
 
+/** Currencies whose code or Russian name contains the query; all of them for an empty query. */
+export function searchCurrencies(codes: readonly CurrencyCode[], query: string): CurrencyCode[] {
+  const q = query.trim().toLocaleLowerCase('ru');
+  if (q === '') return [...codes];
+  return codes.filter(
+    (code) =>
+      code.toLowerCase().includes(q) || currencyName(code).toLocaleLowerCase('ru').includes(q),
+  );
+}
+
 /** «ноябре», for «Потрачено в ноябре». */
 export function monthPrepositional(date: IsoDate): string {
   return i18n.t(`months.prepositional.${monthKey(date)}`);
