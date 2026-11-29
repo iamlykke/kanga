@@ -114,11 +114,11 @@ Commit: `feat(wallets): wallets with top-up, balance fix and total money`.
 **Independent Test**: quickstart.md scenario 2
 
 - [x] T036 [US2] Add `addExpense`, `updateExpense` (wallet changes are allowed only to a same-currency, non-deleted wallet) and `deleteExpense` to the operation repo, and update `Settings.lastUsedWalletId` on save, in `src/entities/operation/repo.ts`
-- [ ] T037 [P] [US2] Build `CategoryGrid` (favorites as 4-column tiles plus «Ещё» opening the full list), then run an unslop pass, in `src/entities/category/ui/CategoryGrid.tsx`
-- [ ] T038 [P] [US2] Build `WalletChips` (quick-pick wallets, colored dot, currency; «Другой» opens the hidden ones), then run an unslop pass, in `src/entities/wallet/ui/WalletChips.tsx`
-- [ ] T039 [US2] Build `ExpenseForm` (autofocused AmountInput with the currency taken from the selected wallet, WalletChips defaulting to `Settings.lastUsedWalletId` or the only wallet, CategoryGrid, date row with a date picker, note field per data-model.md `Operation.note`, «Сохранить»; amount > 0 validation shown next to the field), then run an unslop pass, in `src/entities/operation/ui/ExpenseForm.tsx`
-- [ ] T040 [US2] Wire «Добавить трату» and the edit route with a delete action, plus a «+» button on Home that opens it, then run an unslop pass, in `src/app/expense/new.tsx`, `src/app/expense/[id].tsx` and `src/app/(tabs)/index.tsx`
-- [ ] T041 [US2] Add a component test: the default wallet is preselected, an amount of 0 shows the error, and saving reduces the balance, in `src/entities/operation/ui/ExpenseForm.test.tsx`
+- [x] T037 [P] [US2] Build `CategoryGrid` (favorites as 4-column tiles plus «Ещё» opening the full list), then run an unslop pass, in `src/entities/category/ui/CategoryGrid.tsx`
+- [x] T038 [P] [US2] Build `WalletChips` (quick-pick wallets, colored dot, currency; «Другой» opens the hidden ones), then run an unslop pass, in `src/entities/wallet/ui/WalletChips.tsx`
+- [x] T039 [US2] Build `ExpenseForm` (autofocused AmountInput with the currency taken from the selected wallet, WalletChips defaulting to `Settings.lastUsedWalletId` or the only wallet, CategoryGrid, date row with a date picker, note field per data-model.md `Operation.note`, «Сохранить»; amount > 0 validation shown next to the field), then run an unslop pass, in `src/entities/operation/ui/ExpenseForm.tsx`
+- [x] T040 [US2] Wire «Добавить трату» and the edit route with a delete action, plus a «+» button on Home that opens it, then run an unslop pass, in `src/app/expense/new.tsx`, `src/app/expense/[id].tsx` and `src/app/(tabs)/index.tsx`
+- [x] T041 [US2] Add a component test: the default wallet is preselected, an amount of 0 shows the error, and saving reduces the balance, in `src/entities/operation/ui/ExpenseForm.test.tsx`
 
 **Checkpoint**: quickstart scenario 2 passes on the phone.
 Commit: `feat(expenses): add, edit and delete expenses`.

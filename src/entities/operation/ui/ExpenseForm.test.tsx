@@ -1,0 +1,94 @@
+import { describe, expect, it, jest } from '@jest/globals';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import '@/shared/i18n';
+import type { Category, Wallet } from '@/shared/db/schema';
+import { asCurrencyCode } from '@/shared/lib/currency';
+import { asIsoDate } from '@/shared/lib/dates';
+import { ThemeProvider } from '@/shared/theme';
+
+import { ExpenseForm, type ExpenseSubmit } from './ExpenseForm';
+
+const wallet = (id: string, name: string, quickPick = true): Wallet => ({
+  id,
+  name,
+  currency: asCurrencyCode('RSD'),
+  initialMinor: 0,
+  color: 'violet',
+  quickPick,
+  createdAt: '2026-11-01T00:00:00.000Z',
+  deletedAt: null,
+});
+
+const food: Category = {
+  id: 'food',
+  name: 'Еда',
+  icon: 'cart-outline',
+  color: 'teal',
+  isStarter: true,
+  isFavorite: true,
+  isFallback: false,
+  sortOrder: 0,
+};
+
+const metrics = {
+  frame: { x: 0, y: 0, width: 390, height: 844 },
+  insets: { top: 0, left: 0, right: 0, bottom: 0 },
+};
+
+async function renderForm(onSubmit: (values: ExpenseSubmit) => void) {
+  await render(
+    <SafeAreaProvider initialMetrics={metrics}>
+      <ThemeProvider>
+        <ExpenseForm
+          wallets={[wallet('personal', 'Личный'), wallet('business', 'Бизнес')]}
+          categories={[food]}
+          defaultValues={{
+            amount: '',
+            walletId: 'business',
+            categoryId: '',
+            date: asIsoDate('2026-11-29'),
+            note: '',
+          }}
+          onSubmit={onSubmit}
+        />
+      </ThemeProvider>
+    </SafeAreaProvider>,
+  );
+}
+
+describe('ExpenseForm', () => {
+  it('preselects the default wallet', async () => {
+    await renderForm(jest.fn());
+    expect(screen.getByRole('button', { name: /Бизнес/, selected: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Личный/, selected: false })).toBeTruthy();
+  });
+
+  it('shows an error next to a zero amount and does not save', async () => {
+    const onSubmit = jest.fn();
+    await renderForm(onSubmit);
+    await fireEvent.changeText(screen.getByLabelText('Сумма'), '0');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Сохранить' }));
+
+    expect(await screen.findByText('Сумма должна быть больше нуля')).toBeTruthy();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('saves the amount in minor units with the chosen wallet and category', async () => {
+    const onSubmit = jest.fn<(values: ExpenseSubmit) => void>();
+    await renderForm(onSubmit);
+    await fireEvent.changeText(screen.getByLabelText('Сумма'), '150');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Сохранить' }));
+
+    await screen.findByLabelText('Сумма'); // let the async submit settle
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({
+      amountMinor: 150,
+      walletId: 'business',
+      categoryId: 'food',
+    });
+  });
+});

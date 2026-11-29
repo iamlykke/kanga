@@ -26,3 +26,7 @@ export const walletTotalsQuery = (db: Db) =>
     })
     .from(operations)
     .groupBy(operations.walletId, operations.kind);
+
+/** Every wallet, deleted ones included, so an old expense still finds its wallet. */
+export const allWalletsQuery = (db: Db) =>
+  db.select().from(wallets).orderBy(asc(wallets.createdAt));

@@ -1,26 +1,39 @@
 import { forwardRef } from 'react';
-import { TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
+import { TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { makeStyles, useTheme } from '@/shared/theme';
 
+import { Icon, type IconName } from './Icon';
+
 interface TextFieldProps extends TextInputProps {
   invalid?: boolean;
+  /** Leading icon, e.g. a pencil for the note field. */
+  icon?: IconName;
 }
 
 export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function TextField(
-  { invalid = false, style, ...rest },
+  { invalid = false, icon, style, ...rest },
   ref,
 ) {
   const theme = useTheme();
   const styles = useStyles();
-  return (
+  const input = (
     <TextInput
       ref={ref}
       placeholderTextColor={theme.colors.textMuted}
       selectionColor={theme.colors.accent}
-      style={[styles.input, invalid && styles.invalid, style]}
+      style={[styles.input, icon && styles.withIcon, invalid && styles.invalid, style]}
       {...rest}
     />
+  );
+  if (!icon) return input;
+  return (
+    <View style={styles.wrap}>
+      <View style={styles.icon} pointerEvents="none">
+        <Icon name={icon} color={theme.colors.textSecondary} />
+      </View>
+      {input}
+    </View>
   );
 });
 
@@ -36,4 +49,7 @@ const useStyles = makeStyles((t) => ({
     borderColor: 'transparent',
   },
   invalid: { borderColor: t.colors.danger },
+  wrap: { justifyContent: 'center' },
+  icon: { position: 'absolute', left: t.spacing.lg, zIndex: 1 },
+  withIcon: { paddingLeft: t.spacing.lg + 20 + t.spacing.md },
 }));
