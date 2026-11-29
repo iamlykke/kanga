@@ -175,7 +175,7 @@ export function WalletForm({
 }
 
 const useStyles = makeStyles((t) => ({
-  form: { gap: t.spacing.xl },
+  form: { gap: t.spacing.xl, paddingTop: t.spacing.sm },
   locked: { gap: t.spacing.xs },
   fee: { gap: t.spacing.sm },
 }));

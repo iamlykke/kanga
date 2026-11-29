@@ -232,7 +232,8 @@ export function ExpenseForm({
 
 const useStyles = makeStyles((t) => ({
   form: { gap: t.spacing.xl, paddingTop: t.spacing.sm },
-  amount: { alignItems: 'center', gap: t.spacing.xs },
+  // The currency chips belong to the amount, so they sit closer to it (16) than the next block (24).
+  amount: { alignItems: 'center', gap: t.spacing.lg },
   rows: { gap: t.spacing.sm },
 }));
 
