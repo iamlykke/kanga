@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A pocket with a coin tucked in off-centre, like a joey peeking out of the pouch.
+       The pocket lip has an arc notch concentric with the coin, so the gap is an even 10 units. -->
+  <g fill="#000" transform="translate(0,-6)">
+    <circle cx="152" cy="92" r="28"/>
+    <path d="M52 110 H117.9 A38 38 0 0 0 186.1 110 H204 V140 A76 76 0 0 1 52 140 Z"/>
+  </g>
+</svg>

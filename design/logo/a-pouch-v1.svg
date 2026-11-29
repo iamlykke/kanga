@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <g transform="translate(0,-12)" fill="#000">
+    <!-- coin = the joey peeking out -->
+    <circle cx="128" cy="94" r="28"/>
+    <!-- pouch: flat lip with a notch around the coin, deep round bottom -->
+    <path d="M48 112 H96.3 A36 36 0 0 0 159.7 112 H208 V136 A80 80 0 0 1 48 136 Z"/>
+  </g>
+</svg>

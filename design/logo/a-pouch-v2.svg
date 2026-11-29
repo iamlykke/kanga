@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A pocket (rounded-bottom pouch, lip dipping in a soft curve) with a coin tucked in off-centre,
+       like a joey peeking out. The coin is cut from the pocket by an even gap. -->
+  <g fill="#000">
+    <circle cx="152" cy="92" r="30"/>
+    <path fill-rule="evenodd" d="
+      M52 104 Q128 128 204 104 L204 148 A76 76 0 0 1 52 148 Z
+      M152 92 m-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z"/>
+  </g>
+</svg>

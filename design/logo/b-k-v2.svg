@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- K with round terminals; a coin sits in the open angle, held like something in a pocket. -->
+  <g fill="none" stroke="#000" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 62 V194"/>
+    <path d="M182 62 L110 128 L182 194"/>
+  </g>
+  <circle cx="190" cy="128" r="20" fill="#000"/>
+</svg>

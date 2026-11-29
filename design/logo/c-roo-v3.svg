@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Kangaroo in profile built from ellipses; the pouch holds a coin (a real hole in the final cut). -->
+  <g fill="#000" transform="translate(-8,0)">
+    <ellipse cx="150" cy="160" rx="48" ry="62" transform="rotate(-22 150 160)"/>
+    <ellipse cx="116" cy="106" rx="22" ry="40" transform="rotate(-28 116 106)"/>
+    <path d="M58 76 C62 64 86 52 104 52 C118 52 124 62 120 72 C116 82 98 84 84 82 Z"/>
+    <ellipse cx="112" cy="36" rx="8" ry="22" transform="rotate(14 112 36)"/>
+    <ellipse cx="98" cy="38" rx="7" ry="19" transform="rotate(-6 98 38)"/>
+    <path d="M178 172 L244 222 Q246 232 236 232 L166 206 Z"/>
+    <rect x="88" y="214" width="96" height="16" rx="8"/>
+    <rect x="86" y="120" width="34" height="11" rx="5.5" transform="rotate(30 86 120)"/>
+  </g>
+  <circle cx="128" cy="166" r="15" fill="#fff"/>
+</svg>

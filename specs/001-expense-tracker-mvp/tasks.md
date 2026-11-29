@@ -211,7 +211,7 @@ Commit: `feat(settings): base currency, my currencies and reminders`.
 - [ ] T063 Run quickstart scenarios 8 (offline) and 9 (persistence) and fix what fails, in the affected files
 - [ ] T064 [P] Accessibility pass: labels on icon buttons, 44 pt targets, contrast against the tokens, overdue state not marked by color alone, across `src/shared/ui/` and `src/entities/*/ui/`
 - [ ] T065 [P] Run a final unslop pass across all four tabs and all four forms together for consistency, in `src/app/` and `src/entities/*/ui/`
-- [ ] T066 [P] Add the app icon, splash screen and adaptive icon, in `assets/` and `app.json`
+- [x] T066 [P] Add the app icon, splash screen and adaptive icon, in `assets/` and `app.json`
 - [ ] T067 Write the privacy policy page text (data stays on the device; the only network call is for exchange rates; Android Auto Backup may copy app data into the user's own Google account) in `docs/privacy-policy.md`
 - [ ] T068 Configure EAS Build for an Android AAB (`eas.json` with a production profile and `versionCode` auto-increment) and confirm `android.allowBackup: true` (FR-029a), in `eas.json` and `app.json`
 - [ ] T069 Write a README (what the app does, stack, structure, how to run, screenshots) in `README.md`
