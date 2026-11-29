@@ -1,5 +1,10 @@
+import { z } from 'zod';
+
 import type { OperationRow } from '@/shared/db/schema';
+import type { CurrencyCode } from '@/shared/lib/currency';
 import type { IsoDate } from '@/shared/lib/dates';
+import { parseAmountInput } from '@/shared/lib/money';
+import { isoDateSchema } from '@/shared/lib/zod';
 
 /**
  * A wallet operation as the app sees it (data-model.md: Operation.kind, Operation.amountMinor,
@@ -39,3 +44,31 @@ export function toOperation(row: OperationRow): Operation {
       return { ...base, kind: 'adjustment' };
   }
 }
+
+/**
+ * Expense form (data-model.md: Operation.amountMinor, Operation.note). The amount is the raw
+ * text and is parsed against the selected wallet's currency, which only the caller knows, so
+ * the schema is built per form with a currency lookup.
+ */
+export function expenseFormSchema(currencyOf: (walletId: string) => CurrencyCode | undefined) {
+  return z
+    .object({
+      amount: z.string(),
+      walletId: z.string().min(1, 'errors.walletRequired'),
+      categoryId: z.string().min(1, 'errors.categoryRequired'),
+      date: isoDateSchema,
+      note: z.string().trim().max(80, 'errors.noteTooLong'),
+    })
+    .superRefine((value, ctx) => {
+      const currency = currencyOf(value.walletId);
+      if (!currency) return; // reported by walletId
+      const minor = parseAmountInput(value.amount, currency);
+      if (minor === null) {
+        ctx.addIssue({ code: 'custom', path: ['amount'], message: 'errors.amountInvalid' });
+      } else if (minor === 0) {
+        ctx.addIssue({ code: 'custom', path: ['amount'], message: 'errors.amountPositive' });
+      }
+    });
+}
+
+export type ExpenseFormValues = z.infer<ReturnType<typeof expenseFormSchema>>;

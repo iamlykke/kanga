@@ -78,3 +78,89 @@ export function setBalance(
     );
   });
 }
+
+export interface ExpenseInput {
+  walletId: string;
+  categoryId: string;
+  amountMinor: number;
+  date: IsoDate;
+  note: string | null;
+}
+
+function assertPositive(amountMinor: number) {
+  if (!Number.isSafeInteger(amountMinor) || amountMinor <= 0) {
+    throw new Error('Expense amount must be a positive integer of minor units');
+  }
+}
+
+/** Records an expense; the wallet's balance drops because balances are derived (FR-006, FR-007). */
+export function addExpense(db: Db, input: ExpenseInput, now: Date = new Date()): string {
+  assertPositive(input.amountMinor);
+  const id = newId();
+  const stamp = now.toISOString();
+  db.insert(operations)
+    .values({
+      id,
+      kind: 'expense',
+      walletId: input.walletId,
+      categoryId: input.categoryId,
+      amountMinor: input.amountMinor,
+      date: input.date,
+      note: input.note?.trim() || null,
+      createdAt: stamp,
+      updatedAt: stamp,
+    })
+    .run();
+  return id;
+}
+
+/**
+ * Edits an expense. Moving it to another wallet is allowed only when that wallet is live and
+ * has the same currency: the amount is stored in the wallet's currency (spec, edge cases).
+ */
+export function updateExpense(
+  db: Db,
+  id: string,
+  input: ExpenseInput,
+  now: Date = new Date(),
+): void {
+  assertPositive(input.amountMinor);
+  db.transaction((tx) => {
+    const current = tx
+      .select({ walletId: operations.walletId, kind: operations.kind })
+      .from(operations)
+      .where(eq(operations.id, id))
+      .get();
+    if (!current || current.kind !== 'expense') throw new Error(`Expense ${id} not found`);
+
+    if (current.walletId !== input.walletId) {
+      const [from, to] = [current.walletId, input.walletId].map((walletId) =>
+        tx
+          .select({ currency: wallets.currency, deletedAt: wallets.deletedAt })
+          .from(wallets)
+          .where(eq(wallets.id, walletId))
+          .get(),
+      );
+      if (!to || to.deletedAt !== null || to.currency !== from?.currency) {
+        throw new Error('An expense can only move to a live wallet with the same currency');
+      }
+    }
+
+    tx.update(operations)
+      .set({
+        walletId: input.walletId,
+        categoryId: input.categoryId,
+        amountMinor: input.amountMinor,
+        date: input.date,
+        note: input.note?.trim() || null,
+        updatedAt: now.toISOString(),
+      })
+      .where(eq(operations.id, id))
+      .run();
+  });
+}
+
+/** Deleting an expense gives the money back to its wallet, since balances are derived (FR-009). */
+export function deleteExpense(db: Db, id: string): void {
+  db.delete(operations).where(eq(operations.id, id)).run();
+}
