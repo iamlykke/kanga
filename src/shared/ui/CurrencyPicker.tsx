@@ -65,6 +65,7 @@ export function CurrencyPicker({ visible, selected, onSelect, onClose }: Currenc
           data={items}
           keyExtractor={(code) => code}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.list}
           ListEmptyComponent={
             <AppText variant="body" tone="secondary" style={styles.empty}>
