@@ -54,6 +54,8 @@ export function SettingsRow({ icon, label, value, onPress, external = false }: S
       onPress={onPress}
       accessibilityRole={external ? 'link' : 'button'}
       accessibilityLabel={value ? `${label}: ${value}` : label}
+      // A row inside a white card: a grey highlight, not the card's dip.
+      tone="screen"
       style={styles.row}
     >
       {content}
