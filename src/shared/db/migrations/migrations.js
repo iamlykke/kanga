@@ -5,6 +5,7 @@ import m0000 from './0000_init.sql';
 import m0001 from './0001_fallback_category_icon.sql';
 import m0002 from './0002_transfers.sql';
 import m0003 from './0003_foreign_currency.sql';
+import m0004 from './0004_incomes_auto_debit.sql';
 
 export default {
   journal,
@@ -13,5 +14,6 @@ export default {
     m0001,
     m0002,
     m0003,
+    m0004,
   },
 };

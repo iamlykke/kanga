@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { INCOME_SOURCES } from '@/entities/operation/income';
 import { addTopup, setBalance } from '@/entities/operation/repo';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
+import type { IncomeSource } from '@/shared/db/schema';
 import { errorText } from '@/shared/i18n';
 import { applyKey, type KeypadKey } from '@/shared/lib/keypad';
 import {
@@ -21,6 +23,7 @@ import { AmountInput } from '@/shared/ui/AmountInput';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
+import { Chip } from '@/shared/ui/Chip';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Keypad } from '@/shared/ui/Keypad';
@@ -44,6 +47,8 @@ export default function WalletAmountScreen() {
   const [error, setError] = useState<string>();
   const insets = useSafeAreaInsets();
   const [pickOpen, setPickOpen] = useState(false);
+  // Optional: a top-up with a source is income («Пришло за месяц»), without one it isn't.
+  const [source, setSource] = useState<IncomeSource | null>(null);
 
   if (!wallet) {
     return (
@@ -81,7 +86,7 @@ export default function WalletAmountScreen() {
     if (minor === null) return setError('errors.amountInvalid');
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
     if (isBalance) setBalance(db, wallet.id, minor);
-    else addTopup(db, wallet.id, minor);
+    else addTopup(db, wallet.id, minor, source);
     router.back();
   };
 
@@ -123,6 +128,25 @@ export default function WalletAmountScreen() {
             {hint}
           </AppText>
         ) : null}
+        {!isBalance && (
+          <View style={styles.sources}>
+            <AppText variant="footnote" tone="secondary" weight="medium">
+              {t('income.title')}
+            </AppText>
+            <View style={styles.sourceChips}>
+              {INCOME_SOURCES.map((s) => (
+                <Chip
+                  key={s.id}
+                  label={t(`income.sources.${s.id}`)}
+                  selected={source === s.id}
+                  // Tapping the chosen one again makes it a plain top-up.
+                  onPress={() => setSource(source === s.id ? null : s.id)}
+                  onSheet
+                />
+              ))}
+            </View>
+          </View>
+        )}
       </View>
       <BottomSheet visible={pickOpen} title={title} onClose={() => setPickOpen(false)}>
         {wallets.map((w) => (
@@ -175,6 +199,14 @@ const useStyles = makeStyles((t) => ({
   },
   walletPressed: { backgroundColor: t.colors.surfacePressed },
   dot: { width: 8, height: 8, borderRadius: 4 },
+  sources: { alignItems: 'center', gap: t.spacing.sm, marginTop: t.spacing.lg },
+  sourceChips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: t.spacing.sm,
+    paddingHorizontal: t.spacing.lg,
+  },
   option: {
     flexDirection: 'row',
     alignItems: 'center',

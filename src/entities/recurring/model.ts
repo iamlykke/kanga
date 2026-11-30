@@ -23,8 +23,18 @@ export const recurringFormSchema = z
     period: z.enum(PERIODS),
     nextDate: isoDateSchema,
     remindDaysBefore: z.union(REMIND_DAYS_OPTIONS.map((n) => z.literal(n))),
+    /** «Списывается сам»: needs a wallet and a category to record the expense in. */
+    autoDebit: z.boolean(),
+    walletId: z.string().nullable(),
+    categoryId: z.string().nullable(),
   })
   .superRefine((value, ctx) => {
+    if (value.autoDebit && !value.walletId) {
+      ctx.addIssue({ code: 'custom', path: ['walletId'], message: 'errors.walletRequired' });
+    }
+    if (value.autoDebit && !value.categoryId) {
+      ctx.addIssue({ code: 'custom', path: ['categoryId'], message: 'errors.categoryRequired' });
+    }
     if (value.amount.trim() === '') {
       ctx.addIssue({ code: 'custom', path: ['amount'], message: 'errors.amountRequired' });
       return;

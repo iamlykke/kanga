@@ -43,6 +43,9 @@ export const categories = sqliteTable('categories', {
   sortOrder: integer('sort_order').notNull().default(0),
 });
 
+/** Where a top-up came from; null for top-ups recorded before incomes existed. */
+export type IncomeSource = 'salary' | 'freelance' | 'refund' | 'gift' | 'other';
+
 export type OperationKind = 'expense' | 'topup' | 'adjustment' | 'transfer_out' | 'transfer_in';
 
 /**
@@ -68,6 +71,8 @@ export const operations = sqliteTable(
      */
     paidAmountMinor: integer('paid_amount_minor'),
     paidCurrency: text('paid_currency').$type<CurrencyCode>(),
+    /** Top-ups only: «Зарплата», «Фриланс»… Null for every other kind and for old top-ups. */
+    incomeSource: text('income_source').$type<IncomeSource>(),
     /** Links the two halves of a transfer; null for every other kind. */
     transferId: text('transfer_id'),
     date: text('date').$type<IsoDate>().notNull(),
@@ -91,6 +96,10 @@ export const operations = sqliteTable(
       sql`${t.kind} <> 'expense' or ${t.categoryId} is not null`,
     ),
     check(
+      'operations_income_source_check',
+      sql`${t.incomeSource} is null or (${t.kind} = 'topup' and ${t.incomeSource} in ('salary', 'freelance', 'refund', 'gift', 'other'))`,
+    ),
+    check(
       'operations_amount_check',
       sql`(${t.kind} = 'adjustment' and ${t.amountMinor} <> 0) or ${t.amountMinor} > 0`,
     ),
@@ -110,6 +119,13 @@ export const recurringPayments = sqliteTable(
     anchorDay: integer('anchor_day').notNull(),
     nextDate: text('next_date').$type<IsoDate>().notNull(),
     remindDaysBefore: integer('remind_days_before').notNull().default(1),
+    /**
+     * Debited by itself (Spotify): on its date an expense is recorded from `walletId` in
+     * `categoryId` and the date moves on. Off (rent paid by hand): only a reminder.
+     */
+    autoDebit: integer('auto_debit', { mode: 'boolean' }).notNull().default(false),
+    walletId: text('wallet_id').references(() => wallets.id),
+    categoryId: text('category_id').references(() => categories.id),
     notificationIds: text('notification_ids', { mode: 'json' })
       .$type<string[]>()
       .notNull()
@@ -120,6 +136,10 @@ export const recurringPayments = sqliteTable(
     check('recurring_period_check', sql`${t.period} in ('week', 'month', 'year')`),
     check('recurring_anchor_check', sql`${t.anchorDay} between 1 and 31`),
     check('recurring_amount_check', sql`${t.amountMinor} > 0`),
+    check(
+      'recurring_auto_debit_check',
+      sql`${t.autoDebit} = 0 or (${t.walletId} is not null and ${t.categoryId} is not null)`,
+    ),
   ],
 );
 

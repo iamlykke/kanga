@@ -15,12 +15,17 @@ import {
   type DaySection,
   type MonthExpense,
 } from '@/entities/operation/aggregate';
-import { firstExpenseDateQuery, monthExpensesQuery } from '@/entities/operation/queries';
+import {
+  firstExpenseDateQuery,
+  monthExpensesQuery,
+  monthIncomeQuery,
+} from '@/entities/operation/queries';
 import { ExpenseRow } from '@/entities/operation/ui/ExpenseRow';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import { db } from '@/shared/db/client';
 import { formatDayMonth, monthPrepositional, monthTitle } from '@/shared/i18n';
+import { sumInBase } from '@/shared/lib/convert';
 import { formatMoney } from '@/shared/lib/money';
 import {
   monthRange,
@@ -56,6 +61,7 @@ export default function HomeScreen() {
     lastMonthDay.slice(0, 7),
   ]);
   const lastRows: MonthExpense[] = lastData;
+  const { data: incomeRows } = useLiveQuery(monthIncomeQuery(db, month), [month.slice(0, 7)]);
   const { data: categories } = useLiveQuery(categoriesQuery(db));
   const { data: firstExpense } = useLiveQuery(firstExpenseDateQuery(db));
   const firstYear = Number((firstExpense[0]?.date ?? todayDate).slice(0, 4));
@@ -77,6 +83,12 @@ export default function HomeScreen() {
       delta: monthDelta(spent.totalMinor, lastSpent.totalMinor),
     };
   }, [rows, lastRows, baseCurrency, rates, todayDate, lastMonthDay]);
+
+  const income = useMemo(
+    () => sumInBase(incomeRows, baseCurrency, rates),
+    [incomeRows, baseCurrency, rates],
+  );
+  const incomeText = `+${formatMoney(income.totalMinor, baseCurrency)}`;
 
   const lastMonth = monthPrepositional(lastMonthDay);
   const deltaLabel =
@@ -114,7 +126,18 @@ export default function HomeScreen() {
         badge={
           delta !== null && deltaLabel ? <DeltaChip percent={delta} label={deltaLabel} /> : null
         }
-      />
+      >
+        {income.totalMinor > 0 ? (
+          <View style={styles.income}>
+            <AppText variant="footnote" tone="onInkMuted">
+              {t('income.cameIn')}
+            </AppText>
+            <AppText variant="body" weight="semibold" style={styles.incomeValue}>
+              {income.approx ? t('common.approx', { value: incomeText }) : incomeText}
+            </AppText>
+          </View>
+        ) : null}
+      </TotalCard>
       <TopCategories shares={shares} icons={icons} base={baseCurrency} />
     </View>
   );
@@ -189,4 +212,14 @@ const useStyles = makeStyles((t) => ({
     paddingBottom: t.spacing.md,
   },
   rowGap: { height: t.spacing.sm },
+  // «Пришло за месяц» under a line, like «Я должен» on Debts.
+  income: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: t.spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: t.colors.inkRaised,
+  },
+  incomeValue: { color: t.colors.onInkSuccess },
 }));

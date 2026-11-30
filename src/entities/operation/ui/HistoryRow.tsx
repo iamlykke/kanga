@@ -7,6 +7,7 @@ import { AppText } from '@/shared/ui/AppText';
 import { Icon, type IconName } from '@/shared/ui/Icon';
 import { Money } from '@/shared/ui/Money';
 
+import { incomeIcon } from '../income';
 import type { WalletHistoryRow } from '../queries';
 import { PressableSurface } from '@/shared/ui/PressableSurface';
 
@@ -51,11 +52,12 @@ export const HistoryRow = memo(function HistoryRow({ row, onPress }: HistoryRowP
         };
       }
       case 'topup':
+        // Income is named by its source: «Зарплата +120 000».
         return {
-          icon: 'plus',
-          tint: theme.colors.accentTint,
-          onTint: theme.colors.accent,
-          title: t('wallet.topupRow'),
+          icon: row.incomeSource ? incomeIcon(row.incomeSource) : 'plus',
+          tint: row.incomeSource ? theme.colors.successTint : theme.colors.accentTint,
+          onTint: row.incomeSource ? theme.colors.success : theme.colors.accent,
+          title: row.incomeSource ? t(`income.sources.${row.incomeSource}`) : t('wallet.topupRow'),
           subtitle: null,
           sign: '+',
         };

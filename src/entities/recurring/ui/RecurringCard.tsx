@@ -27,12 +27,18 @@ export const RecurringCard = memo(function RecurringCard({
   const { t } = useTranslation();
   const styles = useStyles();
   const soon = payment.nextDate === today || payment.nextDate === addDays(today, 1);
-  const date =
+  const day =
     payment.nextDate === today
-      ? t('date.today')
+      ? t('date.today').toLocaleLowerCase()
       : payment.nextDate === addDays(today, 1)
-        ? t('date.tomorrow')
+        ? t('date.tomorrow').toLocaleLowerCase()
         : formatDayMonth(payment.nextDate);
+  // «Спишется 5 декабря» for auto-debits; «Оплатить до 5 декабря» when it's on me.
+  const date = payment.autoDebit
+    ? t('recurring.debitsOn', { date: day })
+    : payment.nextDate === today
+      ? t('recurring.payToday')
+      : t('recurring.payBy', { date: day });
   const every = t(`recurring.every.${payment.period}`);
 
   return (
@@ -49,10 +55,15 @@ export const RecurringCard = memo(function RecurringCard({
           <AppText variant="footnote" tone="muted" numberOfLines={1}>
             {/* «Сегодня» and «Завтра» are the dates that need attention, so only they get the accent. */}
             <Text style={soon ? styles.soon : undefined}>{date}</Text>
-            {` · ${every}`}
           </AppText>
         </View>
-        <Money amountMinor={payment.amountMinor} currency={payment.currency} />
+        {/* The period goes under the amount, so the date line never gets cut. */}
+        <View style={styles.amount}>
+          <Money amountMinor={payment.amountMinor} currency={payment.currency} />
+          <AppText variant="caption" tone="muted">
+            {t(`recurring.per.${payment.period}`)}
+          </AppText>
+        </View>
       </View>
     </Card>
   );
@@ -61,5 +72,6 @@ export const RecurringCard = memo(function RecurringCard({
 const useStyles = makeStyles((t) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.md },
   text: { flex: 1, minWidth: 0, gap: 2 },
+  amount: { alignItems: 'flex-end', gap: 1 },
   soon: { color: t.colors.accent, fontFamily: t.font.family['500'] },
 }));

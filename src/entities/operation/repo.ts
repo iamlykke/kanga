@@ -1,7 +1,7 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import type { Db, DbOrTx } from '@/shared/db/client';
-import { operations, wallets, type OperationKind } from '@/shared/db/schema';
+import { operations, wallets, type IncomeSource, type OperationKind } from '@/shared/db/schema';
 import type { CurrencyCode } from '@/shared/lib/currency';
 import { today, type IsoDate } from '@/shared/lib/dates';
 import { newId } from '@/shared/lib/id';
@@ -10,7 +10,13 @@ import { walletBalance } from '../wallet/balance';
 
 function insertOperation(
   db: DbOrTx,
-  values: { walletId: string; kind: OperationKind; amountMinor: number; date: IsoDate },
+  values: {
+    walletId: string;
+    kind: OperationKind;
+    amountMinor: number;
+    date: IsoDate;
+    incomeSource?: IncomeSource | null;
+  },
   now: Date,
 ): string {
   const id = newId();
@@ -46,17 +52,25 @@ export function readWalletBalance(db: DbOrTx, walletId: string): number {
   );
 }
 
-/** «Пополнить»: adds money to a wallet (FR-003). */
+/**
+ * «Пополнить»: adds money to a wallet (FR-003). With a source («Зарплата») it is income and
+ * counts towards «Пришло за месяц»; without one it just moves money in, e.g. cash from an ATM.
+ */
 export function addTopup(
   db: Db,
   walletId: string,
   amountMinor: number,
+  incomeSource: IncomeSource | null = null,
   now: Date = new Date(),
 ): string {
   if (!Number.isSafeInteger(amountMinor) || amountMinor <= 0) {
     throw new Error('Top-up amount must be a positive integer of minor units');
   }
-  return insertOperation(db, { walletId, kind: 'topup', amountMinor, date: today(now) }, now);
+  return insertOperation(
+    db,
+    { walletId, kind: 'topup', amountMinor, incomeSource, date: today(now) },
+    now,
+  );
 }
 
 /**
@@ -103,7 +117,7 @@ function assertPositive(amountMinor: number) {
 }
 
 /** Records an expense; the wallet's balance drops because balances are derived (FR-006, FR-007). */
-export function addExpense(db: Db, input: ExpenseInput, now: Date = new Date()): string {
+export function addExpense(db: DbOrTx, input: ExpenseInput, now: Date = new Date()): string {
   assertPositive(input.amountMinor);
   const id = newId();
   const stamp = now.toISOString();

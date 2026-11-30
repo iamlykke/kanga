@@ -1,4 +1,9 @@
+import { eq } from 'drizzle-orm';
+
+import { addExpense } from '@/entities/operation/repo';
+import { useRates } from '@/entities/rates/store';
 import type { Db } from '@/shared/db/client';
+import { recurringPayments, wallets } from '@/shared/db/schema';
 import type { RecurringPayment } from '@/shared/db/schema';
 import { i18n } from '@/shared/i18n';
 import { today } from '@/shared/lib/dates';
@@ -7,6 +12,7 @@ import { rollForward } from '@/shared/lib/period';
 import { getNotificationPermission } from '@/shared/notifications/permissions';
 import { cancelReminders, scheduleReminders } from '@/shared/notifications/scheduler';
 
+import { planAutoDebits } from './autoDebit';
 import { upcomingReminders } from './model';
 import { allRecurring, setNextDate, setNotificationIds } from './repo';
 
@@ -47,13 +53,63 @@ export async function rescheduleRecurring(
 }
 
 /**
- * On start and on return to the foreground: moves past dates forward by whole periods (FR-023,
- * even after months away) and tops reminders back up to three per payment.
+ * «Списывается сам»: records every charge that has come due as an expense on its own date and
+ * moves the payment on. Re-reads the payment inside the transaction, so two overlapping syncs
+ * can't record the same charge twice. Returns false when it couldn't debit (no rate yet, or the
+ * wallet is gone), so the date is left alone.
+ */
+export function debitIfDue(db: Db, paymentId: string, now: Date = new Date()): boolean {
+  const todayDate = today(now);
+  const rates = useRates.getState().cache;
+  return db.transaction((tx) => {
+    const payment = tx
+      .select()
+      .from(recurringPayments)
+      .where(eq(recurringPayments.id, paymentId))
+      .get();
+    if (!payment?.autoDebit || !payment.walletId || !payment.categoryId) return false;
+    const wallet = tx.select().from(wallets).where(eq(wallets.id, payment.walletId)).get();
+    if (!wallet || wallet.deletedAt !== null) return false;
+
+    const plan = planAutoDebits(payment, wallet, todayDate, rates);
+    if (!plan) return payment.nextDate > todayDate;
+    for (const debit of plan.debits) {
+      addExpense(
+        tx,
+        {
+          walletId: wallet.id,
+          categoryId: payment.categoryId,
+          amountMinor: debit.amountMinor,
+          date: debit.date,
+          note: payment.name,
+          paid: debit.paid,
+        },
+        now,
+      );
+    }
+    tx.update(recurringPayments)
+      .set({ nextDate: plan.nextDate })
+      .where(eq(recurringPayments.id, payment.id))
+      .run();
+    return true;
+  });
+}
+
+/**
+ * On start and on return to the foreground: records due auto-debits, moves past dates of
+ * reminder-only payments forward by whole periods (FR-023, even after months away) and tops
+ * reminders back up to three per payment.
  */
 export async function syncRecurring(db: Db, now: Date = new Date()): Promise<void> {
   const todayDate = today(now);
-  for (const payment of allRecurring(db)) {
-    const nextDate = rollForward(payment.nextDate, payment.period, payment.anchorDay, todayDate);
+  for (const listed of allRecurring(db)) {
+    // Due but not debited (no rate yet, wallet deleted): the date stays, so the charge isn't lost.
+    const debited = !listed.autoDebit || debitIfDue(db, listed.id, now);
+    const payment = allRecurring(db).find((p) => p.id === listed.id);
+    if (!payment) continue;
+    const nextDate = debited
+      ? rollForward(payment.nextDate, payment.period, payment.anchorDay, todayDate)
+      : payment.nextDate;
     if (nextDate !== payment.nextDate) setNextDate(db, payment.id, nextDate);
     await rescheduleRecurring(db, { ...payment, nextDate }, now);
   }

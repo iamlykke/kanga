@@ -40,6 +40,9 @@ describe('recurringFormSchema', () => {
     period: 'month',
     nextDate: asIsoDate('2026-12-04'),
     remindDaysBefore: 1,
+    autoDebit: false,
+    walletId: null,
+    categoryId: null,
   };
 
   it('accepts «Spotify, 599 RSD, месяц, за 1 день»', () =>
@@ -50,4 +53,16 @@ describe('recurringFormSchema', () => {
 
   it('rejects a zero amount', () =>
     expect(recurringFormSchema.safeParse({ ...base, amount: '0' }).success).toBe(false));
+
+  it('needs a wallet and a category when it is debited by itself', () => {
+    expect(recurringFormSchema.safeParse({ ...base, autoDebit: true }).success).toBe(false);
+    expect(
+      recurringFormSchema.safeParse({
+        ...base,
+        autoDebit: true,
+        walletId: 'w1',
+        categoryId: 'subscriptions',
+      }).success,
+    ).toBe(true);
+  });
 });

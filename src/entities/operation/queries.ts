@@ -1,4 +1,4 @@
-import { and, between, desc, eq, min, ne } from 'drizzle-orm';
+import { and, between, desc, eq, isNotNull, min, ne } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import type { Db } from '@/shared/db/client';
@@ -41,6 +41,25 @@ export const monthExpensesQuery = (db: Db, month: IsoDate) => {
     .orderBy(desc(operations.date), desc(operations.createdAt));
 };
 
+/**
+ * Income of the month that contains `month`: top-ups with a source, in their wallets'
+ * currencies, for «Пришло за месяц». Plain top-ups (cash from an ATM) are not income.
+ */
+export const monthIncomeQuery = (db: Db, month: IsoDate) => {
+  const { start, end } = monthRange(month);
+  return db
+    .select({ amountMinor: operations.amountMinor, currency: wallets.currency })
+    .from(operations)
+    .innerJoin(wallets, eq(operations.walletId, wallets.id))
+    .where(
+      and(
+        eq(operations.kind, 'topup'),
+        isNotNull(operations.incomeSource),
+        between(operations.date, start, end),
+      ),
+    );
+};
+
 /** The date of the very first expense, for the year arrows of the month switcher. */
 export const firstExpenseDateQuery = (db: Db) =>
   db
@@ -61,6 +80,7 @@ export const walletHistoryQuery = (db: Db, walletId: string) =>
       id: operations.id,
       kind: operations.kind,
       amountMinor: operations.amountMinor,
+      incomeSource: operations.incomeSource,
       date: operations.date,
       note: operations.note,
       transferId: operations.transferId,

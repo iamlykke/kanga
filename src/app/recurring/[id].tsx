@@ -2,13 +2,20 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { categoriesQuery } from '@/entities/category/queries';
+import { walletsQuery } from '@/entities/wallet/queries';
+
 import { recurringByIdQuery } from '@/entities/recurring/queries';
 import {
   recurringFieldsFromForm,
   removeRecurring,
   updateRecurring,
 } from '@/entities/recurring/repo';
-import { cancelRecurringReminders, rescheduleRecurring } from '@/entities/recurring/schedule';
+import {
+  cancelRecurringReminders,
+  debitIfDue,
+  rescheduleRecurring,
+} from '@/entities/recurring/schedule';
 import { RecurringForm } from '@/entities/recurring/ui/RecurringForm';
 import type { RemindDaysBefore } from '@/entities/settings/model';
 import { db } from '@/shared/db/client';
@@ -23,6 +30,8 @@ export default function RecurringScreen() {
   const { alert, dialog } = useConfirm();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, updatedAt } = useLiveQuery(recurringByIdQuery(db, id), [id]);
+  const { data: wallets } = useLiveQuery(walletsQuery(db));
+  const { data: categories } = useLiveQuery(categoriesQuery(db));
   if (updatedAt === undefined) return null;
 
   const payment = data[0];
@@ -52,6 +61,8 @@ export default function RecurringScreen() {
     <Screen edges={['bottom']} sheet>
       <Stack.Screen options={{ title: payment.name }} />
       <RecurringForm
+        wallets={wallets}
+        categories={categories}
         mode="edit"
         defaultValues={{
           name: payment.name,
@@ -61,10 +72,14 @@ export default function RecurringScreen() {
           period: payment.period,
           nextDate: payment.nextDate,
           remindDaysBefore: payment.remindDaysBefore as RemindDaysBefore,
+          autoDebit: payment.autoDebit,
+          walletId: payment.walletId,
+          categoryId: payment.categoryId,
         }}
         submitLabel={t('common.save')}
         onSubmit={(values) => {
           updateRecurring(db, payment.id, recurringFieldsFromForm(values));
+          debitIfDue(db, payment.id);
           router.back();
           const updated = recurringByIdQuery(db, payment.id).get();
           if (updated) {

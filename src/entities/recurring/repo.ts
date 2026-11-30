@@ -18,6 +18,9 @@ type RecurringFields = Pick<
   | 'anchorDay'
   | 'nextDate'
   | 'remindDaysBefore'
+  | 'autoDebit'
+  | 'walletId'
+  | 'categoryId'
 >;
 
 /**
@@ -36,6 +39,10 @@ export function recurringFieldsFromForm(values: RecurringFormValues): RecurringF
     anchorDay: parseIsoDate(values.nextDate).getDate(),
     nextDate: values.nextDate,
     remindDaysBefore: values.remindDaysBefore,
+    autoDebit: values.autoDebit,
+    // A manual payment keeps no wallet or category, so switching it off leaves nothing stale.
+    walletId: values.autoDebit ? values.walletId : null,
+    categoryId: values.autoDebit ? values.categoryId : null,
   };
 }
 
