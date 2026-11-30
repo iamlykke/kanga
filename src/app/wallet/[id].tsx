@@ -114,6 +114,8 @@ export default function WalletScreen() {
       <Stack.Screen
         options={{
           title: wallet.name,
+          // The wallet page is grey, so its header is too: no separate bar on top.
+          headerStyle: { backgroundColor: theme.colors.background },
           headerRight: () => (
             <Pressable
               onPress={() => router.push(`/wallet/edit/${wallet.id}`)}

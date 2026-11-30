@@ -3,6 +3,7 @@ export {
   ACCENTS,
   buildTheme,
   lightTheme,
+  PRESSED_LIFT,
   USER_COLORS,
   type Accent,
   type Theme,

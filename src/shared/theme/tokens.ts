@@ -104,6 +104,13 @@ export interface Theme {
   hitTarget: number;
 }
 
+/**
+ * Pressed state of a white element on the grey screen (cards, the settings button, keypad
+ * keys): it stays white and dips a little. A grey fill would match the screen and the element
+ * would seem to vanish.
+ */
+export const PRESSED_LIFT = { opacity: 0.7, transform: [{ scale: 0.96 }] } as const;
+
 /** Accent colours the user can pick in settings («Акцентный цвет»). */
 export type Accent = 'clay' | 'violet' | 'brown';
 export const ACCENTS: readonly Accent[] = ['clay', 'violet', 'brown'];

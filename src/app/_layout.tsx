@@ -12,9 +12,9 @@ import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, Platform } from 'react-native';
+import { AppState, Platform, StyleSheet, type ColorValue, type StyleProp } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { relocalizeStarterCategories, seedCategoriesIfEmpty } from '@/entities/category/repo';
@@ -27,6 +27,7 @@ import migrations from '@/shared/db/migrations/migrations';
 import { useHydrated } from '@/shared/lib/useHydrated';
 import { configureNotifications } from '@/shared/notifications/scheduler';
 import { ThemeProvider, useTheme } from '@/shared/theme';
+import { ModalHeader } from '@/shared/ui/ModalHeader';
 import { StartupError } from '@/shared/ui/StartupError';
 
 void SplashScreen.preventAutoHideAsync();
@@ -140,8 +141,30 @@ function RootStack() {
   const modal = {
     presentation: 'modal' as const,
     headerShown: true,
-    // Android's default screen transition is long and soft; this one is short and native.
-    animation: Platform.OS === 'android' ? ('fade_from_bottom' as const) : ('default' as const),
+    // Android: a header drawn inside the page, so it slides together with it (see ModalHeader).
+    ...(Platform.OS === 'android' && {
+      header: ({
+        options,
+        navigation,
+      }: {
+        options: {
+          title?: string;
+          headerRight?: (props: { canGoBack?: boolean }) => ReactNode;
+          headerStyle?: StyleProp<{ backgroundColor?: ColorValue }>;
+        };
+        navigation: { goBack: () => void };
+      }) => (
+        <ModalHeader
+          title={options.title ?? ''}
+          onClose={() => navigation.goBack()}
+          right={options.headerRight?.({ canGoBack: true })}
+          backgroundColor={StyleSheet.flatten(options.headerStyle)?.backgroundColor}
+        />
+      ),
+    }),
+    // Android: the sheet slides up and back down whole, with no fade, so the screens never show
+    // through each other; the default and fade_from_bottom both cross-fade while closing.
+    animation: Platform.OS === 'android' ? ('slide_from_bottom' as const) : ('default' as const),
     headerStyle: { backgroundColor: theme.colors.surface },
     contentStyle: { backgroundColor: theme.colors.surface },
   };

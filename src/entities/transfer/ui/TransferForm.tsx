@@ -5,7 +5,7 @@ import { Pressable, TextInput, View } from 'react-native';
 import type { Wallet } from '@/shared/db/schema';
 import type { Rates } from '@/shared/lib/convert';
 import { formatMoney } from '@/shared/lib/money';
-import { makeStyles, useTheme } from '@/shared/theme';
+import { makeStyles, PRESSED_LIFT, useTheme } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { Button } from '@/shared/ui/Button';
@@ -308,7 +308,7 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  swapPressed: { backgroundColor: t.colors.surfacePressed },
+  swapPressed: PRESSED_LIFT,
   spacer: { height: t.spacing.sm },
   option: {
     flexDirection: 'row',

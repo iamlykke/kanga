@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
+import { Platform } from 'react-native';
 
 import { useTheme } from '@/shared/theme';
 import { TabBar, type TabConfig } from '@/shared/ui/TabBar';
@@ -46,8 +47,9 @@ export default function TabsLayout() {
       tabBar={(props) => <TabBar {...props} tabs={tabs} />}
       screenOptions={{
         headerShown: false,
-        // A short cross-fade, just enough that switching tabs doesn't feel like a cut.
-        animation: 'fade',
+        // iOS: a short cross-fade. Android switches instantly, like its own bottom navigation:
+        // a cross-fade there shows both screens through each other for a moment.
+        animation: Platform.OS === 'android' ? 'none' : 'fade',
         transitionSpec: { animation: 'timing', config: { duration: 150 } },
         sceneStyle: { backgroundColor: theme.colors.background },
       }}

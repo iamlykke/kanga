@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable } from 'react-native';
 
-import { makeStyles, useTheme } from '@/shared/theme';
+import { makeStyles, PRESSED_LIFT, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
 import { useOnSheet } from './Sheet';
@@ -42,7 +42,7 @@ export function Chip({
         styles.chip,
         onSheet && styles.sheet,
         selected && styles.selected,
-        pressed && !selected && styles.pressed,
+        pressed && !selected && (onSheet ? styles.pressed : PRESSED_LIFT),
       ]}
     >
       {leading}

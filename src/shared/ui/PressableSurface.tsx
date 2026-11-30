@@ -23,9 +23,8 @@ interface PressableSurfaceProps extends Omit<PressableProps, 'style'> {
 }
 
 /**
- * A white card or list row that tints on press and fades back, instead of snapping between two
- * colours. The pressed colour sits between white and the grey icon tiles, so a grey tile stays
- * visible on a pressed row.
+ * A white card or a list row that reacts to a press and eases back instead of snapping: the card
+ * dips (scale and opacity), the row gets a grey pill.
  */
 export function PressableSurface({
   style,
@@ -37,7 +36,8 @@ export function PressableSurface({
   const theme = useTheme();
   const [progress] = useState(() => new Animated.Value(0));
 
-  // Background colour can't use the native driver; these are short, single-value animations.
+  // Background colour can't use the native driver, and one value can't mix drivers; these are
+  // short, single-value animations.
   const fadeTo = (toValue: number, duration: number) =>
     Animated.timing(progress, {
       toValue,
@@ -46,13 +46,23 @@ export function PressableSurface({
       useNativeDriver: false,
     }).start();
 
-  const backgroundColor = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange:
-      tone === 'card'
-        ? [theme.colors.surface, theme.colors.rowPressed]
-        : [`${theme.colors.surfacePressed}00`, theme.colors.surfacePressed],
-  });
+  // A white card stays white and dips a little (a grey fill would match the screen and the card
+  // would seem to vanish); a row on the screen gets a soft grey pill instead.
+  const pressedStyle =
+    tone === 'card'
+      ? {
+          backgroundColor: theme.colors.surface,
+          opacity: progress.interpolate({ inputRange: [0, 1], outputRange: [1, 0.75] }),
+          transform: [
+            { scale: progress.interpolate({ inputRange: [0, 1], outputRange: [1, 0.98] }) },
+          ],
+        }
+      : {
+          backgroundColor: progress.interpolate({
+            inputRange: [0, 1],
+            outputRange: [`${theme.colors.surfacePressed}00`, theme.colors.surfacePressed],
+          }),
+        };
 
   return (
     <AnimatedPressable
@@ -65,7 +75,7 @@ export function PressableSurface({
         fadeTo(0, 260);
         onPressOut?.(e);
       }}
-      style={[style, { backgroundColor }]}
+      style={[style, pressedStyle]}
     />
   );
 }

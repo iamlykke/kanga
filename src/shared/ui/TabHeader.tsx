@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { makeStyles, useTheme } from '@/shared/theme';
+import { makeStyles, PRESSED_LIFT, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';
@@ -70,7 +70,7 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  gearPressed: { backgroundColor: t.colors.surfacePressed },
+  gearPressed: PRESSED_LIFT,
   titleButton: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs },
   titlePressed: { opacity: 0.6 },
 }));
