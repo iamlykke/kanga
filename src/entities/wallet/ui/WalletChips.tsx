@@ -13,13 +13,15 @@ interface WalletChipsProps {
   wallets: readonly Wallet[];
   value: string;
   onChange: (walletId: string) => void;
+  /** Grey idle chips for a white sheet. */
+  onSheet?: boolean;
 }
 
 /**
  * Quick-pick wallets as chips (FR-004a); hidden ones, like savings, under «Другой». The chosen
  * wallet always shows as a chip, so its currency next to the amount is never a surprise.
  */
-export function WalletChips({ wallets, value, onChange }: WalletChipsProps) {
+export function WalletChips({ wallets, value, onChange, onSheet = false }: WalletChipsProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
@@ -32,6 +34,7 @@ export function WalletChips({ wallets, value, onChange }: WalletChipsProps) {
     <View style={styles.row}>
       {shown.map((wallet) => (
         <Chip
+          onSheet={onSheet}
           key={wallet.id}
           label={wallet.name}
           hint={wallet.currency}
@@ -46,6 +49,7 @@ export function WalletChips({ wallets, value, onChange }: WalletChipsProps) {
       ))}
       {hidden.length > 0 && (
         <Chip
+          onSheet={onSheet}
           label={t('expense.otherWallet')}
           trailingIcon="chevron-down"
           onPress={() => setHiddenOpen(true)}

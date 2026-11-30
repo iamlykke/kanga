@@ -1,42 +1,42 @@
 import { router } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { useSettings } from '@/entities/settings/store';
 import { WalletCard } from '@/entities/wallet/ui/WalletCard';
 import { useWallets } from '@/entities/wallet/useWallets';
-import { formatMoney } from '@/shared/lib/money';
-import { makeStyles } from '@/shared/theme';
+import { makeStyles, useTheme } from '@/shared/theme';
 import { AddRow } from '@/shared/ui/AddRow';
 import { EmptyState } from '@/shared/ui/EmptyState';
-import { Fab, FAB_SIZE } from '@/shared/ui/Fab';
+import { AppText } from '@/shared/ui/AppText';
+import { BottomSheet } from '@/shared/ui/BottomSheet';
+import { InkButton } from '@/shared/ui/InkButton';
+import { Money } from '@/shared/ui/Money';
 import { Screen } from '@/shared/ui/Screen';
 import { TabHeader } from '@/shared/ui/TabHeader';
 import { TotalCard } from '@/shared/ui/TotalCard';
 
 export default function WalletsScreen() {
   const { t } = useTranslation();
+  const theme = useTheme();
   const styles = useStyles();
   const { wallets, total } = useWallets();
+  const [pickOpen, setPickOpen] = useState(false);
   const baseCurrency = useSettings((s) => s.baseCurrency);
   const openWallet = useCallback((id: string) => router.push(`/wallet/${id}`), []);
   const addWallet = () => router.push('/wallet/new');
   const openTransfer = () => router.push('/transfer/new');
+  const topUp = (id: string) => router.push(`/wallet/amount/${id}?kind=topup`);
+  // One wallet goes straight to the amount; with several, a sheet asks which one.
+  const startTopUp = () => {
+    const only = wallets.length === 1 ? wallets[0] : undefined;
+    if (only) topUp(only.id);
+    else setPickOpen(true);
+  };
 
   return (
-    <Screen
-      overlay={
-        wallets.length > 0 ? (
-          <Fab
-            icon="swap-horizontal"
-            label={t('transfer.open')}
-            accessibilityLabel={t('transfer.open')}
-            onPress={openTransfer}
-          />
-        ) : null
-      }
-    >
+    <Screen gap={24}>
       <TabHeader title={t('screens.wallets')} />
       {wallets.length === 0 ? (
         <EmptyState
@@ -49,20 +49,47 @@ export default function WalletsScreen() {
         <>
           <TotalCard
             label={t('wallet.totalMoney')}
-            value={formatMoney(total.totalMinor, baseCurrency)}
+            amountMinor={total.totalMinor}
+            currency={baseCurrency}
             approx={total.approx}
             partial={total.partial}
-          />
+          >
+            <View style={styles.actions}>
+              <InkButton label={t('wallet.topUp')} icon="plus" onPress={startTopUp} />
+              <InkButton label={t('transfer.open')} icon="swap-horizontal" onPress={openTransfer} />
+            </View>
+          </TotalCard>
           <View style={styles.list}>
             {wallets.map((wallet) => (
               <WalletCard key={wallet.id} wallet={wallet} onPress={openWallet} />
             ))}
-            <View style={styles.add}>
-              <AddRow label={t('wallet.add')} onPress={addWallet} />
-            </View>
+            <AddRow label={t('wallet.add')} onPress={addWallet} />
           </View>
-          {/* Keeps «Новый кошелёк» clear of the «Перевод» button when the list is long. */}
-          <View style={styles.fabSpace} />
+          <BottomSheet
+            visible={pickOpen}
+            title={t('wallet.topUpWhich')}
+            onClose={() => setPickOpen(false)}
+          >
+            {wallets.map((wallet) => (
+              <Pressable
+                key={wallet.id}
+                onPress={() => {
+                  setPickOpen(false);
+                  topUp(wallet.id);
+                }}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.pickRow, pressed && styles.pickRowPressed]}
+              >
+                <View
+                  style={[styles.dot, { backgroundColor: theme.colors.user[wallet.color].solid }]}
+                />
+                <AppText variant="bodyLarge" style={styles.pickName} numberOfLines={1}>
+                  {wallet.name}
+                </AppText>
+                <Money amountMinor={wallet.balanceMinor} currency={wallet.currency} size="body" />
+              </Pressable>
+            ))}
+          </BottomSheet>
         </>
       )}
     </Screen>
@@ -70,8 +97,18 @@ export default function WalletsScreen() {
 }
 
 const useStyles = makeStyles((t) => ({
-  // Cards sit close together (8 px), as approved for the Wallets tab.
-  list: { gap: t.spacing.sm },
-  add: { marginTop: t.spacing.xs },
-  fabSpace: { height: FAB_SIZE },
+  // 10 between cards, as in kanga-redesign.pen.
+  list: { gap: 10 },
+  actions: { flexDirection: 'row', gap: t.spacing.sm },
+  pickRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    minHeight: 52,
+    borderRadius: t.radius.sm,
+    paddingHorizontal: t.spacing.sm,
+  },
+  pickRowPressed: { backgroundColor: t.colors.surfacePressed },
+  pickName: { flex: 1 },
+  dot: { width: 10, height: 10, borderRadius: 5 },
 }));

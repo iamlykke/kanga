@@ -1,4 +1,4 @@
-import { and, between, desc, eq, ne } from 'drizzle-orm';
+import { and, between, desc, eq, min, ne } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import type { Db } from '@/shared/db/client';
@@ -25,6 +25,7 @@ export const monthExpensesQuery = (db: Db, month: IsoDate) => {
       date: operations.date,
       note: operations.note,
       currency: wallets.currency,
+      walletName: wallets.name,
       paidAmountMinor: operations.paidAmountMinor,
       paidCurrency: operations.paidCurrency,
       categoryId: categories.id,
@@ -39,6 +40,13 @@ export const monthExpensesQuery = (db: Db, month: IsoDate) => {
     .where(and(eq(operations.kind, 'expense'), between(operations.date, start, end)))
     .orderBy(desc(operations.date), desc(operations.createdAt));
 };
+
+/** The date of the very first expense, for the year arrows of the month switcher. */
+export const firstExpenseDateQuery = (db: Db) =>
+  db
+    .select({ date: min(operations.date) })
+    .from(operations)
+    .where(eq(operations.kind, 'expense'));
 
 const peer = alias(operations, 'peer');
 const peerWallet = alias(wallets, 'peer_wallet');

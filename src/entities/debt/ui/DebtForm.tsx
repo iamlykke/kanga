@@ -1,19 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useSettings } from '@/entities/settings/store';
 import { errorText } from '@/shared/i18n';
 import { addDays, today } from '@/shared/lib/dates';
-import { makeStyles, useTheme } from '@/shared/theme';
+import { makeStyles } from '@/shared/theme';
 import { AmountInput } from '@/shared/ui/AmountInput';
-import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { CurrencyChips } from '@/shared/ui/CurrencyChips';
+import { Chip } from '@/shared/ui/Chip';
 import { DateRow } from '@/shared/ui/DateRow';
 import { FormRow } from '@/shared/ui/FormRow';
-import { Icon } from '@/shared/ui/Icon';
 import { Segmented } from '@/shared/ui/Segmented';
 import { TextField } from '@/shared/ui/TextField';
 
@@ -28,7 +27,6 @@ interface DebtFormProps {
 
 export function DebtForm({ defaultValues, mode, submitLabel, onSubmit }: DebtFormProps) {
   const { t } = useTranslation();
-  const theme = useTheme();
   const styles = useStyles();
   const myCurrencies = useSettings((s) => s.myCurrencies);
   const { control, handleSubmit, formState } = useForm<DebtFormValues>({
@@ -95,6 +93,7 @@ export function DebtForm({ defaultValues, mode, submitLabel, onSubmit }: DebtFor
           name="currency"
           render={({ field }) => (
             <CurrencyChips
+              style={styles.currency}
               myCurrencies={myCurrencies}
               value={field.value}
               onChange={field.onChange}
@@ -126,41 +125,34 @@ export function DebtForm({ defaultValues, mode, submitLabel, onSubmit }: DebtFor
         <Controller
           control={control}
           name="dueDate"
-          render={({ field }) =>
-            field.value === null ? (
-              // No due date by default; one tap adds a week from today, then it can be changed.
-              <Pressable
-                onPress={() => field.onChange(addDays(today(), 7))}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.addDue, pressed && styles.pressed]}
-              >
-                <Icon name="calendar-plus" size={20} color={theme.colors.textSecondary} />
-                <AppText variant="body" tone="secondary">
-                  {t('debt.addDueDate')}
-                </AppText>
-              </Pressable>
-            ) : (
-              <View style={styles.dueRow}>
-                <View style={styles.dueDate}>
-                  <DateRow
-                    value={field.value}
-                    onChange={field.onChange}
-                    allowFuture
-                    accessibilityLabel={t('debt.dueDate')}
-                  />
-                </View>
-                <Pressable
+          render={({ field }) => {
+            // «Без срока», «Через неделю», or a date of one's own (Debt Form v2).
+            const inAWeek = addDays(today(), 7);
+            const custom = field.value !== null && field.value !== inAWeek;
+            return (
+              <View style={styles.dueChips}>
+                <Chip
+                  label={t('debt.noDue')}
+                  selected={field.value === null}
                   onPress={() => field.onChange(null)}
-                  accessibilityRole="button"
-                  accessibilityLabel={t('debt.removeDueDate')}
-                  hitSlop={8}
-                  style={styles.clear}
-                >
-                  <Icon name="close" size={20} color={theme.colors.textMuted} />
-                </Pressable>
+                />
+                <Chip
+                  label={t('debt.inAWeek')}
+                  selected={field.value === inAWeek}
+                  onPress={() => field.onChange(inAWeek)}
+                />
+                <DateRow
+                  variant="chip"
+                  value={field.value ?? inAWeek}
+                  onChange={field.onChange}
+                  selected={custom}
+                  emptyLabel={t('debt.pickDate')}
+                  allowFuture
+                  accessibilityLabel={t('debt.dueDate')}
+                />
               </View>
-            )
-          }
+            );
+          }}
         />
       </FormRow>
 
@@ -171,24 +163,7 @@ export function DebtForm({ defaultValues, mode, submitLabel, onSubmit }: DebtFor
 
 const useStyles = makeStyles((t) => ({
   form: { gap: t.spacing.xl, paddingTop: t.spacing.sm },
-  addDue: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: t.spacing.md,
-    minHeight: 52,
-    paddingHorizontal: t.spacing.lg,
-    borderRadius: t.radius.md,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: t.colors.borderStrong,
-  },
-  pressed: { backgroundColor: t.colors.surface },
-  dueRow: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
-  dueDate: { flex: 1 },
-  clear: {
-    width: t.hitTarget,
-    height: t.hitTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  // 12 between the amount field and its currency chips: 8 from the row plus 4.
+  currency: { marginTop: t.spacing.xs },
+  dueChips: { flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm },
 }));

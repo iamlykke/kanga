@@ -17,7 +17,7 @@ export const settingsSchema = z.object({
   defaultRemindDaysBefore: z.union(REMIND_DAYS_OPTIONS.map((n) => z.literal(n))),
   lastUsedWalletId: z.string().nullable(),
   /** «Акцентный цвет». Settings saved before it existed fall back to violet instead of failing. */
-  accent: z.enum(ACCENTS as [Accent, ...Accent[]]).catch('violet'),
+  accent: z.enum(ACCENTS as [Accent, ...Accent[]]).catch('clay'),
   /** «Язык»: «system» follows the phone. Older saved settings fall back to it. */
   language: z.enum(['system', 'ru', 'en']).catch('system'),
 });
@@ -37,7 +37,7 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     myCurrencies: [base],
     defaultRemindDaysBefore: 1,
     lastUsedWalletId: null,
-    accent: 'violet',
+    accent: 'clay',
     language: 'system',
   };
 }

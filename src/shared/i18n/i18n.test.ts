@@ -57,7 +57,8 @@ describe('English', () => {
   });
 
   it('formats money with English separators', () =>
-    expect(formatMoney(124000, asCurrencyCode('EUR'))).toBe('€1,240'));
+    // The currency always follows the number, in English too.
+    expect(formatMoney(124000, asCurrencyCode('EUR'))).toBe('1,240\u00A0€'));
 
   it('uses a decimal point in prefilled amounts', () =>
     expect(formatAmountInput(9950, asCurrencyCode('EUR'))).toBe('99.5'));

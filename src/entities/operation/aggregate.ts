@@ -11,6 +11,8 @@ export interface MonthExpense {
   note: string | null;
   /** The wallet's currency; totals use `amountMinor` in it. */
   currency: CurrencyCode;
+  /** For the row's second line: «Еда · Личный счёт». */
+  walletName: string;
   /** What the receipt said when paid in another currency; rows show this. */
   paidAmountMinor: number | null;
   paidCurrency: CurrencyCode | null;
@@ -32,6 +34,15 @@ export function monthSpent(
     base,
     rates,
   );
+}
+
+/**
+ * This month against the previous one up to the same day, in whole percent: −12 means 12 %
+ * less. Null when last month had nothing to compare with by that day.
+ */
+export function monthDelta(current: number, previous: number): number | null {
+  if (previous <= 0) return null;
+  return Math.round(((current - previous) / previous) * 100);
 }
 
 /** Categories shown one by one in the bar; the rest merge into «Другое» (FR-015a). */

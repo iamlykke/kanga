@@ -96,13 +96,14 @@ export function CategoryForm({
                       <View
                         style={[
                           styles.tile,
-                          { backgroundColor: selected ? tokens.solid : theme.colors.surface },
+                          // Pale tiles like the expense form; the chosen one in the category colour.
+                          { backgroundColor: selected ? tokens.tint : theme.colors.background },
                         ]}
                       >
                         <Icon
                           name={icon}
                           size={22}
-                          color={selected ? theme.colors.onAccent : theme.colors.textSecondary}
+                          color={selected ? tokens.onTint : theme.colors.textSecondary}
                         />
                       </View>
                     </View>
@@ -125,7 +126,7 @@ const useStyles = makeStyles((t) => ({
   icons: { flexDirection: 'row', flexWrap: 'wrap', rowGap: t.spacing.sm },
   cell: { width: `${100 / 6}%`, alignItems: 'center' },
   ring: { padding: 2, borderRadius: t.radius.sm + 2, borderWidth: 2, borderColor: 'transparent' },
-  ringSelected: { borderColor: t.colors.accent },
+  ringSelected: { borderColor: t.colors.ink },
   tile: {
     width: 44,
     height: 44,

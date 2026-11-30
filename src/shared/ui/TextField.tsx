@@ -4,6 +4,7 @@ import { TextInput, View, type TextInputInstance, type TextInputProps } from 're
 import { makeStyles, useTheme } from '@/shared/theme';
 
 import { Icon, type IconName } from './Icon';
+import { useOnSheet } from './Sheet';
 
 interface TextFieldProps extends TextInputProps {
   invalid?: boolean;
@@ -17,12 +18,19 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
 ) {
   const theme = useTheme();
   const styles = useStyles();
+  const onSheet = useOnSheet();
   const input = (
     <TextInput
       ref={ref}
       placeholderTextColor={theme.colors.textMuted}
       selectionColor={theme.colors.accent}
-      style={[styles.input, icon && styles.withIcon, invalid && styles.invalid, style]}
+      style={[
+        styles.input,
+        onSheet && styles.sheet,
+        icon && styles.withIcon,
+        invalid && styles.invalid,
+        style,
+      ]}
       {...rest}
     />
   );
@@ -44,11 +52,13 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: t.colors.surface,
     paddingHorizontal: t.spacing.lg,
     fontSize: t.font.size.bodyLarge,
+    fontFamily: t.font.family['400'],
     color: t.colors.textPrimary,
     borderWidth: 1,
-    // White with a visible outline, so a field reads both on the warm screen and on white sheets.
-    borderColor: t.colors.borderStrong,
+    // White with a visible outline, so a field reads both on the light screen and on white sheets.
+    borderColor: t.colors.border,
   },
+  sheet: { backgroundColor: t.colors.background, borderColor: t.colors.background },
   invalid: { borderColor: t.colors.danger },
   wrap: { justifyContent: 'center' },
   icon: { position: 'absolute', left: t.spacing.lg, zIndex: 1 },

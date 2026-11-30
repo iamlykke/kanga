@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { makeStyles } from '@/shared/theme';
 
 import { AppText } from './AppText';
+import { useEnter } from './useEnter';
 
 interface BottomSheetProps {
   visible: boolean;
@@ -19,21 +20,34 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
   const { t } = useTranslation();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
+  const enter = useEnter(visible);
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable
-        style={[StyleSheet.absoluteFill, styles.backdrop]}
-        onPress={onClose}
-        accessibilityLabel={t('common.close')}
-      />
+    <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}>
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: enter }]}>
+        <Pressable
+          style={[StyleSheet.absoluteFill, styles.backdrop]}
+          onPress={onClose}
+          accessibilityLabel={t('common.close')}
+        />
+      </Animated.View>
       <View style={styles.wrap} pointerEvents="box-none">
-        <View style={[styles.sheet, { paddingBottom: insets.bottom + 24 }]}>
+        <Animated.View
+          style={[
+            styles.sheet,
+            { paddingBottom: insets.bottom + 24 },
+            {
+              transform: [
+                { translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) },
+              ],
+            },
+          ]}
+        >
           <View style={styles.handle} />
           <AppText variant="title" accessibilityRole="header">
             {title}
           </AppText>
           <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

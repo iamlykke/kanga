@@ -22,7 +22,7 @@ export default function DebtScreen() {
   const debt = data[0];
   if (!debt) {
     return (
-      <Screen edges={['bottom']}>
+      <Screen edges={['bottom']} sheet>
         <EmptyState icon="handshake-outline" title={t('debt.notFound')} />
       </Screen>
     );
@@ -42,7 +42,7 @@ export default function DebtScreen() {
     ]);
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <DebtForm
         mode="edit"
         defaultValues={{

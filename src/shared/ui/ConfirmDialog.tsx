@@ -1,11 +1,12 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { makeStyles } from '@/shared/theme';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
+import { useEnter } from './useEnter';
 
 export interface ConfirmOptions {
   title: string;
@@ -58,6 +59,7 @@ function ConfirmDialog({
 }) {
   const { t } = useTranslation();
   const styles = useStyles();
+  const enter = useEnter(options !== null, 150);
   // Keep the last content while the dialog fades out.
   const [shown, setShown] = useState(options);
   if (options && options !== shown) setShown(options);
@@ -72,19 +74,32 @@ function ConfirmDialog({
     <Modal
       visible={options !== null}
       transparent
-      animationType="fade"
+      animationType="none"
       statusBarTranslucent
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <Pressable
-        style={[StyleSheet.absoluteFill, styles.backdrop]}
-        onPress={onClose}
-        accessibilityLabel={t('common.close')}
-      />
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: enter }]}>
+        <Pressable
+          style={[StyleSheet.absoluteFill, styles.backdrop]}
+          onPress={onClose}
+          accessibilityLabel={t('common.close')}
+        />
+      </Animated.View>
       <View style={styles.center} pointerEvents="box-none">
         {content && (
-          <View style={styles.card} accessibilityViewIsModal>
+          <Animated.View
+            style={[
+              styles.card,
+              {
+                opacity: enter,
+                transform: [
+                  { scale: enter.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) },
+                ],
+              },
+            ]}
+            accessibilityViewIsModal
+          >
             <View style={styles.text}>
               <AppText variant="title" accessibilityRole="header">
                 {content.title}
@@ -109,7 +124,7 @@ function ConfirmDialog({
                 <Button label={content.confirmLabel ?? t('common.ok')} onPress={onClose} />
               )}
             </View>
-          </View>
+          </Animated.View>
         )}
       </View>
     </Modal>

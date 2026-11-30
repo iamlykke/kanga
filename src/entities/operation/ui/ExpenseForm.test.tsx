@@ -10,6 +10,24 @@ import { ThemeProvider } from '@/shared/theme';
 
 import { ExpenseForm, type ExpenseSubmit } from './ExpenseForm';
 
+jest.mock('react-native-keyboard-controller', () => {
+  const { ScrollView } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { KeyboardAwareScrollView: ScrollView };
+});
+
+jest.mock('expo-haptics', () => ({
+  selectionAsync: jest.fn(),
+  impactAsync: jest.fn(),
+  ImpactFeedbackStyle: { Medium: 'medium' },
+}));
+
+/** Types an amount on the in-app keypad, one key at a time. */
+async function typeAmount(digits: string) {
+  for (const digit of digits) {
+    await fireEvent.press(screen.getByRole('keyboardkey', { name: digit }));
+  }
+}
+
 const wallet = (id: string, name: string, quickPick = true): Wallet => ({
   id,
   name,
@@ -56,6 +74,7 @@ async function renderForm(onSubmit: (values: ExpenseSubmit) => void) {
             date: asIsoDate('2026-11-29'),
             note: '',
           }}
+          onClose={() => {}}
           onSubmit={onSubmit}
         />
       </ThemeProvider>
@@ -73,7 +92,7 @@ describe('ExpenseForm', () => {
   it('shows an error next to a zero amount and does not save', async () => {
     const onSubmit = jest.fn();
     await renderForm(onSubmit);
-    await fireEvent.changeText(screen.getByLabelText('Сумма'), '0');
+    await typeAmount('0');
     await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Сохранить' }));
 
@@ -84,7 +103,7 @@ describe('ExpenseForm', () => {
   it('saves the amount in minor units with the chosen wallet and category', async () => {
     const onSubmit = jest.fn<(values: ExpenseSubmit) => void>();
     await renderForm(onSubmit);
-    await fireEvent.changeText(screen.getByLabelText('Сумма'), '150');
+    await typeAmount('150');
     await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Сохранить' }));
 
@@ -100,7 +119,8 @@ describe('ExpenseForm', () => {
   it('pays in another currency: debits the wallet at the rate plus its fee', async () => {
     const onSubmit = jest.fn<(values: ExpenseSubmit) => void>();
     await renderForm(onSubmit);
-    await fireEvent.changeText(screen.getByLabelText('Сумма'), '10');
+    await typeAmount('10');
+    await fireEvent.press(screen.getByText('Платёж в другой валюте'));
     await fireEvent.press(screen.getByRole('button', { name: 'EUR' }));
     // 10 EUR × 117 = 1 170 RSD, +1 % fee = 1 181,7, rounded to whole dinars.
     expect(await screen.findByDisplayValue('1182')).toBeTruthy();

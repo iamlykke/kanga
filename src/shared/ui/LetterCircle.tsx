@@ -16,15 +16,18 @@ export function firstLetter(name: string): string {
   return first.toLocaleUpperCase('ru');
 }
 
-/** Circle with a letter, used for recurring payments (the user picks the color). */
-export function LetterCircle({ name, color, size = 40 }: LetterCircleProps) {
+/**
+ * Rounded tile with a letter, used for recurring payments (the user picks the color); the same
+ * shape as wallet and category tiles.
+ */
+export function LetterCircle({ name, color, size = 44 }: LetterCircleProps) {
   const theme = useTheme();
   const styles = useStyles();
   return (
     <View
       style={[
         styles.circle,
-        { width: size, height: size, borderRadius: size / 2 },
+        { width: size, height: size, borderRadius: Math.round(size * 0.32) },
         { backgroundColor: theme.colors.user[color].solid },
       ]}
       accessibilityElementsHidden

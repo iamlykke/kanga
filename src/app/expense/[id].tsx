@@ -62,7 +62,7 @@ export default function EditExpenseScreen() {
     ]);
 
   return (
-    <Screen edges={['bottom']}>
+    <>
       <ExpenseForm
         wallets={wallets}
         categories={categories}
@@ -81,6 +81,7 @@ export default function EditExpenseScreen() {
           date: expense.date,
           note: expense.note ?? '',
         }}
+        onClose={() => router.back()}
         onSubmit={(values) => {
           updateExpense(db, expense.id, {
             walletId: values.walletId,
@@ -92,14 +93,16 @@ export default function EditExpenseScreen() {
           });
           router.back();
         }}
-      />
-      <Button
-        label={t('expense.delete')}
-        variant="danger"
-        icon="delete-outline"
-        onPress={confirmDelete}
+        footer={
+          <Button
+            label={t('expense.delete')}
+            variant="danger"
+            icon="delete-outline"
+            onPress={confirmDelete}
+          />
+        }
       />
       {dialog}
-    </Screen>
+    </>
   );
 }

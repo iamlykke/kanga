@@ -9,16 +9,20 @@ interface FormRowProps {
   label: string;
   children: ReactNode;
   error?: string;
+  /** No visible label, for self-explaining rows of chips; the chips carry their own names. */
+  labelHidden?: boolean;
 }
 
 /** A labelled form field with an optional error message right under it. */
-export function FormRow({ label, children, error }: FormRowProps) {
+export function FormRow({ label, children, error, labelHidden = false }: FormRowProps) {
   const styles = useStyles();
   return (
     <View style={styles.row}>
-      <AppText variant="footnote" tone="secondary" weight="medium">
-        {label}
-      </AppText>
+      {!labelHidden && (
+        <AppText variant="footnote" tone="secondary" weight="medium">
+          {label}
+        </AppText>
+      )}
       {children}
       {error && (
         <AppText variant="footnote" tone="danger" accessibilityLiveRegion="polite">

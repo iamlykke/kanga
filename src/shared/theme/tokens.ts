@@ -66,6 +66,21 @@ export interface Theme {
     successTintPressed: string;
     /** Dims the screen behind sheets and dialogs. */
     scrim: string;
+    /** The dark hero card holding a screen's one total. */
+    ink: string;
+    /** Buttons and idle chart bars on `ink`. */
+    inkRaised: string;
+    /** Pressed buttons on `ink`. */
+    inkBar: string;
+    onInk: string;
+    /** Labels and cents on `ink`. */
+    onInkMuted: string;
+    /** Good-news text on `ink`, e.g. «меньше, чем в октябре». */
+    onInkSuccess: string;
+    onInkSuccessTint: string;
+    /** Bad-news text on `ink`. */
+    onInkDanger: string;
+    onInkDangerTint: string;
     user: Record<UserColor, UserColorTokens>;
   };
   spacing: { xs: number; sm: number; md: number; lg: number; xl: number; xxl: number };
@@ -81,15 +96,17 @@ export interface Theme {
       amount: number;
       display: number;
     };
-    weight: { regular: '400'; medium: '500'; semibold: '600' };
+    weight: { regular: '400'; medium: '500'; semibold: '600'; bold: '700' };
+    /** Onest face per weight: custom fonts on Android need a family per weight. */
+    family: Record<'400' | '500' | '600' | '700', string>;
   };
   /** Minimum size of anything tappable (constitution, Principle VII). */
   hitTarget: number;
 }
 
 /** Accent colours the user can pick in settings («Акцентный цвет»). */
-export type Accent = 'violet' | 'brown';
-export const ACCENTS: readonly Accent[] = ['violet', 'brown'];
+export type Accent = 'clay' | 'violet' | 'brown';
+export const ACCENTS: readonly Accent[] = ['clay', 'violet', 'brown'];
 
 interface AccentTokens {
   accent: string;
@@ -103,6 +120,13 @@ interface AccentTokens {
  * white text on it keeps 4.5:1.
  */
 const ACCENT_TOKENS: Record<Accent, AccentTokens> = {
+  /** Kanga terracotta, the default since the v2 redesign. */
+  clay: {
+    accent: '#A84620',
+    accentPressed: '#863517',
+    accentTint: '#FBE9E1',
+    onAccentMuted: '#FBE0D4',
+  },
   violet: {
     accent: '#534AB7',
     accentPressed: '#3C3489',
@@ -119,28 +143,37 @@ const ACCENT_TOKENS: Record<Accent, AccentTokens> = {
 
 const baseLightTheme: Theme = {
   colors: {
-    background: '#EFEFF4',
+    background: '#F5F5F3',
     surface: '#FFFFFF',
-    surfaceMuted: '#EFEFF4',
-    surfacePressed: '#E3E3EA',
-    rowPressed: '#F1F1F5',
-    textPrimary: '#2C2C2A',
-    textSecondary: '#5F5E5A',
-    textMuted: '#6B6A65',
-    border: '#D1D1D8',
-    borderStrong: '#AEAEB6',
-    accent: '#534AB7',
-    accentPressed: '#3C3489',
-    accentTint: '#EEEDFE',
+    surfaceMuted: '#F0EFEC',
+    surfacePressed: '#E6E5E1',
+    rowPressed: '#ECEBE8',
+    textPrimary: '#1A1917',
+    textSecondary: '#5F5D58',
+    textMuted: '#6B6964',
+    border: '#DEDCD7',
+    borderStrong: '#B3B0A9',
+    accent: '#A84620',
+    accentPressed: '#863517',
+    accentTint: '#FBE9E1',
     onAccent: '#FFFFFF',
-    onAccentMuted: '#D4D1F7',
+    onAccentMuted: '#FBE0D4',
     danger: '#A32D2D',
     dangerPressed: '#7F1F1F',
     dangerTint: '#FBE4E4',
     success: '#1B6B3F',
     successTint: '#DFF3E7',
     successTintPressed: '#C8EAD5',
-    scrim: 'rgba(44, 44, 42, 0.45)',
+    scrim: 'rgba(26, 25, 23, 0.45)',
+    ink: '#1A1917',
+    inkRaised: '#34322E',
+    inkBar: '#5A5650',
+    onInk: '#FFFFFF',
+    onInkMuted: '#A8A59E',
+    onInkSuccess: '#7FD9A4',
+    onInkSuccessTint: '#24372B',
+    onInkDanger: '#FF9B85',
+    onInkDangerTint: '#3E2620',
     user: {
       violet: { solid: '#534AB7', tint: '#DEDBFB', onTint: '#3C3489' },
       teal: { solid: '#198663', tint: '#BFEBD9', onTint: '#0A5C47' },
@@ -153,7 +186,7 @@ const baseLightTheme: Theme = {
     },
   },
   spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 },
-  radius: { sm: 12, md: 16, lg: 20, xl: 24, pill: 999 },
+  radius: { sm: 14, md: 16, lg: 22, xl: 28, pill: 999 },
   font: {
     size: {
       caption: 12,
@@ -161,11 +194,17 @@ const baseLightTheme: Theme = {
       body: 15,
       bodyLarge: 16,
       title: 20,
-      screenTitle: 22,
+      screenTitle: 28,
       amount: 18,
-      display: 36,
+      display: 52,
     },
-    weight: { regular: '400', medium: '500', semibold: '600' },
+    weight: { regular: '400', medium: '500', semibold: '600', bold: '700' },
+    family: {
+      '400': 'Onest_400Regular',
+      '500': 'Onest_500Medium',
+      '600': 'Onest_600SemiBold',
+      '700': 'Onest_700Bold',
+    },
   },
   hitTarget: 44,
 };
@@ -178,4 +217,4 @@ export function buildTheme(accent: Accent): Theme {
   };
 }
 
-export const lightTheme: Theme = buildTheme('violet');
+export const lightTheme: Theme = buildTheme('clay');

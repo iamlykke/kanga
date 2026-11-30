@@ -22,8 +22,8 @@ export function AddRow({ label, onPress }: AddRowProps) {
       accessibilityLabel={label}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <Icon name="plus" color={theme.colors.textSecondary} />
-      <AppText variant="body" tone="secondary">
+      <Icon name="plus" size={18} color={theme.colors.textSecondary} />
+      <AppText variant="body" tone="secondary" weight="medium">
         {label}
       </AppText>
     </Pressable>

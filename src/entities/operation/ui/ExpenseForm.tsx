@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Keyboard, Platform, Pressable, View } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CategoryGrid } from '@/entities/category/ui/CategoryGrid';
 import { WalletChips } from '@/entities/wallet/ui/WalletChips';
@@ -10,14 +12,18 @@ import type { Category, Wallet } from '@/shared/db/schema';
 import { errorText } from '@/shared/i18n';
 import type { Rates } from '@/shared/lib/convert';
 import type { CurrencyCode } from '@/shared/lib/currency';
-import { formatDecimalInput } from '@/shared/lib/money';
-import { makeStyles } from '@/shared/theme';
+import { applyKey, type KeypadKey } from '@/shared/lib/keypad';
+import { formatDecimalInput, minorDigits } from '@/shared/lib/money';
+import { makeStyles, useTheme } from '@/shared/theme';
 import { AmountInput } from '@/shared/ui/AmountInput';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { CurrencyChips } from '@/shared/ui/CurrencyChips';
 import { DateRow } from '@/shared/ui/DateRow';
 import { FormRow } from '@/shared/ui/FormRow';
+import { Icon } from '@/shared/ui/Icon';
+import { Keypad } from '@/shared/ui/Keypad';
+import { SheetContext } from '@/shared/ui/Sheet';
 import { TextField } from '@/shared/ui/TextField';
 
 import {
@@ -39,7 +45,12 @@ interface ExpenseFormProps {
   myCurrencies: readonly CurrencyCode[];
   /** Cached rates for prefilling «Спишется с кошелька». */
   rates: Rates | null;
-  autoFocusAmount?: boolean;
+  /** «Добавить трату» for a new expense; «Сохранить» by default. */
+  submitLabel?: string;
+  /** Under the fields, inside the scroll, e.g. «Удалить трату». */
+  footer?: ReactNode;
+  /** The ✕ in the sheet header. */
+  onClose: () => void;
   onSubmit: (values: ExpenseSubmit) => void;
 }
 
@@ -54,11 +65,15 @@ export function ExpenseForm({
   defaultValues,
   myCurrencies,
   rates,
-  autoFocusAmount = false,
+  submitLabel,
+  footer,
+  onClose,
   onSubmit,
 }: ExpenseFormProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const styles = useStyles();
+  const insets = useSafeAreaInsets();
 
   const schema = useMemo(
     () => expenseFormSchema((id) => wallets.find((w) => w.id === id)?.currency),
@@ -75,6 +90,8 @@ export function ExpenseForm({
   const wallet = wallets.find((w) => w.id === walletId);
   const foreign = wallet !== undefined && currency !== wallet.currency;
   const { errors } = formState;
+  // Currency chips hide behind «Платёж в другой валюте» until a trip needs them.
+  const [currencyOpen, setCurrencyOpen] = useState(foreign);
 
   // «Спишется с кошелька» follows the paid amount at the rate (plus the wallet's fee) until the
   // user types their own figure; a saved foreign expense keeps its figure until something changes.
@@ -95,6 +112,19 @@ export function ExpenseForm({
     setDebitEdited(false);
   };
 
+  const fractionDigits = minorDigits(currency as CurrencyCode);
+  const decimalMark = formatDecimalInput(1.5).charAt(1);
+  const typeKey = (key: KeypadKey) => {
+    setValue('amount', applyKey(amount, key, fractionDigits, decimalMark), {
+      shouldValidate: formState.isSubmitted,
+    });
+    setDebitEdited(false);
+  };
+  const clearAmount = () => {
+    setValue('amount', '', { shouldValidate: formState.isSubmitted });
+    setDebitEdited(false);
+  };
+
   const submit = handleSubmit((values) => {
     const target = wallets.find((w) => w.id === values.walletId);
     const amounts = target ? expenseAmounts(values, target.currency) : null;
@@ -107,135 +137,213 @@ export function ExpenseForm({
       : t('expense.debitHint');
 
   return (
-    <View style={styles.form}>
-      <View style={styles.amount}>
-        <Controller
-          control={control}
-          name="amount"
-          render={({ field }) => (
-            <AmountInput
-              value={field.value}
-              onChangeText={(text) => {
-                field.onChange(text);
-                setDebitEdited(false);
-              }}
-              currency={currency}
-              size="hero"
-              autoFocus={autoFocusAmount}
-              invalid={errors.amount !== undefined}
-              accessibilityLabel={t('expense.amount')}
+    <SheetContext.Provider value>
+      <View style={styles.screen}>
+        <KeyboardAwareScrollView
+          style={styles.scroll}
+          // Android opens modals full screen, so the ✕ must clear the status bar; an iOS sheet
+          // already starts below it.
+          contentContainerStyle={[
+            styles.form,
+            Platform.OS === 'android' && { paddingTop: insets.top + 12 },
+          ]}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bottomOffset={24}
+        >
+          <View style={styles.header}>
+            <Pressable
+              onPress={onClose}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.close')}
+              hitSlop={4}
+              style={({ pressed }) => [styles.close, pressed && styles.closePressed]}
+            >
+              <Icon name="close" size={20} color={theme.colors.textPrimary} />
+            </Pressable>
+            <Controller
+              control={control}
+              name="date"
+              render={({ field }) => (
+                <DateRow
+                  variant="pill"
+                  value={field.value}
+                  onChange={field.onChange}
+                  accessibilityLabel={t('expense.date')}
+                />
+              )}
             />
-          )}
-        />
-        {errors.amount && (
-          <AppText variant="footnote" tone="danger" accessibilityLiveRegion="polite">
-            {errorText(errors.amount.message)}
-          </AppText>
-        )}
-        <Controller
-          control={control}
-          name="currency"
-          render={({ field }) => (
-            <CurrencyChips
-              myCurrencies={myCurrencies}
-              value={field.value}
-              onChange={(code) => {
-                field.onChange(code);
-                setDebitEdited(false);
-              }}
-              centered
+          </View>
+
+          <View style={styles.amount}>
+            <Controller
+              control={control}
+              name="amount"
+              render={({ field }) => (
+                <AmountInput
+                  value={field.value}
+                  onChangeText={field.onChange}
+                  currency={currency}
+                  size="hero"
+                  keypad
+                  onPress={Keyboard.dismiss}
+                  invalid={errors.amount !== undefined}
+                  accessibilityLabel={t('expense.amount')}
+                />
+              )}
             />
-          )}
-        />
-      </View>
+            {errors.amount && (
+              <AppText variant="footnote" tone="danger" accessibilityLiveRegion="polite">
+                {errorText(errors.amount.message)}
+              </AppText>
+            )}
+            {currencyOpen ? (
+              <Controller
+                control={control}
+                name="currency"
+                render={({ field }) => (
+                  <CurrencyChips
+                    myCurrencies={myCurrencies}
+                    value={field.value}
+                    onChange={(code) => {
+                      field.onChange(code);
+                      setDebitEdited(false);
+                    }}
+                    centered
+                  />
+                )}
+              />
+            ) : (
+              <Pressable
+                onPress={() => setCurrencyOpen(true)}
+                accessibilityRole="button"
+                hitSlop={12}
+              >
+                <AppText variant="footnote" weight="medium" tone="accent">
+                  {t('expense.otherCurrency')}
+                </AppText>
+              </Pressable>
+            )}
+          </View>
 
-      <FormRow label={t('expense.wallet')} error={errorText(errors.walletId?.message)}>
-        <Controller
-          control={control}
-          name="walletId"
-          render={({ field }) => (
-            <WalletChips wallets={wallets} value={field.value} onChange={pickWallet} />
-          )}
-        />
-      </FormRow>
+          <FormRow
+            label={t('expense.wallet')}
+            error={errorText(errors.walletId?.message)}
+            labelHidden
+          >
+            <Controller
+              control={control}
+              name="walletId"
+              render={({ field }) => (
+                <WalletChips wallets={wallets} value={field.value} onChange={pickWallet} />
+              )}
+            />
+          </FormRow>
 
-      {foreign && wallet && (
-        <FormRow label={t('expense.debit')} error={errorText(errors.debit?.message)}>
+          {foreign && wallet && (
+            <FormRow label={t('expense.debit')} error={errorText(errors.debit?.message)}>
+              <Controller
+                control={control}
+                name="debit"
+                render={({ field }) => (
+                  <AmountInput
+                    value={field.value}
+                    onChangeText={(text) => {
+                      setDebitEdited(true);
+                      field.onChange(text);
+                    }}
+                    currency={wallet.currency}
+                    prefix={debitEdited ? undefined : '≈'}
+                    invalid={errors.debit !== undefined}
+                    accessibilityLabel={t('expense.debit')}
+                  />
+                )}
+              />
+              {!debitEdited && suggestion !== '' && !errors.debit && (
+                <AppText variant="footnote" tone="muted">
+                  {debitHint}
+                </AppText>
+              )}
+            </FormRow>
+          )}
+
+          <FormRow
+            label={t('expense.category')}
+            error={errorText(errors.categoryId?.message)}
+            labelHidden
+          >
+            <Controller
+              control={control}
+              name="categoryId"
+              render={({ field }) => (
+                <CategoryGrid
+                  categories={categories}
+                  value={field.value}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </FormRow>
+
           <Controller
             control={control}
-            name="debit"
+            name="note"
             render={({ field }) => (
-              <AmountInput
+              <TextField
                 value={field.value}
-                onChangeText={(text) => {
-                  setDebitEdited(true);
-                  field.onChange(text);
-                }}
-                currency={wallet.currency}
-                prefix={debitEdited ? undefined : '≈'}
-                invalid={errors.debit !== undefined}
-                accessibilityLabel={t('expense.debit')}
+                onChangeText={field.onChange}
+                onBlur={field.onBlur}
+                icon="pencil-outline"
+                placeholder={t('expense.notePlaceholder')}
+                maxLength={80}
+                invalid={errors.note !== undefined}
+                accessibilityLabel={t('expense.note')}
               />
             )}
           />
-          {!debitEdited && suggestion !== '' && !errors.debit && (
-            <AppText variant="footnote" tone="muted">
-              {debitHint}
-            </AppText>
-          )}
-        </FormRow>
-      )}
+          {footer}
+        </KeyboardAwareScrollView>
 
-      <FormRow label={t('expense.category')} error={errorText(errors.categoryId?.message)}>
-        <Controller
-          control={control}
-          name="categoryId"
-          render={({ field }) => (
-            <CategoryGrid categories={categories} value={field.value} onChange={field.onChange} />
-          )}
-        />
-      </FormRow>
-
-      <View style={styles.rows}>
-        <Controller
-          control={control}
-          name="date"
-          render={({ field }) => (
-            <DateRow
-              value={field.value}
-              onChange={field.onChange}
-              accessibilityLabel={t('expense.date')}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="note"
-          render={({ field }) => (
-            <TextField
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              icon="pencil-outline"
-              placeholder={t('expense.notePlaceholder')}
-              maxLength={80}
-              invalid={errors.note !== undefined}
-              accessibilityLabel={t('expense.note')}
-            />
-          )}
-        />
+        <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
+          <Keypad onKey={typeKey} onClear={clearAmount} allowDecimal={fractionDigits > 0} />
+          <Button label={submitLabel ?? t('common.save')} onPress={submit} />
+        </View>
       </View>
-
-      <Button label={t('common.save')} onPress={submit} />
-    </View>
+    </SheetContext.Provider>
   );
 }
 
+// Sizes from «Add Expense v2» in kanga-redesign.pen.
 const useStyles = makeStyles((t) => ({
-  form: { gap: t.spacing.xl, paddingTop: t.spacing.sm },
-  // The currency chips belong to the amount, so they sit closer to it (16) than the next block (24).
-  amount: { alignItems: 'center', gap: t.spacing.lg },
-  rows: { gap: t.spacing.sm },
+  // White sheet with the keypad on the screen grey below it.
+  screen: { flex: 1, backgroundColor: t.colors.surface },
+  scroll: { flex: 1 },
+  form: {
+    gap: 22,
+    paddingTop: t.spacing.md,
+    paddingHorizontal: t.spacing.lg + t.spacing.xs,
+    paddingBottom: t.spacing.xl,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  close: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: t.colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  closePressed: { backgroundColor: t.colors.surfacePressed },
+  amount: { alignItems: 'center', gap: 10, paddingVertical: t.spacing.sm },
+  // The keypad and the save button stay put under the scrolling fields.
+  panel: {
+    gap: t.spacing.sm,
+    paddingTop: 14,
+    paddingHorizontal: t.spacing.lg,
+    backgroundColor: t.colors.background,
+    borderTopLeftRadius: t.radius.xl,
+    borderTopRightRadius: t.radius.xl,
+  },
 }));
 
 /** 100 basis points → «1», 150 → «1,5». */

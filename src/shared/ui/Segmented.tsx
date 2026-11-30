@@ -44,20 +44,22 @@ const useStyles = makeStyles((t) => ({
     flexDirection: 'row',
     // One step darker than the screen, so the unselected options still read as a control.
     backgroundColor: t.colors.surfacePressed,
-    borderRadius: t.radius.sm,
-    padding: 3,
+    borderRadius: t.radius.pill,
+    padding: 4,
   },
   segment: {
     flex: 1,
     minHeight: t.hitTarget,
-    // Nested radius: track radius minus its padding.
-    borderRadius: t.radius.sm - 3,
+    borderRadius: t.radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   selected: {
     backgroundColor: t.colors.surface,
-    borderWidth: 1,
-    borderColor: t.colors.border,
+    shadowColor: t.colors.ink,
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
 }));

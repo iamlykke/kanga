@@ -7,6 +7,9 @@ import { View } from 'react-native';
 import { debtsQuery } from '@/entities/debt/queries';
 import { settleDebt } from '@/entities/debt/repo';
 import { splitAndSortDebts } from '@/entities/debt/sort';
+import { debtTotals } from '@/entities/debt/total';
+import { useRates } from '@/entities/rates/store';
+import { useSettings } from '@/entities/settings/store';
 import { DebtCard } from '@/entities/debt/ui/DebtCard';
 import { db } from '@/shared/db/client';
 import type { Debt } from '@/shared/db/schema';
@@ -18,6 +21,7 @@ import { AppText } from '@/shared/ui/AppText';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
 import { TabHeader } from '@/shared/ui/TabHeader';
+import { TotalCard } from '@/shared/ui/TotalCard';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 
 export default function DebtsScreen() {
@@ -27,6 +31,14 @@ export default function DebtsScreen() {
   const { data } = useLiveQuery(debtsQuery(db));
   const { iOwe, owedToMe } = useMemo(() => splitAndSortDebts(data), [data]);
   const todayDate = today();
+  const baseCurrency = useSettings((s) => s.baseCurrency);
+  const rates = useRates((s) => s.cache);
+  const totals = debtTotals(data, baseCurrency, rates);
+  // The card leads with money coming back; what I owe is the line under it. With only my own
+  // debts, they take the big number.
+  const owedFirst = owedToMe.length > 0;
+  const main = owedFirst ? totals.owedToMe : totals.iOwe;
+  const other = owedFirst && iOwe.length > 0 ? totals.iOwe : null;
 
   const addDebt = () => router.push('/debt/new');
   const open = useCallback((id: string) => router.push(`/debt/${id}`), []);
@@ -47,7 +59,7 @@ export default function DebtsScreen() {
   );
 
   return (
-    <Screen>
+    <Screen gap={24}>
       <TabHeader title={t('screens.debts')} />
       {data.length === 0 ? (
         <EmptyState
@@ -58,6 +70,26 @@ export default function DebtsScreen() {
         />
       ) : (
         <>
+          <TotalCard
+            label={owedFirst ? t('debt.owedToMe') : t('debt.iOwe')}
+            amountMinor={main.totalMinor}
+            currency={baseCurrency}
+            approx={main.approx}
+            partial={main.partial}
+          >
+            {other && (
+              <View style={styles.other}>
+                <AppText variant="footnote" tone="onInkMuted">
+                  {t('debt.iOwe')}
+                </AppText>
+                <AppText variant="body" weight="semibold" tone="onInk">
+                  {other.approx
+                    ? t('common.approx', { value: formatMoney(other.totalMinor, baseCurrency) })
+                    : formatMoney(other.totalMinor, baseCurrency)}
+                </AppText>
+              </View>
+            )}
+          </TotalCard>
           <Section
             title={t('debt.iOwe')}
             debts={iOwe}
@@ -72,9 +104,7 @@ export default function DebtsScreen() {
             onOpen={open}
             onSettle={settle}
           />
-          <View style={styles.add}>
-            <AddRow label={t('debt.add')} onPress={addDebt} />
-          </View>
+          <AddRow label={t('debt.add')} onPress={addDebt} />
         </>
       )}
       {dialog}
@@ -102,7 +132,7 @@ function Section({
       <AppText
         variant="footnote"
         tone="secondary"
-        weight="medium"
+        weight="semibold"
         accessibilityRole="header"
         style={styles.title}
       >
@@ -116,7 +146,15 @@ function Section({
 }
 
 const useStyles = makeStyles((t) => ({
-  section: { gap: t.spacing.sm },
-  title: { paddingHorizontal: t.spacing.xs, paddingTop: t.spacing.sm },
-  add: { marginTop: t.spacing.xs },
+  other: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: t.spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: t.colors.inkRaised,
+  },
+  // Like the day headers on Home: flush with the cards, 12 above them; cards 10 apart.
+  section: { gap: 10 },
+  title: { marginBottom: 2 },
 }));

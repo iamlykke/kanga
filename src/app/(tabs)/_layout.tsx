@@ -1,48 +1,56 @@
+import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/shared/theme';
-import { Icon, type IconName } from '@/shared/ui/Icon';
-import { TabBarButton } from '@/shared/ui/TabBarButton';
-
-const TAB_ICONS: Record<string, { active: IconName; idle: IconName }> = {
-  index: { active: 'home', idle: 'home-outline' },
-  wallets: { active: 'wallet', idle: 'wallet-outline' },
-  recurring: { active: 'repeat', idle: 'repeat' },
-  debts: { active: 'account-multiple', idle: 'account-multiple-outline' },
-};
+import { TabBar, type TabConfig } from '@/shared/ui/TabBar';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const theme = useTheme();
 
+  const tabs: Record<string, TabConfig> = {
+    index: {
+      label: t('tabs.home'),
+      icon: 'receipt-text-outline',
+      activeIcon: 'receipt-text',
+      action: { icon: 'plus', label: t('expense.add'), onPress: () => router.push('/expense/new') },
+    },
+    wallets: {
+      label: t('tabs.wallets'),
+      icon: 'wallet-outline',
+      activeIcon: 'wallet',
+      // «Перевод» lives on the total card, so «+» here adds a wallet, like «+» on every tab.
+      action: { icon: 'plus', label: t('wallet.add'), onPress: () => router.push('/wallet/new') },
+    },
+    recurring: {
+      label: t('tabs.recurring'),
+      icon: 'repeat',
+      activeIcon: 'repeat',
+      action: {
+        icon: 'plus',
+        label: t('recurring.add'),
+        onPress: () => router.push('/recurring/new'),
+      },
+    },
+    debts: {
+      label: t('tabs.debts'),
+      icon: 'account-multiple-outline',
+      activeIcon: 'account-multiple',
+      action: { icon: 'plus', label: t('debt.add'), onPress: () => router.push('/debt/new') },
+    },
+  };
+
   return (
     <Tabs
-      screenOptions={({ route }) => ({
+      tabBar={(props) => <TabBar {...props} tabs={tabs} />}
+      screenOptions={{
         headerShown: false,
         // A short cross-fade, just enough that switching tabs doesn't feel like a cut.
         animation: 'fade',
         transitionSpec: { animation: 'timing', config: { duration: 150 } },
         sceneStyle: { backgroundColor: theme.colors.background },
-        tabBarActiveTintColor: theme.colors.accent,
-        tabBarInactiveTintColor: theme.colors.textMuted,
-        tabBarStyle: {
-          backgroundColor: theme.colors.surface,
-          borderTopColor: theme.colors.border,
-        },
-        tabBarLabelStyle: { fontSize: theme.font.size.caption },
-        tabBarButton: (props) => <TabBarButton {...props} />,
-        tabBarIcon: ({ focused }) => {
-          const icons = TAB_ICONS[route.name];
-          return icons ? (
-            <Icon
-              name={focused ? icons.active : icons.idle}
-              size={24}
-              color={focused ? theme.colors.accent : theme.colors.textMuted}
-            />
-          ) : null;
-        },
-      })}
+      }}
     >
       <Tabs.Screen name="index" options={{ title: t('tabs.home') }} />
       <Tabs.Screen name="wallets" options={{ title: t('tabs.wallets') }} />

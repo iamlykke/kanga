@@ -12,15 +12,12 @@ import { PressableSurface } from '@/shared/ui/PressableSurface';
 
 interface HistoryRowProps {
   row: WalletHistoryRow;
-  /** Rows of one day share a white card; the first and last round its corners. */
-  isFirst: boolean;
-  isLast: boolean;
   onPress: (row: WalletHistoryRow) => void;
 }
 
 interface RowLook {
   icon: IconName;
-  /** Solid tile colour, like wallet tiles; the icon on it is white. */
+  /** Pale tile colour and its icon colour, like expense rows on Home. */
   tint: string;
   onTint: string;
   title: string;
@@ -29,16 +26,11 @@ interface RowLook {
 }
 
 /**
- * One operation in a wallet's history, drawn like an expense row on Home: a tile, a title, and
- * one amount in the wallet's currency. Money coming in gets «+», so spending stays unsigned as
- * everywhere else in the app.
+ * One operation in a wallet's history, drawn like an expense row on Home: a pale tile, a title,
+ * and one amount in the wallet's currency with «−» for money going out and «+» for money coming
+ * in.
  */
-export const HistoryRow = memo(function HistoryRow({
-  row,
-  isFirst,
-  isLast,
-  onPress,
-}: HistoryRowProps) {
+export const HistoryRow = memo(function HistoryRow({ row, onPress }: HistoryRowProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
@@ -51,17 +43,18 @@ export const HistoryRow = memo(function HistoryRow({
         const category = row.categoryName ?? '';
         return {
           icon: row.categoryIcon ?? 'tag-outline',
-          tint: tokens.solid,
-          onTint: theme.colors.onAccent,
+          tint: tokens.tint,
+          onTint: tokens.onTint,
           title: row.note ?? category,
           subtitle: row.note ? category : null,
+          sign: '−',
         };
       }
       case 'topup':
         return {
           icon: 'plus',
-          tint: theme.colors.accent,
-          onTint: theme.colors.onAccent,
+          tint: theme.colors.accentTint,
+          onTint: theme.colors.accent,
           title: t('wallet.topupRow'),
           subtitle: null,
           sign: '+',
@@ -69,8 +62,8 @@ export const HistoryRow = memo(function HistoryRow({
       case 'adjustment':
         return {
           icon: 'pencil-outline',
-          tint: gray.solid,
-          onTint: theme.colors.onAccent,
+          tint: gray.tint,
+          onTint: gray.onTint,
           title: t('wallet.adjustmentRow'),
           subtitle: null,
           sign: row.amountMinor > 0 ? '+' : '−',
@@ -79,13 +72,13 @@ export const HistoryRow = memo(function HistoryRow({
       case 'transfer_in':
         return {
           icon: 'swap-horizontal',
-          tint: gray.solid,
-          onTint: theme.colors.onAccent,
+          tint: gray.tint,
+          onTint: gray.onTint,
           title: row.peerWalletName ?? '',
           subtitle: t(
             row.kind === 'transfer_out' ? 'wallet.transferOutRow' : 'wallet.transferInRow',
           ),
-          sign: row.kind === 'transfer_in' ? '+' : undefined,
+          sign: row.kind === 'transfer_in' ? '+' : '−',
         };
     }
   })();
@@ -94,17 +87,18 @@ export const HistoryRow = memo(function HistoryRow({
     <PressableSurface
       onPress={() => onPress(row)}
       accessibilityRole="button"
-      style={[styles.row, isFirst && styles.first, isLast && styles.last]}
+      tone="screen"
+      style={styles.row}
     >
       <View style={[styles.tile, { backgroundColor: look.tint }]}>
         <Icon name={look.icon} size={20} color={look.onTint} />
       </View>
       <View style={styles.text}>
-        <AppText variant="body" weight="medium" numberOfLines={1}>
+        <AppText variant="bodyLarge" weight="medium" numberOfLines={1}>
           {look.title}
         </AppText>
         {look.subtitle ? (
-          <AppText variant="footnote" tone="muted" numberOfLines={1}>
+          <AppText variant="footnote" tone="secondary" numberOfLines={1}>
             {look.subtitle}
           </AppText>
         ) : null}
@@ -119,24 +113,23 @@ export const HistoryRow = memo(function HistoryRow({
   );
 });
 
+// Same sizes as ExpenseRow (kanga-redesign.pen, «Expenses»).
 const useStyles = makeStyles((t) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: t.spacing.md,
-    minHeight: 64,
-    paddingHorizontal: t.spacing.lg,
-    paddingVertical: t.spacing.md,
-    backgroundColor: t.colors.surface,
+    gap: 14,
+    paddingVertical: 6,
+    paddingHorizontal: t.spacing.sm,
+    marginHorizontal: -t.spacing.sm,
+    borderRadius: t.radius.md,
   },
-  first: { borderTopLeftRadius: t.radius.lg, borderTopRightRadius: t.radius.lg },
-  last: { borderBottomLeftRadius: t.radius.lg, borderBottomRightRadius: t.radius.lg },
   tile: {
-    width: 40,
-    height: 40,
-    borderRadius: t.radius.sm,
+    width: 46,
+    height: 46,
+    borderRadius: t.radius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: 1, minWidth: 0, gap: 2 },
+  text: { flex: 1, minWidth: 0, gap: 3 },
 }));

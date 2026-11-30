@@ -51,35 +51,34 @@ export default function NewExpenseScreen() {
   const walletCurrency = wallets.find((w) => w.id === walletId)?.currency ?? wallets[0]!.currency;
 
   return (
-    <Screen edges={['bottom']}>
-      <ExpenseForm
-        wallets={wallets}
-        categories={categories}
-        autoFocusAmount
-        myCurrencies={myCurrencies}
-        rates={rates}
-        defaultValues={{
-          amount: '',
-          currency: walletCurrency,
-          debit: '',
-          walletId,
-          categoryId: '',
-          date: today(),
-          note: '',
-        }}
-        onSubmit={(values) => {
-          addExpense(db, {
-            walletId: values.walletId,
-            categoryId: values.categoryId,
-            amountMinor: values.amountMinor,
-            date: values.date,
-            note: values.note,
-            paid: values.paid,
-          });
-          useSettings.getState().setLastUsedWallet(values.walletId);
-          router.back();
-        }}
-      />
-    </Screen>
+    <ExpenseForm
+      wallets={wallets}
+      categories={categories}
+      submitLabel={t('expense.add')}
+      myCurrencies={myCurrencies}
+      rates={rates}
+      defaultValues={{
+        amount: '',
+        currency: walletCurrency,
+        debit: '',
+        walletId,
+        categoryId: '',
+        date: today(),
+        note: '',
+      }}
+      onClose={() => router.back()}
+      onSubmit={(values) => {
+        addExpense(db, {
+          walletId: values.walletId,
+          categoryId: values.categoryId,
+          amountMinor: values.amountMinor,
+          date: values.date,
+          note: values.note,
+          paid: values.paid,
+        });
+        useSettings.getState().setLastUsedWallet(values.walletId);
+        router.back();
+      }}
+    />
   );
 }

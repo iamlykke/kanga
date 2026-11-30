@@ -19,6 +19,8 @@ interface ButtonProps {
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
+  /** `compact` (44) for a button inside a card, like «Вернул» on a debt. */
+  size?: 'regular' | 'compact';
 }
 
 export function Button({
@@ -28,6 +30,7 @@ export function Button({
   icon,
   loading = false,
   disabled = false,
+  size = 'regular',
 }: ButtonProps) {
   const theme = useTheme();
   const styles = useStyles();
@@ -55,6 +58,7 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: loading }}
       style={({ pressed }) => [
         styles.base,
+        size === 'compact' && styles.compact,
         rest,
         pressed && pressedStyle,
         inactive && styles.inactive,
@@ -67,7 +71,7 @@ export function Button({
           {icon && <Icon name={icon} color={contentColor} />}
           <AppText
             variant="bodyLarge"
-            weight="medium"
+            weight="semibold"
             numberOfLines={1}
             adjustsFontSizeToFit
             // With adjustsFontSizeToFit, Android can give the text a wider box than its glyphs
@@ -84,14 +88,16 @@ export function Button({
 
 const useStyles = makeStyles((t) => ({
   base: {
-    minHeight: 52,
-    borderRadius: t.radius.md,
+    // Pill buttons, 54 high, as «Добавить трату» in kanga-redesign.pen.
+    minHeight: 54,
+    borderRadius: t.radius.pill,
     paddingHorizontal: t.spacing.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  compact: { minHeight: t.hitTarget },
   row: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
-  label: { textAlign: 'center', flexShrink: 1 },
+  label: { textAlign: 'center', flexShrink: 1, fontSize: 17 },
   primary: { backgroundColor: t.colors.accent },
   primaryPressed: { backgroundColor: t.colors.accentPressed },
   // Text buttons: no plate at rest, a tint of their own colour while pressed.

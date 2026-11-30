@@ -17,7 +17,7 @@ export default function NewRecurringScreen() {
   const remindDaysBefore = useSettings((s) => s.defaultRemindDaysBefore);
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <RecurringForm
         mode="create"
         defaultValues={{

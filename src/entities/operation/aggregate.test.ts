@@ -30,6 +30,7 @@ function expense(
     date: asIsoDate('2026-11-20'),
     note: null,
     currency: RSD,
+    walletName: 'Личный счёт',
     paidAmountMinor: null,
     paidCurrency: null,
     categoryId,

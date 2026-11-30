@@ -61,5 +61,5 @@ export const RecurringCard = memo(function RecurringCard({
 const useStyles = makeStyles((t) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.md },
   text: { flex: 1, minWidth: 0, gap: 2 },
-  soon: { color: t.colors.accent, fontWeight: t.font.weight.medium },
+  soon: { color: t.colors.accent, fontFamily: t.font.family['500'] },
 }));

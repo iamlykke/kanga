@@ -28,7 +28,7 @@ export default function RecurringScreen() {
   const payment = data[0];
   if (!payment) {
     return (
-      <Screen edges={['bottom']}>
+      <Screen edges={['bottom']} sheet>
         <EmptyState icon="calendar-sync-outline" title={t('recurring.notFound')} />
       </Screen>
     );
@@ -49,7 +49,7 @@ export default function RecurringScreen() {
     ]);
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <Stack.Screen options={{ title: payment.name }} />
       <RecurringForm
         mode="edit"

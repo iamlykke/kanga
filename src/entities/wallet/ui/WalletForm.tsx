@@ -6,13 +6,16 @@ import { View } from 'react-native';
 
 import { useSettings } from '@/entities/settings/store';
 import { errorText } from '@/shared/i18n';
-import { makeStyles } from '@/shared/theme';
+import type { CurrencyCode } from '@/shared/lib/currency';
+import { formatMoney, parseAmountInput } from '@/shared/lib/money';
+import { makeStyles, useTheme } from '@/shared/theme';
 import { AmountInput } from '@/shared/ui/AmountInput';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { ColorPicker } from '@/shared/ui/ColorPicker';
 import { CurrencyChips } from '@/shared/ui/CurrencyChips';
 import { FormRow } from '@/shared/ui/FormRow';
+import { Icon } from '@/shared/ui/Icon';
 import { SwitchRow } from '@/shared/ui/SwitchRow';
 import { TextField } from '@/shared/ui/TextField';
 
@@ -36,19 +39,47 @@ export function WalletForm({
   onSubmit,
 }: WalletFormProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const styles = useStyles();
   const myCurrencies = useSettings((s) => s.myCurrencies);
   const { control, handleSubmit, formState, setValue } = useForm<WalletFormValues>({
     resolver: zodResolver(walletFormSchema),
     defaultValues,
   });
-  const currency = useWatch({ control, name: 'currency' });
+  const [currency, name, color, amount] = useWatch({
+    control,
+    name: ['currency', 'name', 'color', 'amount'],
+  });
+  const previewMinor = parseAmountInput(amount, currency as CurrencyCode) ?? 0;
   // The fee field shows only once the switch is on; a saved fee turns it on.
   const [feeOn, setFeeOn] = useState(defaultValues.fee !== '');
   const { errors } = formState;
 
   return (
     <View style={styles.form}>
+      {/* Live preview of the card on Wallets (New Wallet v2 in kanga-redesign.pen). */}
+      <View
+        style={styles.preview}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        <View style={[styles.previewTile, { backgroundColor: theme.colors.user[color].solid }]}>
+          <Icon name="wallet-outline" size={20} color={theme.colors.onAccent} />
+        </View>
+        <View style={styles.previewText}>
+          <AppText variant="bodyLarge" weight="semibold" numberOfLines={1}>
+            {name.trim() || t('wallet.namePlaceholder')}
+          </AppText>
+          <AppText variant="footnote" tone="secondary">
+            {currency}
+          </AppText>
+        </View>
+        {mode === 'create' && (
+          <AppText variant="amount" weight="bold">
+            {formatMoney(previewMinor, currency as CurrencyCode)}
+          </AppText>
+        )}
+      </View>
       <FormRow label={t('wallet.name')} error={errorText(errors.name?.message)}>
         <Controller
           control={control}
@@ -175,6 +206,22 @@ export function WalletForm({
 }
 
 const useStyles = makeStyles((t) => ({
+  preview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    padding: t.spacing.lg,
+    borderRadius: t.radius.lg,
+    backgroundColor: t.colors.background,
+  },
+  previewTile: {
+    width: 46,
+    height: 46,
+    borderRadius: t.radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  previewText: { flex: 1, minWidth: 0, gap: 3 },
   form: { gap: t.spacing.xl, paddingTop: t.spacing.sm },
   locked: { gap: t.spacing.xs },
   fee: { gap: t.spacing.sm },

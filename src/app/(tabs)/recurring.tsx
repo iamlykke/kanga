@@ -5,7 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 
 import { recurringQuery } from '@/entities/recurring/queries';
+import { monthlyCost } from '@/entities/recurring/total';
 import { RecurringCard } from '@/entities/recurring/ui/RecurringCard';
+import { useRates } from '@/entities/rates/store';
+import { useSettings } from '@/entities/settings/store';
 import { db } from '@/shared/db/client';
 import { today } from '@/shared/lib/dates';
 import {
@@ -20,6 +23,7 @@ import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
 import { TabHeader } from '@/shared/ui/TabHeader';
+import { TotalCard } from '@/shared/ui/TotalCard';
 
 export default function RecurringScreen() {
   const { t } = useTranslation();
@@ -28,6 +32,9 @@ export default function RecurringScreen() {
   const { data: payments } = useLiveQuery(recurringQuery(db));
   const [permission, setPermission] = useState<NotificationPermission>('undetermined');
   const todayDate = today();
+  const baseCurrency = useSettings((s) => s.baseCurrency);
+  const rates = useRates((s) => s.cache);
+  const perMonth = monthlyCost(payments, baseCurrency, rates);
 
   // Re-checked on every visit: the user may have just come back from the system settings.
   useFocusEffect(
@@ -40,7 +47,7 @@ export default function RecurringScreen() {
   const open = useCallback((id: string) => router.push(`/recurring/${id}`), []);
 
   return (
-    <Screen>
+    <Screen gap={24}>
       <TabHeader title={t('screens.recurring')} />
       {payments.length === 0 ? (
         <EmptyState
@@ -51,6 +58,13 @@ export default function RecurringScreen() {
         />
       ) : (
         <>
+          <TotalCard
+            label={t('recurring.perMonth')}
+            amountMinor={perMonth.totalMinor}
+            currency={baseCurrency}
+            approx={perMonth.approx}
+            partial={perMonth.partial}
+          />
           {permission === 'denied' && (
             <View style={styles.banner}>
               <View style={styles.bannerText}>
@@ -75,9 +89,7 @@ export default function RecurringScreen() {
             {payments.map((payment) => (
               <RecurringCard key={payment.id} payment={payment} today={todayDate} onOpen={open} />
             ))}
-            <View style={styles.add}>
-              <AddRow label={t('recurring.add')} onPress={add} />
-            </View>
+            <AddRow label={t('recurring.add')} onPress={add} />
           </View>
         </>
       )}
@@ -86,8 +98,7 @@ export default function RecurringScreen() {
 }
 
 const useStyles = makeStyles((t) => ({
-  list: { gap: t.spacing.sm },
-  add: { marginTop: t.spacing.xs },
+  list: { gap: 10 },
   banner: {
     backgroundColor: t.colors.surface,
     borderRadius: t.radius.lg,

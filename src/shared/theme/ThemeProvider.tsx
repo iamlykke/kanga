@@ -9,7 +9,7 @@ export const ThemeContext = createContext<Theme>(lightTheme);
  * here; components already read everything through `useTheme`.
  */
 export function ThemeProvider({
-  accent = 'violet',
+  accent = 'clay',
   children,
 }: {
   accent?: Accent;

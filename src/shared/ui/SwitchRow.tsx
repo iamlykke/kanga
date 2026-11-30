@@ -3,6 +3,7 @@ import { Pressable, Switch, View } from 'react-native';
 import { makeStyles, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
+import { useOnSheet } from './Sheet';
 
 interface SwitchRowProps {
   title: string;
@@ -15,6 +16,7 @@ interface SwitchRowProps {
 export function SwitchRow({ title, hint, value, onChange }: SwitchRowProps) {
   const theme = useTheme();
   const styles = useStyles();
+  const onSheet = useOnSheet();
   return (
     <Pressable
       onPress={() => onChange(!value)}
@@ -22,7 +24,7 @@ export function SwitchRow({ title, hint, value, onChange }: SwitchRowProps) {
       accessibilityState={{ checked: value }}
       accessibilityLabel={title}
       accessibilityHint={hint}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, onSheet && styles.sheet, pressed && styles.pressed]}
     >
       <View style={styles.text}>
         <AppText variant="bodyLarge" weight="medium">
@@ -59,6 +61,7 @@ const useStyles = makeStyles((t) => ({
     borderWidth: 1,
     borderColor: t.colors.borderStrong,
   },
+  sheet: { backgroundColor: t.colors.background, borderColor: t.colors.background },
   pressed: { backgroundColor: t.colors.surfacePressed },
   text: { flex: 1, gap: 2 },
 }));

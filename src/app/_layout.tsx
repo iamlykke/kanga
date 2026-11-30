@@ -1,13 +1,20 @@
 // First, so translations are ready before any module reads them.
 import { applyLanguage, resolveLanguage } from '@/shared/i18n';
 
+import {
+  Onest_400Regular,
+  Onest_500Medium,
+  Onest_600SemiBold,
+  Onest_700Bold,
+  useFonts,
+} from '@expo-google-fonts/onest';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { relocalizeStarterCategories, seedCategoriesIfEmpty } from '@/entities/category/repo';
@@ -52,6 +59,14 @@ useSettings.subscribe((state, prev) => {
 function useAppReady(): { ready: boolean; error: Error | undefined } {
   const migration = useMigrations(db, migrations);
   const hydrated = useHydrated(PERSISTED_STORES);
+  // On failure the app still starts, in the system font.
+  const [fontsLoaded, fontError] = useFonts({
+    Onest_400Regular,
+    Onest_500Medium,
+    Onest_600SemiBold,
+    Onest_700Bold,
+  });
+  const fontsReady = fontsLoaded || fontError !== null;
   const [seeded, setSeeded] = useState(false);
   const [seedError, setSeedError] = useState<Error>();
 
@@ -64,7 +79,7 @@ function useAppReady(): { ready: boolean; error: Error | undefined } {
       .catch((e: unknown) => setSeedError(e instanceof Error ? e : new Error(String(e))));
   }, [migration.success, hydrated]);
 
-  return { ready: seeded && hydrated, error: migration.error ?? seedError };
+  return { ready: seeded && hydrated && fontsReady, error: migration.error ?? seedError };
 }
 
 /**
@@ -121,7 +136,15 @@ export default function RootLayout() {
 function RootStack() {
   const { t } = useTranslation();
   const theme = useTheme();
-  const modal = { presentation: 'modal' as const, headerShown: true };
+  // Modal forms are white sheets (kanga-redesign.pen), header included.
+  const modal = {
+    presentation: 'modal' as const,
+    headerShown: true,
+    // Android's default screen transition is long and soft; this one is short and native.
+    animation: Platform.OS === 'android' ? ('fade_from_bottom' as const) : ('default' as const),
+    headerStyle: { backgroundColor: theme.colors.surface },
+    contentStyle: { backgroundColor: theme.colors.surface },
+  };
 
   return (
     <Stack
@@ -136,8 +159,15 @@ function RootStack() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="settings" />
 
-      <Stack.Screen name="expense/new" options={{ ...modal, title: t('screens.expenseNew') }} />
-      <Stack.Screen name="expense/[id]" options={{ ...modal, title: t('screens.expenseEdit') }} />
+      {/* The expense sheet draws its own header: ✕ and the date (kanga-redesign.pen). */}
+      <Stack.Screen
+        name="expense/new"
+        options={{ ...modal, headerShown: false, title: t('screens.expenseNew') }}
+      />
+      <Stack.Screen
+        name="expense/[id]"
+        options={{ ...modal, headerShown: false, title: t('screens.expenseEdit') }}
+      />
       <Stack.Screen name="wallet/new" options={{ ...modal, title: t('screens.walletNew') }} />
       <Stack.Screen name="wallet/[id]" options={{ ...modal, title: t('screens.walletDetail') }} />
       <Stack.Screen

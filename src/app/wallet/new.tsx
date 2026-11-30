@@ -13,7 +13,7 @@ export default function NewWalletScreen() {
   const baseCurrency = useSettings((s) => s.baseCurrency);
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <WalletForm
         mode="create"
         defaultValues={{

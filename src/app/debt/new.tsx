@@ -11,7 +11,7 @@ export default function NewDebtScreen() {
   const { t } = useTranslation();
   const baseCurrency = useSettings((s) => s.baseCurrency);
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <DebtForm
         mode="create"
         defaultValues={{

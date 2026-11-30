@@ -98,6 +98,12 @@ export function searchCurrencies(codes: readonly CurrencyCode[], query: string):
   );
 }
 
+/** «Ноябрь» for the month switcher; the year is added when it isn't the current one. */
+export function monthTitle(date: IsoDate, todayDate: IsoDate): string {
+  const name = i18n.t(`months.nominative.${monthKey(date)}`);
+  return date.slice(0, 4) === todayDate.slice(0, 4) ? name : `${name} ${date.slice(0, 4)}`;
+}
+
 /** «ноябре» for «Потрачено в ноябре»; «November» in English. */
 export function monthPrepositional(date: IsoDate): string {
   return i18n.t(`months.prepositional.${monthKey(date)}`);

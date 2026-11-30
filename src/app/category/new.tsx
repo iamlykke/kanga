@@ -15,7 +15,7 @@ export default function NewCategoryScreen() {
   if (updatedAt === undefined) return null; // names are needed for the uniqueness check
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <CategoryForm
         mode="create"
         defaultValues={{ name: '', icon: 'cart-outline', color: 'violet' }}

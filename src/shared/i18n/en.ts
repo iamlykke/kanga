@@ -58,7 +58,11 @@ export const en: LocaleResources = {
     categoryNameTaken: 'This category already exists',
     feeInvalid: 'Enter a percentage from 0 to 10, like 1.5',
   },
+  keypad: {
+    delete: 'Delete',
+  },
   expense: {
+    otherCurrency: 'Paid in another currency',
     add: 'Add expense',
     amount: 'Amount',
     wallet: 'Wallet',
@@ -81,6 +85,8 @@ export const en: LocaleResources = {
     notFound: 'Expense not found',
   },
   wallet: {
+    balanceWillBe: 'Will be {{amount}}',
+    balanceWas: 'Was {{amount}}',
     totalMoney: 'Total money',
     add: 'New wallet',
     name: 'Name',
@@ -97,6 +103,7 @@ export const en: LocaleResources = {
     balance: 'Balance',
     topUp: 'Top up',
     setBalance: 'Set balance',
+    topUpWhich: 'Which wallet to top up',
     topUpTitle: 'How much to add',
     setBalanceTitle: 'How much is in the wallet now',
     delete: 'Delete wallet',
@@ -120,6 +127,10 @@ export const en: LocaleResources = {
     deleteTransferBody: 'Both wallets go back to their balances before the transfer.',
   },
   transfer: {
+    balance: 'Balance {{amount}}',
+    swap: 'Swap',
+    pickFrom: 'From which wallet',
+    pickTo: 'To which wallet',
     open: 'Transfer',
     from: 'From',
     to: 'To',
@@ -132,6 +143,7 @@ export const en: LocaleResources = {
     needTwoBody: 'A transfer moves money between two wallets. Add another one, like “Cash”.',
   },
   recurring: {
+    perMonth: 'Recurring per month',
     add: 'New payment',
     create: 'Add payment',
     name: 'Name',
@@ -164,6 +176,9 @@ export const en: LocaleResources = {
     whenInDays_other: 'in {{count}} days',
   },
   debt: {
+    noDue: 'No due date',
+    inAWeek: 'In a week',
+    pickDate: 'Other date',
     iOwe: 'I owe',
     owedToMe: 'Owed to me',
     toWhom: 'To whom',
@@ -219,7 +234,7 @@ export const en: LocaleResources = {
     nothing: 'Nothing found',
   },
   tabs: {
-    home: 'Home',
+    home: 'Spending',
     wallets: 'Wallets',
     recurring: 'Recurring',
     debts: 'Debts',
@@ -236,7 +251,7 @@ export const en: LocaleResources = {
     groupAbout: 'About',
     groupLook: 'Appearance',
     accent: 'Accent colour',
-    accents: { violet: 'Violet', brown: 'Brown' },
+    accents: { clay: 'Terracotta', violet: 'Violet', brown: 'Brown' },
     language: 'Language',
     languages: { system: 'System', ru: 'Русский', en: 'English' },
     defaultRemind: 'Remind about payments',
@@ -276,9 +291,17 @@ export const en: LocaleResources = {
     body: 'This screen is coming in a later step.',
   },
   home: {
+    monthPicker: 'Month',
+    monthPickerHint: 'Choose a month',
+    whereTitle: 'Where the money went',
+    whereAll: 'All',
+    whereAllTitle: 'All categories',
     spentIn: 'Spent in {{month}}',
     percent: '{{value}}%',
     lessThanPercent: '<1%',
+    deltaLess: '{{value}}% less than in {{month}}',
+    deltaMore: '{{value}}% more than in {{month}}',
+    deltaSame: 'Same as in {{month}}',
     emptyTitle: 'No expenses this month yet',
     emptyBody: 'Add the first one: the total and category shares will show up here.',
   },
@@ -293,6 +316,21 @@ export const en: LocaleResources = {
     dayMonth: '{{day}} {{month}}',
   },
   months: {
+    // The month switcher on Home
+    nominative: {
+      '0': 'January',
+      '1': 'February',
+      '2': 'March',
+      '3': 'April',
+      '4': 'May',
+      '5': 'June',
+      '6': 'July',
+      '7': 'August',
+      '8': 'September',
+      '9': 'October',
+      '10': 'November',
+      '11': 'December',
+    },
     // English months don't decline: «Spent in November», «28 November».
     prepositional: {
       '0': 'January',

@@ -56,7 +56,11 @@ export const ru = {
     categoryNameTaken: 'Такая категория уже есть',
     feeInvalid: 'Введите процент от 0 до 10, например 1,5',
   },
+  keypad: {
+    delete: 'Стереть',
+  },
   expense: {
+    otherCurrency: 'Платёж в другой валюте',
     add: 'Добавить трату',
     amount: 'Сумма',
     wallet: 'Кошелёк',
@@ -79,6 +83,8 @@ export const ru = {
     notFound: 'Трата не найдена',
   },
   wallet: {
+    balanceWillBe: 'Станет {{amount}}',
+    balanceWas: 'Было {{amount}}',
     totalMoney: 'Всего денег',
     add: 'Новый кошелёк',
     name: 'Название',
@@ -95,6 +101,7 @@ export const ru = {
     balance: 'Баланс',
     topUp: 'Пополнить',
     setBalance: 'Изменить баланс',
+    topUpWhich: 'Какой кошелёк пополнить',
     topUpTitle: 'На сколько пополнить',
     setBalanceTitle: 'Сколько сейчас в кошельке',
     delete: 'Удалить кошелёк',
@@ -118,6 +125,10 @@ export const ru = {
     deleteTransferBody: 'Балансы обоих кошельков вернутся к тому, что было до перевода.',
   },
   transfer: {
+    balance: 'На счёте {{amount}}',
+    swap: 'Поменять местами',
+    pickFrom: 'Откуда списать',
+    pickTo: 'Куда зачислить',
     open: 'Перевод',
     from: 'Откуда',
     to: 'Куда',
@@ -131,6 +142,7 @@ export const ru = {
       'Перевод идёт из одного кошелька в другой. Заведите ещё один, например «Наличные».',
   },
   recurring: {
+    perMonth: 'В месяц на регулярные',
     add: 'Новый платёж',
     create: 'Добавить платёж',
     name: 'Название',
@@ -163,6 +175,9 @@ export const ru = {
     whenInDays_other: 'через {{count}} дня',
   },
   debt: {
+    noDue: 'Без срока',
+    inAWeek: 'Через неделю',
+    pickDate: 'Другая дата',
     iOwe: 'Я должен',
     owedToMe: 'Мне должны',
     toWhom: 'Кому',
@@ -219,7 +234,7 @@ export const ru = {
     nothing: 'Ничего не нашлось',
   },
   tabs: {
-    home: 'Главная',
+    home: 'Траты',
     wallets: 'Кошельки',
     recurring: 'Регулярные',
     debts: 'Долги',
@@ -236,7 +251,7 @@ export const ru = {
     groupAbout: 'О приложении',
     groupLook: 'Оформление',
     accent: 'Акцентный цвет',
-    accents: { violet: 'Фиолетовый', brown: 'Коричневый' },
+    accents: { clay: 'Терракотовый', violet: 'Фиолетовый', brown: 'Коричневый' },
     language: 'Язык',
     languages: { system: 'Как в системе', ru: 'Русский', en: 'English' },
     defaultRemind: 'Напоминать о платежах',
@@ -276,9 +291,17 @@ export const ru = {
     body: 'Он появится на следующих этапах.',
   },
   home: {
+    monthPicker: 'Месяц',
+    monthPickerHint: 'Выбрать месяц',
+    whereTitle: 'Куда ушли деньги',
+    whereAll: 'Все',
+    whereAllTitle: 'Все категории',
     spentIn: 'Потрачено в {{month}}',
     percent: '{{value}} %',
     lessThanPercent: '<1 %',
+    deltaLess: 'На {{value}} % меньше, чем в {{month}}',
+    deltaMore: 'На {{value}} % больше, чем в {{month}}',
+    deltaSame: 'Столько же, сколько в {{month}}',
     emptyTitle: 'В этом месяце трат пока нет',
     emptyBody: 'Запишите первую — итог и доли по категориям появятся здесь.',
   },
@@ -293,6 +316,21 @@ export const ru = {
     dayMonth: '{{day}} {{month}}',
   },
   months: {
+    // «Ноябрь» in the month switcher on Home
+    nominative: {
+      '0': 'Январь',
+      '1': 'Февраль',
+      '2': 'Март',
+      '3': 'Апрель',
+      '4': 'Май',
+      '5': 'Июнь',
+      '6': 'Июль',
+      '7': 'Август',
+      '8': 'Сентябрь',
+      '9': 'Октябрь',
+      '10': 'Ноябрь',
+      '11': 'Декабрь',
+    },
     // «Потрачено в ноябре»
     prepositional: {
       '0': 'январе',

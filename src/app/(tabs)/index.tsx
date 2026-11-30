@@ -1,30 +1,39 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router } from 'expo-router';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { CategoryBar } from '@/entities/category/ui/CategoryBar';
+import { categoriesQuery } from '@/entities/category/queries';
+import { TopCategories } from '@/entities/category/ui/TopCategories';
 import {
   categoryShares,
   groupByDay,
+  monthDelta,
   monthSpent,
   type DaySection,
   type MonthExpense,
 } from '@/entities/operation/aggregate';
-import { monthExpensesQuery } from '@/entities/operation/queries';
+import { firstExpenseDateQuery, monthExpensesQuery } from '@/entities/operation/queries';
 import { ExpenseRow } from '@/entities/operation/ui/ExpenseRow';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import { db } from '@/shared/db/client';
-import { formatDayMonth, monthPrepositional } from '@/shared/i18n';
-import { today, type DayLabel } from '@/shared/lib/dates';
+import { formatDayMonth, monthPrepositional, monthTitle } from '@/shared/i18n';
 import { formatMoney } from '@/shared/lib/money';
+import {
+  monthRange,
+  sameDayLastMonth,
+  today,
+  type DayLabel,
+  type IsoDate,
+} from '@/shared/lib/dates';
 import { makeStyles } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
+import { DeltaChip } from '@/shared/ui/DeltaChip';
 import { EmptyState } from '@/shared/ui/EmptyState';
-import { Fab } from '@/shared/ui/Fab';
+import { MonthPicker } from '@/shared/ui/MonthPicker';
 import { TabHeader } from '@/shared/ui/TabHeader';
 import { TotalCard } from '@/shared/ui/TotalCard';
 
@@ -32,19 +41,53 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const styles = useStyles();
   const todayDate = today();
-  const { data } = useLiveQuery(monthExpensesQuery(db, todayDate), [todayDate.slice(0, 7)]);
+  // The month on screen: any day in it; the current month by default.
+  const [month, setMonth] = useState<IsoDate>(todayDate);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const isCurrent = month.slice(0, 7) === todayDate.slice(0, 7);
+  const { end: monthEnd } = monthRange(month);
+  // The current month runs up to today; a past one is shown whole.
+  const upTo = isCurrent ? todayDate : monthEnd;
+  const { data } = useLiveQuery(monthExpensesQuery(db, month), [month.slice(0, 7)]);
   const rows: MonthExpense[] = data;
+  // The month before up to the same day, so the comparison is fair early in the month too.
+  const lastMonthDay = sameDayLastMonth(upTo);
+  const { data: lastData } = useLiveQuery(monthExpensesQuery(db, lastMonthDay), [
+    lastMonthDay.slice(0, 7),
+  ]);
+  const lastRows: MonthExpense[] = lastData;
+  const { data: categories } = useLiveQuery(categoriesQuery(db));
+  const { data: firstExpense } = useLiveQuery(firstExpenseDateQuery(db));
+  const firstYear = Number((firstExpense[0]?.date ?? todayDate).slice(0, 4));
+  const icons = useMemo(() => new Map(categories.map((c) => [c.id, c.icon])), [categories]);
   const baseCurrency = useSettings((s) => s.baseCurrency);
   const rates = useRates((s) => s.cache);
 
-  const { total, shares, sections } = useMemo(
-    () => ({
-      total: monthSpent(rows, baseCurrency, rates),
+  const { total, shares, sections, delta } = useMemo(() => {
+    const spent = monthSpent(rows, baseCurrency, rates);
+    const lastSpent = monthSpent(
+      lastRows.filter((r) => r.date <= lastMonthDay),
+      baseCurrency,
+      rates,
+    );
+    return {
+      total: spent,
       shares: categoryShares(rows, baseCurrency, rates),
       sections: groupByDay(rows, todayDate),
-    }),
-    [rows, baseCurrency, rates, todayDate],
-  );
+      delta: monthDelta(spent.totalMinor, lastSpent.totalMinor),
+    };
+  }, [rows, lastRows, baseCurrency, rates, todayDate, lastMonthDay]);
+
+  const lastMonth = monthPrepositional(lastMonthDay);
+  const deltaLabel =
+    delta === null
+      ? null
+      : delta === 0
+        ? t('home.deltaSame', { month: lastMonth })
+        : t(delta < 0 ? 'home.deltaLess' : 'home.deltaMore', {
+            value: Math.abs(delta),
+            month: lastMonth,
+          });
 
   const addExpense = useCallback(() => router.push('/expense/new'), []);
   const openExpense = useCallback((id: string) => router.push(`/expense/${id}`), []);
@@ -57,14 +100,22 @@ export default function HomeScreen() {
 
   const header = (
     <View style={styles.header}>
-      <TabHeader title={t('screens.home')} />
+      <TabHeader
+        title={monthTitle(month, todayDate)}
+        onTitlePress={() => setPickerOpen(true)}
+        titleHint={t('home.monthPickerHint')}
+      />
       <TotalCard
-        label={t('home.spentIn', { month: monthPrepositional(todayDate) })}
-        value={formatMoney(total.totalMinor, baseCurrency)}
+        label={t('home.spentIn', { month: monthPrepositional(month) })}
+        amountMinor={total.totalMinor}
+        currency={baseCurrency}
         approx={total.approx}
         partial={total.partial}
+        badge={
+          delta !== null && deltaLabel ? <DeltaChip percent={delta} label={deltaLabel} /> : null
+        }
       />
-      <CategoryBar shares={shares} />
+      <TopCategories shares={shares} icons={icons} base={baseCurrency} />
     </View>
   );
 
@@ -82,32 +133,60 @@ export default function HomeScreen() {
             action={{ label: t('expense.add'), onPress: addExpense }}
           />
         }
-        renderSectionHeader={({ section }) => (
-          <AppText variant="footnote" tone="secondary" weight="medium" style={styles.day}>
-            {dayTitle(section.label)}
-          </AppText>
-        )}
-        renderItem={({ item, index, section }) => (
-          <ExpenseRow
-            expense={item}
-            isFirst={index === 0}
-            isLast={index === section.data.length - 1}
-            onPress={openExpense}
-          />
-        )}
+        renderSectionHeader={({ section }) => {
+          const spent = monthSpent(section.data, baseCurrency, rates);
+          const sum = `−${formatMoney(spent.totalMinor, baseCurrency)}`;
+          return (
+            <View style={styles.day}>
+              <AppText variant="footnote" tone="secondary" weight="semibold">
+                {dayTitle(section.label)}
+              </AppText>
+              <AppText variant="footnote" tone="secondary">
+                {spent.approx ? t('common.approx', { value: sum }) : sum}
+              </AppText>
+            </View>
+          );
+        }}
+        renderItem={({ item }) => <ExpenseRow expense={item} onPress={openExpense} />}
+        ItemSeparatorComponent={RowGap}
         stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       />
-      <Fab accessibilityLabel={t('expense.add')} onPress={addExpense} />
+      <MonthPicker
+        key={pickerOpen ? `open-${month}` : 'closed'}
+        visible={pickerOpen}
+        title={t('home.monthPicker')}
+        value={month}
+        today={todayDate}
+        firstYear={firstYear}
+        onChange={(m) => {
+          // The current month shows up to today; a past one is picked by its first day.
+          setMonth(m.slice(0, 7) === todayDate.slice(0, 7) ? todayDate : m);
+          setPickerOpen(false);
+        }}
+        onClose={() => setPickerOpen(false)}
+      />
     </SafeAreaView>
   );
 }
 
+/** 8 between expense rows, as in the mockup. */
+function RowGap() {
+  const styles = useStyles();
+  return <View style={styles.rowGap} />;
+}
+
 const useStyles = makeStyles((t) => ({
   safe: { flex: 1, backgroundColor: t.colors.background },
-  // Bottom padding clears the «+» button (56) plus its offset, so the last row stays tappable.
-  content: { paddingHorizontal: t.spacing.lg, paddingBottom: 56 + t.spacing.lg * 2 },
-  header: { gap: t.spacing.lg },
-  day: { paddingTop: t.spacing.xl, paddingBottom: t.spacing.sm, paddingHorizontal: t.spacing.xs },
+  content: { paddingHorizontal: t.spacing.lg + t.spacing.xs, paddingBottom: t.spacing.xl },
+  header: { gap: t.spacing.xl },
+  // Day header and rows from «Expenses» in kanga-redesign.pen.
+  day: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingTop: 20,
+    paddingBottom: t.spacing.md,
+  },
+  rowGap: { height: t.spacing.sm },
 }));

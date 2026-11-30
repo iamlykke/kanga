@@ -59,21 +59,54 @@ export function parseAmountInput(text: string, currency: CurrencyCode): number |
   return Number.isSafeInteger(minor) ? minor : null;
 }
 
-const formatterCache = new Map<string, Intl.NumberFormat>();
+const numberCache = new Map<string, Intl.NumberFormat>();
+const symbolCache = new Map<string, string>();
 
-function formatter(currency: CurrencyCode, fractionDigits: number, locale: string) {
-  const key = `${locale}|${currency}|${fractionDigits}`;
-  let f = formatterCache.get(key);
+/** The bare number in the language's style: «1 200», «12,99». */
+function numberFormatter(fractionDigits: number, locale: string): Intl.NumberFormat {
+  const key = `${locale}|${fractionDigits}`;
+  let f = numberCache.get(key);
   if (!f) {
     f = new Intl.NumberFormat(locale, {
-      style: 'currency',
-      currency,
       minimumFractionDigits: fractionDigits,
       maximumFractionDigits: fractionDigits,
     });
-    formatterCache.set(key, f);
+    numberCache.set(key, f);
   }
   return f;
+}
+
+/** «€», «$», «RSD»: what Intl writes for the currency, without the number. */
+function currencySymbol(currency: CurrencyCode, locale: string): string {
+  const key = `${locale}|${currency}`;
+  let symbol = symbolCache.get(key);
+  if (symbol === undefined) {
+    symbol =
+      new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 })
+        .format(0)
+        .replace(/[\d\s\u00A0\u202F.,-]/g, '') || currency;
+    symbolCache.set(key, symbol);
+  }
+  return symbol;
+}
+
+const NBSP = '\u00A0';
+
+/**
+ * The number and the currency, always in that order: «1 200 RSD», «12,99 €», even where the
+ * locale (or Android's Intl data) would put the currency first, so a big total never starts
+ * with «RSD».
+ */
+function moneyText(amountMinor: number, currency: CurrencyCode, locale: string) {
+  const digits = minorDigits(currency);
+  const fractionDigits = amountMinor % 10 ** digits === 0 ? 0 : digits;
+  const number = numberFormatter(fractionDigits, locale).format(fromMinor(amountMinor, currency));
+  const cut = fractionDigits > 0 ? number.length - fractionDigits - 1 : number.length;
+  return {
+    whole: number.slice(0, cut),
+    fraction: number.slice(cut),
+    symbol: currencySymbol(currency, locale),
+  };
 }
 
 /**
@@ -85,9 +118,8 @@ export function formatMoney(
   currency: CurrencyCode,
   locale = appLocale(),
 ): string {
-  const digits = minorDigits(currency);
-  const isWhole = amountMinor % 10 ** digits === 0;
-  return formatter(currency, isWhole ? 0 : digits, locale).format(fromMinor(amountMinor, currency));
+  const m = moneyText(amountMinor, currency, locale);
+  return `${m.whole}${m.fraction}${NBSP}${m.symbol}`;
 }
 
 export interface MoneyPart {
@@ -96,30 +128,30 @@ export interface MoneyPart {
 }
 
 /**
- * The formatted amount split into the number and the currency, in the locale's order, so the
- * UI can set the currency smaller and muted: «58 350» «RSD», «12,99» «€».
+ * The formatted amount split into the number and the currency, so the UI can set the currency
+ * smaller and muted: «58 350» «RSD», «12,99» «€».
  */
 export function formatMoneyParts(
   amountMinor: number,
   currency: CurrencyCode,
   locale = appLocale(),
 ): MoneyPart[] {
-  const digits = minorDigits(currency);
-  const isWhole = amountMinor % 10 ** digits === 0;
-  const f = formatter(currency, isWhole ? 0 : digits, locale);
-  const value = fromMinor(amountMinor, currency);
+  const m = moneyText(amountMinor, currency, locale);
+  return [
+    { text: m.whole + m.fraction, isCurrency: false },
+    { text: m.symbol, isCurrency: true },
+  ];
+}
 
-  // Older engines without formatToParts still get a correct, single-run string.
-  if (typeof f.formatToParts !== 'function') return [{ text: f.format(value), isCurrency: false }];
-
-  const parts: MoneyPart[] = [];
-  for (const part of f.formatToParts(value)) {
-    const isCurrency = part.type === 'currency';
-    const last = parts.at(-1);
-    if (last && last.isCurrency === isCurrency) last.text += part.value;
-    else parts.push({ text: part.value, isCurrency });
-  }
-  // Drop the separator space next to the currency (trim() covers non-breaking spaces too);
-  // the UI spaces the two runs itself.
-  return parts.map((p) => ({ ...p, text: p.text.trim() })).filter((p) => p.text !== '');
+/**
+ * The formatted amount split for a hero number, where the cents and the currency are set
+ * smaller: «551,58 €» → «551» «,58 €»; «15 651 RSD» → «15 651» « RSD».
+ */
+export function formatMoneyHero(
+  amountMinor: number,
+  currency: CurrencyCode,
+  locale = appLocale(),
+): { main: string; tail: string } {
+  const m = moneyText(amountMinor, currency, locale);
+  return { main: m.whole, tail: `${m.fraction}${NBSP}${m.symbol}` };
 }

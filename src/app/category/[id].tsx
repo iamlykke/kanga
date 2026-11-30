@@ -23,7 +23,7 @@ export default function CategoryScreen() {
   const category = categories.find((c) => c.id === id);
   if (!category) {
     return (
-      <Screen edges={['bottom']}>
+      <Screen edges={['bottom']} sheet>
         <EmptyState icon="shape-outline" title={t('category.notFound')} />
       </Screen>
     );
@@ -50,7 +50,7 @@ export default function CategoryScreen() {
   };
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <Stack.Screen options={{ title: category.name }} />
       <CategoryForm
         key={`${category.id}:${category.name}:${category.icon}:${category.color}`}

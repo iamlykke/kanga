@@ -15,6 +15,11 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 interface PressableSurfaceProps extends Omit<PressableProps, 'style'> {
   style?: StyleProp<ViewStyle>;
+  /**
+   * `card`: a white surface. `screen`: a row straight on the screen colour, transparent until
+   * pressed.
+   */
+  tone?: 'card' | 'screen';
 }
 
 /**
@@ -22,7 +27,13 @@ interface PressableSurfaceProps extends Omit<PressableProps, 'style'> {
  * colours. The pressed colour sits between white and the grey icon tiles, so a grey tile stays
  * visible on a pressed row.
  */
-export function PressableSurface({ style, onPressIn, onPressOut, ...rest }: PressableSurfaceProps) {
+export function PressableSurface({
+  style,
+  tone = 'card',
+  onPressIn,
+  onPressOut,
+  ...rest
+}: PressableSurfaceProps) {
   const theme = useTheme();
   const [progress] = useState(() => new Animated.Value(0));
 
@@ -37,7 +48,10 @@ export function PressableSurface({ style, onPressIn, onPressOut, ...rest }: Pres
 
   const backgroundColor = progress.interpolate({
     inputRange: [0, 1],
-    outputRange: [theme.colors.surface, theme.colors.rowPressed],
+    outputRange:
+      tone === 'card'
+        ? [theme.colors.surface, theme.colors.rowPressed]
+        : [`${theme.colors.surfacePressed}00`, theme.colors.surfacePressed],
   });
 
   return (

@@ -58,6 +58,14 @@ export function monthRange(date: IsoDate): { start: IsoDate; end: IsoDate } {
   };
 }
 
+/** The same day a month earlier, clamped to that month's length: 31 Mar → 28/29 Feb. */
+export function sameDayLastMonth(date: IsoDate): IsoDate {
+  const d = parseIsoDate(date);
+  const year = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear();
+  const month = (d.getMonth() + 11) % 12;
+  return toIsoDate(new Date(year, month, Math.min(d.getDate(), daysInMonth(year, month))));
+}
+
 export function isSameMonth(a: IsoDate, b: IsoDate): boolean {
   return a.slice(0, 7) === b.slice(0, 7);
 }

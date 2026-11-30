@@ -14,10 +14,9 @@ import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
 import { formatDayMonth } from '@/shared/i18n';
 import { today, type DayLabel } from '@/shared/lib/dates';
-import { formatMoney } from '@/shared/lib/money';
 import { makeStyles, useTheme } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
-import { Button } from '@/shared/ui/Button';
+import { InkButton } from '@/shared/ui/InkButton';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
@@ -92,24 +91,21 @@ export default function WalletScreen() {
     <View style={styles.header}>
       <TotalCard
         label={t('wallet.balance')}
-        value={formatMoney(wallet.balanceMinor, wallet.currency)}
-      />
-      <View style={styles.actions}>
-        <View style={styles.action}>
-          <Button
+        amountMinor={wallet.balanceMinor}
+        currency={wallet.currency}
+      >
+        <View style={styles.actions}>
+          <InkButton
             label={t('wallet.topUp')}
             icon="plus"
             onPress={() => router.push(`/wallet/amount/${wallet.id}?kind=topup`)}
           />
-        </View>
-        <View style={styles.action}>
-          <Button
+          <InkButton
             label={t('wallet.setBalance')}
-            variant="secondary"
             onPress={() => router.push(`/wallet/amount/${wallet.id}?kind=balance`)}
           />
         </View>
-      </View>
+      </TotalCard>
     </View>
   );
 
@@ -141,18 +137,12 @@ export default function WalletScreen() {
           </AppText>
         }
         renderSectionHeader={({ section }) => (
-          <AppText variant="footnote" tone="secondary" weight="medium" style={styles.day}>
+          <AppText variant="footnote" tone="secondary" weight="semibold" style={styles.day}>
             {dayTitle(section.label)}
           </AppText>
         )}
-        renderItem={({ item, index, section }) => (
-          <HistoryRow
-            row={item}
-            isFirst={index === 0}
-            isLast={index === section.data.length - 1}
-            onPress={openRow}
-          />
-        )}
+        renderItem={({ item }) => <HistoryRow row={item} onPress={openRow} />}
+        ItemSeparatorComponent={RowGap}
         stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -162,13 +152,19 @@ export default function WalletScreen() {
   );
 }
 
+/** 8 between history rows, as on Home. */
+function RowGap() {
+  const styles = useStyles();
+  return <View style={styles.rowGap} />;
+}
+
 const useStyles = makeStyles((t) => ({
   safe: { flex: 1, backgroundColor: t.colors.background },
-  content: { paddingHorizontal: t.spacing.lg, paddingBottom: t.spacing.xxl },
+  content: { paddingHorizontal: t.spacing.lg + t.spacing.xs, paddingBottom: t.spacing.xxl },
   header: { gap: t.spacing.lg, paddingTop: t.spacing.lg },
+  rowGap: { height: t.spacing.sm },
   actions: { flexDirection: 'row', gap: t.spacing.sm },
-  action: { flex: 1 },
-  day: { paddingTop: t.spacing.xl, paddingBottom: t.spacing.sm, paddingHorizontal: t.spacing.xs },
+  day: { paddingTop: 20, paddingBottom: t.spacing.md },
   empty: { paddingTop: t.spacing.xl, paddingHorizontal: t.spacing.xs, textAlign: 'center' },
   headerButton: {
     width: t.hitTarget,

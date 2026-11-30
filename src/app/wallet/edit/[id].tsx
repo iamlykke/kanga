@@ -22,7 +22,7 @@ export default function WalletSettingsScreen() {
 
   if (!wallet) {
     return (
-      <Screen edges={['bottom']}>
+      <Screen edges={['bottom']} sheet>
         <EmptyState icon="wallet-outline" title={t('wallet.notFound')} />
       </Screen>
     );
@@ -45,7 +45,7 @@ export default function WalletSettingsScreen() {
     ]);
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <WalletForm
         // Remount when the wallet changes so the form shows the saved values.
         key={`${wallet.id}:${wallet.name}:${wallet.color}:${wallet.quickPick}:${wallet.currency}:${wallet.fxFeeBp}`}

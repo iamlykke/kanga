@@ -91,6 +91,7 @@ export function RecurringForm({ defaultValues, mode, submitLabel, onSubmit }: Re
           name="currency"
           render={({ field }) => (
             <CurrencyChips
+              style={styles.currency}
               myCurrencies={myCurrencies}
               value={field.value}
               onChange={field.onChange}
@@ -152,6 +153,8 @@ export function RecurringForm({ defaultValues, mode, submitLabel, onSubmit }: Re
 
 const useStyles = makeStyles((t) => ({
   form: { gap: t.spacing.xl, paddingTop: t.spacing.sm },
+  // 12 between the amount field and its currency chips: 8 from the row plus 4.
+  currency: { marginTop: t.spacing.xs },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.md },
   nameField: { flex: 1 },
 }));

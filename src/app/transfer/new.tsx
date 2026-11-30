@@ -7,6 +7,7 @@ import { useSettings } from '@/entities/settings/store';
 import { addTransfer } from '@/entities/transfer/repo';
 import { TransferForm } from '@/entities/transfer/ui/TransferForm';
 import { walletsQuery } from '@/entities/wallet/queries';
+import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Screen } from '@/shared/ui/Screen';
@@ -16,12 +17,14 @@ export default function NewTransferScreen() {
   const { data: wallets, updatedAt } = useLiveQuery(walletsQuery(db));
   const lastUsedWalletId = useSettings((s) => s.lastUsedWalletId);
   const rates = useRates((s) => s.cache);
+  const { wallets: withBalances } = useWallets();
+  const balances = new Map(withBalances.map((w) => [w.id, w.balanceMinor]));
 
   if (updatedAt === undefined) return null; // first read not done yet
 
   if (wallets.length < 2) {
     return (
-      <Screen edges={['bottom']}>
+      <Screen edges={['bottom']} sheet>
         <EmptyState
           icon="wallet-outline"
           title={t('transfer.needTwoTitle')}
@@ -39,9 +42,10 @@ export default function NewTransferScreen() {
     wallets.find((w) => w.id !== fromId)!.id;
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} sheet>
       <TransferForm
         wallets={wallets}
+        balances={balances}
         defaultFromId={fromId}
         defaultToId={toId}
         rates={rates}

@@ -32,8 +32,7 @@ const useStyles = makeStyles((t) => ({
   card: {
     backgroundColor: t.colors.surface,
     borderRadius: t.radius.lg,
-    paddingHorizontal: t.spacing.lg,
-    paddingVertical: t.spacing.md,
+    padding: t.spacing.lg,
     minHeight: 72,
     justifyContent: 'center',
   },

@@ -122,28 +122,31 @@ const CategoryTile = memo(function CategoryTile({
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={3}
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
-      style={styles.cell}
+      style={({ pressed }) => [
+        styles.chip,
+        selected && styles.chipSelected,
+        pressed && !selected && styles.chipPressed,
+      ]}
     >
-      <View style={[styles.ring, selected && styles.ringSelected]}>
-        {/* Categories are solid like wallet tiles; the dashed «Ещё» stays a pale placeholder. */}
-        <View
-          style={[
-            styles.tile,
-            { backgroundColor: dashed ? tokens.tint : tokens.solid },
-            dashed && styles.dashed,
-          ]}
-        >
-          <Icon name={icon} size={22} color={dashed ? tokens.onTint : theme.colors.onAccent} />
-        </View>
+      {/* Variant B in kanga-redesign.pen: a pill with a small colour badge, like wallet chips. */}
+      <View
+        style={[
+          styles.badge,
+          { backgroundColor: selected || dashed ? theme.colors.surface : tokens.tint },
+        ]}
+      >
+        <Icon name={icon} size={15} color={tokens.onTint} />
       </View>
       <AppText
-        variant="caption"
-        tone={selected ? 'primary' : 'secondary'}
-        weight={selected ? 'medium' : 'regular'}
+        variant="body"
+        weight="medium"
+        tone={selected ? 'onInk' : 'primary'}
         numberOfLines={1}
+        style={styles.label}
       >
         {label}
       </AppText>
@@ -151,23 +154,28 @@ const CategoryTile = memo(function CategoryTile({
   );
 });
 
+// Chips that wrap, 8 apart («Category Tiles — Options», B).
 const useStyles = makeStyles((t) => ({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: t.spacing.md },
-  cell: { width: '25%', alignItems: 'center', gap: t.spacing.xs + 2 },
-  ring: {
-    padding: 3,
-    borderRadius: t.radius.md + 3,
-    borderWidth: 2,
-    borderColor: 'transparent',
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.sm,
+    minHeight: 38,
+    paddingLeft: 6,
+    paddingRight: 14,
+    borderRadius: t.radius.pill,
+    backgroundColor: t.colors.background,
   },
-  ringSelected: { borderColor: t.colors.accent },
-  tile: {
-    width: 52,
-    height: 52,
-    borderRadius: t.radius.md,
+  chipSelected: { backgroundColor: t.colors.ink },
+  chipPressed: { backgroundColor: t.colors.surfacePressed },
+  badge: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  label: { fontSize: 14 },
   create: { marginTop: t.spacing.xl },
-  dashed: { borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong },
 }));

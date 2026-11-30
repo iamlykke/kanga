@@ -18,9 +18,11 @@ interface MoneyProps {
 export function Money({ amountMinor, currency, size = 'amount', sign }: MoneyProps) {
   const parts = formatMoneyParts(amountMinor, currency);
   return (
+    // Mockup: card balances 18/700, list rows 16/600.
     <AppText
-      variant={size}
-      weight="medium"
+      variant={size === 'amount' ? 'amount' : 'bodyLarge'}
+      weight={size === 'amount' ? 'bold' : 'semibold'}
+      style={size === 'amount' ? { letterSpacing: -0.3 } : undefined}
       numberOfLines={1}
       accessibilityLabel={`${sign ?? ''}${formatMoney(amountMinor, currency)}`}
     >
@@ -29,7 +31,12 @@ export function Money({ amountMinor, currency, size = 'amount', sign }: MoneyPro
         <Text key={i}>
           {i > 0 ? ' ' : ''}
           {part.isCurrency ? (
-            <AppText variant={size === 'amount' ? 'footnote' : 'caption'} tone="muted">
+            <AppText
+              variant={size === 'amount' ? 'footnote' : 'caption'}
+              weight="medium"
+              tone="muted"
+              style={{ letterSpacing: 0 }}
+            >
               {part.text}
             </AppText>
           ) : (

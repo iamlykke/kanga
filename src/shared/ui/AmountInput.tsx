@@ -4,6 +4,7 @@ import { Animated, Pressable, Text, TextInput, View, type TextInputInstance } fr
 import { makeStyles, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
+import { useOnSheet } from './Sheet';
 
 interface AmountInputProps {
   value: string;
@@ -17,6 +18,13 @@ interface AmountInputProps {
   /** Muted mark before a field amount, e.g. «≈» while it is an estimate. */
   prefix?: string;
   accessibilityLabel: string;
+  /**
+   * Hero only: the amount is typed on the in-app `Keypad`, so there is no system input; the
+   * field just shows the value with a blinking caret.
+   */
+  keypad?: boolean;
+  /** Keypad mode: tapping the amount, e.g. to put the system keyboard away. */
+  onPress?: () => void;
 }
 
 export function AmountInput({
@@ -28,14 +36,17 @@ export function AmountInput({
   invalid = false,
   prefix,
   accessibilityLabel,
+  keypad = false,
+  onPress,
 }: AmountInputProps) {
   const theme = useTheme();
   const styles = useStyles();
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   const [blink] = useState(() => new Animated.Value(1));
+  const onSheet = useOnSheet();
   const hero = size === 'hero';
-  const showCaret = hero && focused;
+  const showCaret = hero && (focused || keypad);
 
   useEffect(() => {
     if (!showCaret) return;
@@ -55,7 +66,7 @@ export function AmountInput({
     return (
       <Pressable
         onPress={() => input.current?.focus()}
-        style={[styles.field, invalid && styles.invalid]}
+        style={[styles.field, onSheet && styles.fieldSheet, invalid && styles.invalid]}
         accessible={false}
       >
         {prefix ? (
@@ -82,7 +93,27 @@ export function AmountInput({
     );
   }
 
-  // Hero: the native caret on Android spans the whole 48 pt line box and can't be resized,
+  if (keypad) {
+    return (
+      <Pressable
+        onPress={onPress}
+        style={[styles.hero, invalid && styles.invalid]}
+        accessible
+        accessibilityLabel={accessibilityLabel}
+        accessibilityValue={{ text: value ? `${value} ${currency}` : `0 ${currency}` }}
+      >
+        <View style={styles.heroRow}>
+          <Text style={[styles.heroText, !value && styles.heroPlaceholder]}>{value || '0'}</Text>
+          <Animated.View style={[styles.caret, { opacity: blink }]} />
+          <AppText variant="title" tone="muted" style={styles.heroCurrency}>
+            {currency}
+          </AppText>
+        </View>
+      </Pressable>
+    );
+  }
+
+  // Hero: the native caret on Android spans the whole 56 pt line box and can't be resized,
   // so the real TextInput is an invisible layer that only takes keystrokes, and the amount,
   // caret and currency are drawn as one baseline-aligned row. Neither platform delivers taps to
   // a fully transparent view, so the field itself is the tap target and focuses the input.
@@ -124,8 +155,9 @@ const useStyles = makeStyles((t) => ({
     alignSelf: 'center',
     minWidth: 160,
     paddingVertical: t.spacing.sm,
+    // No underline in v2; it only shows, in red, when the amount is invalid.
     borderBottomWidth: 2,
-    borderBottomColor: t.colors.accent,
+    borderBottomColor: 'transparent',
   },
   heroRow: {
     flexDirection: 'row',
@@ -133,21 +165,23 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   heroText: {
-    fontSize: 48,
-    fontWeight: t.font.weight.semibold,
+    fontSize: 64,
+    fontFamily: t.font.family['700'],
+    letterSpacing: -2.5,
     color: t.colors.textPrimary,
     fontVariant: ['tabular-nums'],
   },
   caret: {
-    // About the digit height of a 48 pt font, dipping slightly below the baseline.
+    // About the digit height of a 56 pt font, dipping slightly below the baseline.
     width: 2,
-    height: 38,
+    height: 50,
     marginLeft: 2,
     borderRadius: 1,
     transform: [{ translateY: 3 }],
     backgroundColor: t.colors.accent,
   },
-  heroCurrency: { marginLeft: t.spacing.sm },
+  heroCurrency: { marginLeft: t.spacing.sm, fontSize: 22 },
+  heroPlaceholder: { color: t.colors.borderStrong },
   // Invisible but focusable from code; taps go to the field around it.
   hiddenInput: {
     position: 'absolute',
@@ -170,11 +204,12 @@ const useStyles = makeStyles((t) => ({
     // White with a visible outline, so a field reads both on the warm screen and on white sheets.
     borderColor: t.colors.borderStrong,
   },
+  fieldSheet: { backgroundColor: t.colors.background, borderColor: t.colors.background },
   fieldPrefix: { fontSize: 24 },
   fieldText: {
     flex: 1,
     fontSize: 24,
-    fontWeight: t.font.weight.medium,
+    fontFamily: t.font.family['500'],
     color: t.colors.textPrimary,
     fontVariant: ['tabular-nums'],
     padding: 0,

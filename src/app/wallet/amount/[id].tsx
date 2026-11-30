@@ -1,28 +1,40 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { addTopup, setBalance } from '@/entities/operation/repo';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
 import { errorText } from '@/shared/i18n';
-import { formatAmountInput, parseAmountInput } from '@/shared/lib/money';
-import { makeStyles } from '@/shared/theme';
+import { applyKey, type KeypadKey } from '@/shared/lib/keypad';
+import {
+  formatAmountInput,
+  formatDecimalInput,
+  formatMoney,
+  minorDigits,
+  parseAmountInput,
+} from '@/shared/lib/money';
+import { makeStyles, useTheme } from '@/shared/theme';
 import { AmountInput } from '@/shared/ui/AmountInput';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
+import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { EmptyState } from '@/shared/ui/EmptyState';
+import { Icon } from '@/shared/ui/Icon';
+import { Keypad } from '@/shared/ui/Keypad';
 import { Screen } from '@/shared/ui/Screen';
 
 type Kind = 'topup' | 'balance';
 
 /**
- * «Пополнить» and «Изменить баланс». A screen, not a sheet: inside a `Modal` on edge-to-edge
- * Android the keyboard covered the amount, while `Screen` keeps the focused field above it.
+ * «Пополнить» and «Изменить баланс»: the amount on the in-app keypad, like a new expense, with
+ * «Сохранить» under it.
  */
 export default function WalletAmountScreen() {
   const { t } = useTranslation();
+  const theme = useTheme();
   const styles = useStyles();
   const { id, kind } = useLocalSearchParams<{ id: string; kind: Kind }>();
   const { wallets } = useWallets();
@@ -30,10 +42,12 @@ export default function WalletAmountScreen() {
   const isBalance = kind === 'balance';
   const [text, setText] = useState<string | null>(null);
   const [error, setError] = useState<string>();
+  const insets = useSafeAreaInsets();
+  const [pickOpen, setPickOpen] = useState(false);
 
   if (!wallet) {
     return (
-      <Screen edges={['bottom']}>
+      <Screen edges={['bottom']} sheet>
         <EmptyState icon="wallet-outline" title={t('wallet.notFound')} />
       </Screen>
     );
@@ -43,6 +57,23 @@ export default function WalletAmountScreen() {
   const value =
     text ?? (isBalance ? formatAmountInput(Math.max(0, wallet.balanceMinor), wallet.currency) : '');
   const title = isBalance ? t('wallet.setBalanceTitle') : t('wallet.topUpTitle');
+
+  const fractionDigits = minorDigits(wallet.currency);
+  const decimalMark = formatDecimalInput(1.5).charAt(1);
+  const type = (next: string) => {
+    setText(next);
+    setError(undefined);
+  };
+
+  // «Станет 61 601 RSD» while topping up; «Было 56 601 RSD» while correcting.
+  const typed = parseAmountInput(value, wallet.currency);
+  const hint = isBalance
+    ? t('wallet.balanceWas', { amount: formatMoney(wallet.balanceMinor, wallet.currency) })
+    : typed !== null && typed > 0
+      ? t('wallet.balanceWillBe', {
+          amount: formatMoney(wallet.balanceMinor + typed, wallet.currency),
+        })
+      : null;
 
   const submit = () => {
     if (value.trim() === '') return setError('errors.amountRequired');
@@ -55,35 +86,113 @@ export default function WalletAmountScreen() {
   };
 
   return (
-    <Screen edges={['bottom']}>
+    <View style={styles.screen}>
       <Stack.Screen options={{ title: isBalance ? t('wallet.setBalance') : t('wallet.topUp') }} />
       <View style={styles.amount}>
-        <AppText variant="body" tone="secondary">
-          {title}
-        </AppText>
+        {/* The wallet, switchable without going back (Top Up v2 in kanga-redesign.pen). */}
+        <Pressable
+          onPress={() => setPickOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`${title}: ${wallet.name}`}
+          style={({ pressed }) => [styles.wallet, pressed && styles.walletPressed]}
+        >
+          <View style={[styles.dot, { backgroundColor: theme.colors.user[wallet.color].solid }]} />
+          <AppText variant="body" weight="medium">
+            {wallet.name}
+          </AppText>
+          <AppText variant="caption" tone="secondary">
+            {formatMoney(wallet.balanceMinor, wallet.currency)}
+          </AppText>
+          <Icon name="chevron-down" size={18} color={theme.colors.textSecondary} />
+        </Pressable>
         <AmountInput
           value={value}
-          onChangeText={(next) => {
-            setText(next);
-            setError(undefined);
-          }}
+          onChangeText={type}
           currency={wallet.currency}
           size="hero"
-          autoFocus
+          keypad
           invalid={error !== undefined}
           accessibilityLabel={title}
         />
-        {error && (
+        {error ? (
           <AppText variant="footnote" tone="danger" accessibilityLiveRegion="polite">
             {errorText(error)}
           </AppText>
-        )}
+        ) : hint ? (
+          <AppText variant="footnote" tone="secondary">
+            {hint}
+          </AppText>
+        ) : null}
       </View>
-      <Button label={t('common.save')} onPress={submit} />
-    </Screen>
+      <BottomSheet visible={pickOpen} title={title} onClose={() => setPickOpen(false)}>
+        {wallets.map((w) => (
+          <Pressable
+            key={w.id}
+            onPress={() => {
+              setPickOpen(false);
+              setText(null);
+              setError(undefined);
+              router.setParams({ id: w.id });
+            }}
+            accessibilityRole="button"
+            accessibilityState={{ selected: w.id === wallet.id }}
+            style={({ pressed }) => [styles.option, pressed && styles.walletPressed]}
+          >
+            <View style={[styles.dot, { backgroundColor: theme.colors.user[w.color].solid }]} />
+            <AppText variant="bodyLarge" style={styles.optionName} numberOfLines={1}>
+              {w.name}
+            </AppText>
+            <AppText variant="footnote" tone="secondary">
+              {formatMoney(w.balanceMinor, w.currency)}
+            </AppText>
+            {w.id === wallet.id && <Icon name="check" color={theme.colors.accent} />}
+          </Pressable>
+        ))}
+      </BottomSheet>
+      <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
+        <Keypad
+          onKey={(key: KeypadKey) => type(applyKey(value, key, fractionDigits, decimalMark))}
+          onClear={() => type('')}
+          allowDecimal={fractionDigits > 0}
+        />
+        <Button label={t('common.save')} onPress={submit} />
+      </View>
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  amount: { alignItems: 'center', gap: t.spacing.sm, paddingVertical: t.spacing.lg },
+  screen: { flex: 1, backgroundColor: t.colors.surface },
+  wallet: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.sm,
+    minHeight: 38,
+    paddingHorizontal: 14,
+    borderRadius: t.radius.pill,
+    backgroundColor: t.colors.background,
+    marginBottom: t.spacing.sm,
+  },
+  walletPressed: { backgroundColor: t.colors.surfacePressed },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    minHeight: 52,
+    paddingHorizontal: t.spacing.sm,
+    borderRadius: t.radius.sm,
+  },
+  optionName: { flex: 1 },
+  // The amount sits in the middle of the free space above the keypad.
+  amount: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: t.spacing.sm },
+  // Same panel as in the expense form.
+  panel: {
+    gap: t.spacing.sm,
+    paddingTop: 14,
+    paddingHorizontal: t.spacing.lg,
+    backgroundColor: t.colors.background,
+    borderTopLeftRadius: t.radius.xl,
+    borderTopRightRadius: t.radius.xl,
+  },
 }));

@@ -76,6 +76,7 @@ export const DebtCard = memo(function DebtCard({ debt, today, onOpen, onSettle }
       ) : null}
       <View style={styles.action}>
         <Button
+          size="compact"
           label={t(debt.direction === 'i_owe' ? 'debt.settleMine' : 'debt.settleTheirs')}
           variant="success"
           icon="check"
@@ -87,9 +88,9 @@ export const DebtCard = memo(function DebtCard({ debt, today, onOpen, onSettle }
 });
 
 const useStyles = makeStyles((t) => ({
-  card: { gap: t.spacing.sm, paddingVertical: t.spacing.lg },
+  card: { gap: t.spacing.sm },
   top: { flexDirection: 'row', alignItems: 'baseline', gap: t.spacing.md },
   person: { flex: 1, minWidth: 0 },
   due: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs + 2 },
-  action: { marginTop: t.spacing.xs },
+  action: { marginTop: t.spacing.sm },
 }));

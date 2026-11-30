@@ -35,3 +35,4 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 *.tsbuildinfo
+.shots/

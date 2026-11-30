@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { CurrencyCode } from '@/shared/lib/currency';
 import { makeStyles } from '@/shared/theme';
@@ -15,6 +15,9 @@ interface CurrencyChipsProps {
   onChange: (currency: CurrencyCode) => void;
   /** Centre the chips, e.g. under the big amount. */
   centered?: boolean;
+  /** Grey idle chips for a white sheet. */
+  onSheet?: boolean;
+  style?: StyleProp<ViewStyle>;
 }
 
 /** The user's own currencies as chips, every other currency behind «Другая». */
@@ -23,6 +26,8 @@ export function CurrencyChips({
   value,
   onChange,
   centered = false,
+  onSheet = false,
+  style,
 }: CurrencyChipsProps) {
   const { t } = useTranslation();
   const styles = useStyles();
@@ -32,11 +37,18 @@ export function CurrencyChips({
   const shown = myCurrencies.includes(value) ? myCurrencies : [...myCurrencies, value];
 
   return (
-    <View style={[styles.row, centered && styles.centered]}>
+    <View style={[styles.row, centered && styles.centered, style]}>
       {shown.map((code) => (
-        <Chip key={code} label={code} selected={code === value} onPress={() => onChange(code)} />
+        <Chip
+          key={code}
+          label={code}
+          selected={code === value}
+          onPress={() => onChange(code)}
+          onSheet={onSheet}
+        />
       ))}
       <Chip
+        onSheet={onSheet}
         label={t('common.other')}
         trailingIcon="chevron-down"
         onPress={() => setPickerOpen(true)}
