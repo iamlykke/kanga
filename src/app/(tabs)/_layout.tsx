@@ -1,14 +1,25 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
+import { useSettings } from '@/entities/settings/store';
 import { useTheme } from '@/shared/theme';
 import { TabBar, type TabConfig } from '@/shared/ui/TabBar';
+
+/** Once per app start: «Открывать на Кошельках» moves there from the default first tab. */
+let startTabApplied = false;
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const theme = useTheme();
+
+  useEffect(() => {
+    if (startTabApplied) return;
+    startTabApplied = true;
+    if (useSettings.getState().startTab === 'wallets') router.navigate('/wallets');
+  }, []);
 
   const tabs: Record<string, TabConfig> = {
     index: {

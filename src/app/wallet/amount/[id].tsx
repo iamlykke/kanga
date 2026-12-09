@@ -39,7 +39,11 @@ export default function WalletAmountScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
-  const { id, kind } = useLocalSearchParams<{ id: string; kind: Kind }>();
+  const { id, kind, queue } = useLocalSearchParams<{ id: string; kind: Kind; queue?: string }>();
+  // «Сверить все»: the wallets to go through, in order; this screen is one of them.
+  const queueIds = queue ? queue.split(',') : [];
+  const step = queueIds.indexOf(id);
+  const nextId = step >= 0 ? queueIds[step + 1] : undefined;
   const { wallets } = useWallets();
   const wallet = wallets.find((w) => w.id === id);
   const isBalance = kind === 'balance';
@@ -61,7 +65,7 @@ export default function WalletAmountScreen() {
   // Correcting starts from the current balance; a top-up starts empty.
   const value =
     text ?? (isBalance ? formatAmountInput(Math.max(0, wallet.balanceMinor), wallet.currency) : '');
-  const title = isBalance ? t('wallet.setBalanceTitle') : t('wallet.topUpTitle');
+  const title = isBalance ? t('wallet.reconcileTitle') : t('wallet.topUpTitle');
 
   const fractionDigits = minorDigits(wallet.currency);
   const decimalMark = formatDecimalInput(1.5).charAt(1);
@@ -87,12 +91,25 @@ export default function WalletAmountScreen() {
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
     if (isBalance) setBalance(db, wallet.id, minor);
     else addTopup(db, wallet.id, minor, source);
-    router.back();
+    if (nextId) {
+      router.replace(`/wallet/amount/${nextId}?kind=balance&queue=${queue}`);
+    } else {
+      router.back();
+    }
   };
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: isBalance ? t('wallet.setBalance') : t('wallet.topUp') }} />
+      <Stack.Screen
+        options={{
+          title:
+            step >= 0 && queueIds.length > 1
+              ? t('wallet.reconcileStep', { n: step + 1, total: queueIds.length })
+              : isBalance
+                ? t('wallet.reconcile')
+                : t('wallet.topUp'),
+        }}
+      />
       <View style={styles.amount}>
         {/* The wallet, switchable without going back (Top Up v2 in kanga-redesign.pen). */}
         <Pressable
@@ -175,11 +192,21 @@ export default function WalletAmountScreen() {
       </BottomSheet>
       <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Keypad
-          onKey={(key: KeypadKey) => type(applyKey(value, key, fractionDigits, decimalMark))}
+          // The current balance is a starting point: the first key replaces it, backspace edits it.
+          onKey={(key: KeypadKey) =>
+            type(
+              applyKey(
+                text === null && key !== 'back' ? '' : value,
+                key,
+                fractionDigits,
+                decimalMark,
+              ),
+            )
+          }
           onClear={() => type('')}
           allowDecimal={fractionDigits > 0}
         />
-        <Button label={t('common.save')} onPress={submit} />
+        <Button label={nextId ? t('wallet.next') : t('common.save')} onPress={submit} />
       </View>
     </View>
   );

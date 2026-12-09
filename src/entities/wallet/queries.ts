@@ -1,7 +1,8 @@
-import { and, asc, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, isNull, lt, sql } from 'drizzle-orm';
 
 import type { Db } from '@/shared/db/client';
 import { operations, wallets } from '@/shared/db/schema';
+import type { IsoDate } from '@/shared/lib/dates';
 
 /** Live wallets (not deleted), oldest first; use with `useLiveQuery`. */
 export const walletsQuery = (db: Db) =>
@@ -25,6 +26,18 @@ export const walletTotalsQuery = (db: Db) =>
       total: sql<number>`cast(total(${operations.amountMinor}) as integer)`,
     })
     .from(operations)
+    .groupBy(operations.walletId, operations.kind);
+
+/** The same sums for operations before `date`: balances as they were at its start. */
+export const walletTotalsBeforeQuery = (db: Db, date: IsoDate) =>
+  db
+    .select({
+      walletId: operations.walletId,
+      kind: operations.kind,
+      total: sql<number>`cast(total(${operations.amountMinor}) as integer)`,
+    })
+    .from(operations)
+    .where(lt(operations.date, date))
     .groupBy(operations.walletId, operations.kind);
 
 /** Every wallet, deleted ones included, so an old expense still finds its wallet. */

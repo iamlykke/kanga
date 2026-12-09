@@ -97,6 +97,13 @@ export const en: LocaleResources = {
     },
   },
   wallet: {
+    reconcile: 'Reconcile',
+    reconcileAll: 'Reconcile all',
+    reconcileStep: 'Reconcile {{n}} of {{total}}',
+    reconcileTitle: 'How much is there now',
+    next: 'Next',
+    sinceStart: '{{amount}} since {{date}}',
+    tapToReconcile: 'Tap to reconcile',
     balanceWillBe: 'Will be {{amount}}',
     balanceWas: 'Was {{amount}}',
     totalMoney: 'Total money',
@@ -261,6 +268,10 @@ export const en: LocaleResources = {
     debts: 'Debts',
   },
   settings: {
+    startTab: 'Open on',
+    startTabs: { home: 'Spending', wallets: 'Wallets' },
+    countDecreases: 'Reconciliations as spending',
+    countDecreasesHint: 'When a reconciled balance is lower, the difference counts as spent',
     title: 'Settings',
     open: 'Open settings',
     currencies: 'My currencies',
@@ -312,6 +323,8 @@ export const en: LocaleResources = {
     body: 'This screen is coming in a later step.',
   },
   home: {
+    uncategorized: 'Not recorded',
+    decreasesNote: 'Including wallet reconciliations',
     monthPicker: 'Month',
     monthPickerHint: 'Choose a month',
     whereTitle: 'Where the money went',

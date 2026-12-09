@@ -1,4 +1,4 @@
-import { and, between, desc, eq, isNotNull, min, ne } from 'drizzle-orm';
+import { and, between, desc, eq, isNotNull, lt, min, ne } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import type { Db } from '@/shared/db/client';
@@ -55,6 +55,31 @@ export const monthIncomeQuery = (db: Db, month: IsoDate) => {
       and(
         eq(operations.kind, 'topup'),
         isNotNull(operations.incomeSource),
+        between(operations.date, start, end),
+      ),
+    );
+};
+
+/**
+ * Balance corrections down in the month that contains `month`, in their wallets' currencies:
+ * money that left without an expense being written. Counted as spending when the user turns
+ * «Учитывать сверки как траты» on.
+ */
+export const monthDecreasesQuery = (db: Db, month: IsoDate) => {
+  const { start, end } = monthRange(month);
+  return db
+    .select({
+      id: operations.id,
+      amountMinor: operations.amountMinor,
+      date: operations.date,
+      currency: wallets.currency,
+    })
+    .from(operations)
+    .innerJoin(wallets, eq(operations.walletId, wallets.id))
+    .where(
+      and(
+        eq(operations.kind, 'adjustment'),
+        lt(operations.amountMinor, 0),
         between(operations.date, start, end),
       ),
     );

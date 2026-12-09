@@ -24,6 +24,8 @@ interface SettingsActions {
   setLastUsedWallet: (walletId: string | null) => void;
   setAccent: (accent: Accent) => void;
   setLanguage: (language: LanguageChoice) => void;
+  setStartTab: (tab: Settings['startTab']) => void;
+  setCountDecreases: (count: boolean) => void;
 }
 
 export type SettingsState = Settings & SettingsActions;
@@ -65,6 +67,10 @@ export const useSettings = create<SettingsState>()(
       setAccent: (accent) => set({ accent }),
 
       setLanguage: (language) => set({ language }),
+
+      setStartTab: (startTab) => set({ startTab }),
+
+      setCountDecreases: (countDecreases) => set({ countDecreases }),
     }),
     persistOptions('et.settings.v1', settingsSchema, (s: SettingsState) => ({
       baseCurrency: s.baseCurrency,
@@ -74,6 +80,8 @@ export const useSettings = create<SettingsState>()(
       lastUsedWalletId: s.lastUsedWalletId,
       accent: s.accent,
       language: s.language,
+      startTab: s.startTab,
+      countDecreases: s.countDecreases,
     })),
   ),
 );

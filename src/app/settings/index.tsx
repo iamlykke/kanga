@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, View } from 'react-native';
+import { Linking, Pressable, Switch, View } from 'react-native';
 
 import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
 import type { LanguageChoice } from '@/shared/i18n';
@@ -32,6 +32,8 @@ export default function SettingsScreen() {
   const setRemindDays = useSettings((s) => s.setDefaultRemindDaysBefore);
   const language = useSettings((s) => s.language);
   const setLanguage = useSettings((s) => s.setLanguage);
+  const startTab = useSettings((s) => s.startTab);
+  const setStartTab = useSettings((s) => s.setStartTab);
   const [permission, setPermission] = useState<NotificationPermission>('undetermined');
 
   useFocusEffect(
@@ -70,10 +72,24 @@ export default function SettingsScreen() {
           label={t('settings.categories')}
           onPress={() => router.push('/settings/categories')}
         />
+        <CountDecreasesRow />
       </SettingsGroup>
 
       <SettingsGroup title={t('settings.groupLook')}>
         <AccentRow />
+        <View style={styles.inline}>
+          <SettingsRow icon="home-outline" label={t('settings.startTab')} />
+          <View style={styles.segmented}>
+            <Segmented
+              options={(['home', 'wallets'] as const).map((tab) => ({
+                value: tab,
+                label: t(`settings.startTabs.${tab}`),
+              }))}
+              value={startTab}
+              onChange={setStartTab}
+            />
+          </View>
+        </View>
         <View style={styles.inline}>
           <SettingsRow icon="translate" label={t('settings.language')} />
           <View style={styles.segmented}>
@@ -131,6 +147,40 @@ export default function SettingsScreen() {
   );
 }
 
+/** «Сверки как траты»: balances that went down at a reconciliation count as spent on Home. */
+function CountDecreasesRow() {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const styles = useStyles();
+  const on = useSettings((s) => s.countDecreases);
+  const setOn = useSettings((s) => s.setCountDecreases);
+  return (
+    <Pressable
+      onPress={() => setOn(!on)}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={t('settings.countDecreases')}
+      accessibilityHint={t('settings.countDecreasesHint')}
+      style={styles.switchRow}
+    >
+      <Icon name="scale-balance" size={22} color={theme.colors.textSecondary} />
+      <View style={styles.switchText}>
+        <AppText variant="bodyLarge">{t('settings.countDecreases')}</AppText>
+        <AppText variant="footnote" tone="secondary">
+          {t('settings.countDecreasesHint')}
+        </AppText>
+      </View>
+      <Switch
+        value={on}
+        onValueChange={setOn}
+        trackColor={{ false: theme.colors.borderStrong, true: theme.colors.accent }}
+        thumbColor={theme.colors.surface}
+        importantForAccessibility="no"
+      />
+    </Pressable>
+  );
+}
+
 /** «Акцентный цвет»: one swatch per accent; the whole app recolours as soon as one is tapped. */
 function AccentRow() {
   const { t } = useTranslation();
@@ -170,6 +220,15 @@ function AccentRow() {
 }
 
 const useStyles = makeStyles((t) => ({
+  switchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    minHeight: 64,
+    paddingHorizontal: t.spacing.lg,
+    paddingVertical: t.spacing.md,
+  },
+  switchText: { flex: 1, gap: 2 },
   accentRow: {
     flexDirection: 'row',
     alignItems: 'center',

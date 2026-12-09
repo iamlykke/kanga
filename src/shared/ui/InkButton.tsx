@@ -23,7 +23,13 @@ export function InkButton({ label, icon, onPress }: InkButtonProps) {
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
     >
       {icon && <Icon name={icon} size={18} color={theme.colors.onInk} />}
-      <AppText variant="body" weight="semibold" tone="onInk" numberOfLines={1}>
+      <AppText
+        variant="body"
+        weight="semibold"
+        tone="onInk"
+        numberOfLines={1}
+        style={{ fontSize: 14 }}
+      >
         {label}
       </AppText>
     </Pressable>
@@ -40,7 +46,8 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
     gap: t.spacing.sm,
-    paddingHorizontal: t.spacing.md,
+    // Tight enough that three buttons (Сверить, Пополнить, Перевод) fit in one row.
+    paddingHorizontal: t.spacing.xs,
   },
   pressed: { backgroundColor: t.colors.inkBar },
 }));

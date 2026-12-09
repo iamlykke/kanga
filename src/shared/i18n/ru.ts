@@ -95,6 +95,13 @@ export const ru = {
     },
   },
   wallet: {
+    reconcile: 'Сверить',
+    reconcileAll: 'Сверить все',
+    reconcileStep: 'Сверка {{n}} из {{total}}',
+    reconcileTitle: 'Сколько сейчас',
+    next: 'Дальше',
+    sinceStart: '{{amount}} с {{date}}',
+    tapToReconcile: 'Нажмите, чтобы сверить',
     balanceWillBe: 'Станет {{amount}}',
     balanceWas: 'Было {{amount}}',
     totalMoney: 'Всего денег',
@@ -261,6 +268,10 @@ export const ru = {
     debts: 'Долги',
   },
   settings: {
+    startTab: 'Открывать на',
+    startTabs: { home: 'Траты', wallets: 'Кошельки' },
+    countDecreases: 'Сверки как траты',
+    countDecreasesHint: 'Если баланс при сверке стал меньше, разница попадает в «Потрачено»',
     title: 'Настройки',
     open: 'Открыть настройки',
     currencies: 'Мои валюты',
@@ -312,6 +323,8 @@ export const ru = {
     body: 'Он появится на следующих этапах.',
   },
   home: {
+    uncategorized: 'Без записи',
+    decreasesNote: 'Включая сверки кошельков',
     monthPicker: 'Месяц',
     monthPickerHint: 'Выбрать месяц',
     whereTitle: 'Куда ушли деньги',

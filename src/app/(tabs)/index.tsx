@@ -18,12 +18,14 @@ import {
 import {
   firstExpenseDateQuery,
   monthExpensesQuery,
+  monthDecreasesQuery,
   monthIncomeQuery,
 } from '@/entities/operation/queries';
 import { ExpenseRow } from '@/entities/operation/ui/ExpenseRow';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import { db } from '@/shared/db/client';
+import type { Category } from '@/shared/db/schema';
 import { formatDayMonth, monthPrepositional, monthTitle } from '@/shared/i18n';
 import { sumInBase } from '@/shared/lib/convert';
 import { formatMoney } from '@/shared/lib/money';
@@ -41,6 +43,9 @@ import { EmptyState } from '@/shared/ui/EmptyState';
 import { MonthPicker } from '@/shared/ui/MonthPicker';
 import { TabHeader } from '@/shared/ui/TabHeader';
 import { TotalCard } from '@/shared/ui/TotalCard';
+
+/** The share of money that left wallets by reconciliations («Без записи»). */
+const UNRECORDED_ID = '__unrecorded';
 
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -65,24 +70,69 @@ export default function HomeScreen() {
   const { data: categories } = useLiveQuery(categoriesQuery(db));
   const { data: firstExpense } = useLiveQuery(firstExpenseDateQuery(db));
   const firstYear = Number((firstExpense[0]?.date ?? todayDate).slice(0, 4));
-  const icons = useMemo(() => new Map(categories.map((c) => [c.id, c.icon])), [categories]);
+  const icons = useMemo(
+    () =>
+      new Map<string, Category['icon']>([
+        ...categories.map((c) => [c.id, c.icon] as const),
+        [UNRECORDED_ID, 'scale-balance'],
+      ]),
+    [categories],
+  );
   const baseCurrency = useSettings((s) => s.baseCurrency);
   const rates = useRates((s) => s.cache);
+  const countDecreases = useSettings((s) => s.countDecreases);
+  const { data: decreases } = useLiveQuery(monthDecreasesQuery(db, month), [month.slice(0, 7)]);
+  const { data: lastDecreases } = useLiveQuery(monthDecreasesQuery(db, lastMonthDay), [
+    lastMonthDay.slice(0, 7),
+  ]);
+  const uncategorized = t('home.uncategorized');
 
   const { total, shares, sections, delta } = useMemo(() => {
-    const spent = monthSpent(rows, baseCurrency, rates);
+    // «Сверки как траты»: money that left a wallet by a reconciliation counts as spent, under
+    // its own «Без записи» share. It never shows in the list of expenses: there is none.
+    const asSpending = (list: typeof decreases): MonthExpense[] =>
+      countDecreases
+        ? list.map((d) => ({
+            id: d.id,
+            amountMinor: -d.amountMinor,
+            date: d.date,
+            note: null,
+            currency: d.currency,
+            walletName: '',
+            paidAmountMinor: null,
+            paidCurrency: null,
+            categoryId: UNRECORDED_ID,
+            categoryName: uncategorized,
+            categoryIcon: 'scale-balance',
+            categoryColor: 'gray',
+            categoryIsFallback: false,
+          }))
+        : [];
+    const spending = [...rows, ...asSpending(decreases)];
+    const spent = monthSpent(spending, baseCurrency, rates);
     const lastSpent = monthSpent(
-      lastRows.filter((r) => r.date <= lastMonthDay),
+      [...lastRows, ...asSpending(lastDecreases)].filter((r) => r.date <= lastMonthDay),
       baseCurrency,
       rates,
     );
     return {
       total: spent,
-      shares: categoryShares(rows, baseCurrency, rates),
+      shares: categoryShares(spending, baseCurrency, rates),
       sections: groupByDay(rows, todayDate),
       delta: monthDelta(spent.totalMinor, lastSpent.totalMinor),
     };
-  }, [rows, lastRows, baseCurrency, rates, todayDate, lastMonthDay]);
+  }, [
+    rows,
+    lastRows,
+    decreases,
+    lastDecreases,
+    countDecreases,
+    uncategorized,
+    baseCurrency,
+    rates,
+    todayDate,
+    lastMonthDay,
+  ]);
 
   const income = useMemo(
     () => sumInBase(incomeRows, baseCurrency, rates),
@@ -124,7 +174,7 @@ export default function HomeScreen() {
         approx={total.approx}
         partial={total.partial}
         badge={
-          delta !== null && deltaLabel ? <DeltaChip percent={delta} label={deltaLabel} /> : null
+          delta !== null && deltaLabel ? <DeltaChip change={delta} label={deltaLabel} /> : null
         }
       >
         {income.totalMinor > 0 ? (
@@ -149,12 +199,15 @@ export default function HomeScreen() {
         keyExtractor={(item) => item.id}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          <EmptyState
-            icon="receipt-text-outline"
-            title={t('home.emptyTitle')}
-            body={t('home.emptyBody')}
-            action={{ label: t('expense.add'), onPress: addExpense }}
-          />
+          // Reconciliations alone fill the card above; no need to invite a first expense then.
+          total.totalMinor > 0 ? undefined : (
+            <EmptyState
+              icon="receipt-text-outline"
+              title={t('home.emptyTitle')}
+              body={t('home.emptyBody')}
+              action={{ label: t('expense.add'), onPress: addExpense }}
+            />
+          )
         }
         renderSectionHeader={({ section }) => {
           const spent = monthSpent(section.data, baseCurrency, rates);

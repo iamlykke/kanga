@@ -101,7 +101,7 @@ export default function WalletScreen() {
             onPress={() => router.push(`/wallet/amount/${wallet.id}?kind=topup`)}
           />
           <InkButton
-            label={t('wallet.setBalance')}
+            label={t('wallet.reconcile')}
             onPress={() => router.push(`/wallet/amount/${wallet.id}?kind=balance`)}
           />
         </View>

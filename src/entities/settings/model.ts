@@ -20,6 +20,10 @@ export const settingsSchema = z.object({
   accent: z.enum(ACCENTS as [Accent, ...Accent[]]).catch('clay'),
   /** «Язык»: «system» follows the phone. Older saved settings fall back to it. */
   language: z.enum(['system', 'ru', 'en']).catch('system'),
+  /** «Открывать приложение на»: the tab shown at launch. Older settings open on «Траты». */
+  startTab: z.enum(['home', 'wallets']).catch('home'),
+  /** «Учитывать сверки как траты»: balance corrections down count as spending on Home. */
+  countDecreases: z.boolean().catch(false),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -39,6 +43,8 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     lastUsedWalletId: null,
     accent: 'clay',
     language: 'system',
+    startTab: 'home',
+    countDecreases: false,
   };
 }
 

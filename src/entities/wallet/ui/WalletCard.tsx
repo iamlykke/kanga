@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { formatMoney } from '@/shared/lib/money';
 import { makeStyles, useTheme } from '@/shared/theme';
@@ -14,10 +14,16 @@ import type { WalletWithBalance } from '../useWallets';
 interface WalletCardProps {
   wallet: WalletWithBalance;
   onPress: (id: string) => void;
+  /** Tapping the balance: «Сколько сейчас» for this wallet, without opening it. */
+  onReconcile: (id: string) => void;
 }
 
 /** White card; the wallet's color lives only on the icon tile (CONCEPT.md, Кошельки). */
-export const WalletCard = memo(function WalletCard({ wallet, onPress }: WalletCardProps) {
+export const WalletCard = memo(function WalletCard({
+  wallet,
+  onPress,
+  onReconcile,
+}: WalletCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
@@ -48,7 +54,17 @@ export const WalletCard = memo(function WalletCard({ wallet, onPress }: WalletCa
             {hiddenNote ? `${wallet.currency} · ${hiddenNote}` : wallet.currency}
           </AppText>
         </View>
-        <Money amountMinor={wallet.balanceMinor} currency={wallet.currency} />
+        <Pressable
+          onPress={() => onReconcile(wallet.id)}
+          hitSlop={10}
+          accessibilityRole="button"
+          accessibilityLabel={formatMoney(wallet.balanceMinor, wallet.currency)}
+          accessibilityHint={t('wallet.tapToReconcile')}
+          style={({ pressed }) => [styles.balance, pressed && styles.balancePressed]}
+        >
+          <Money amountMinor={wallet.balanceMinor} currency={wallet.currency} />
+          <Icon name="pencil-outline" size={14} color={theme.colors.textMuted} />
+        </Pressable>
       </View>
     </Card>
   );
@@ -64,4 +80,15 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   text: { flex: 1, minWidth: 0, gap: 3 },
+  // The balance is its own button: a quiet pencil says it can be corrected in place.
+  balance: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    marginRight: -10,
+    borderRadius: t.radius.pill,
+  },
+  balancePressed: { backgroundColor: t.colors.surfaceMuted },
 }));
