@@ -1250,8 +1250,8 @@
         {
           "type": "frame",
           "id": "Qt5s2",
-          "x": 470,
-          "y": 0,
+          "x": 0,
+          "y": 1328,
           "name": "Add Expense v2",
           "clip": true,
           "width": 390,
@@ -2409,7 +2409,7 @@
         {
           "type": "frame",
           "id": "ANXta",
-          "x": 940,
+          "x": 470,
           "y": 0,
           "name": "Wallets v2",
           "clip": true,
@@ -3304,8 +3304,8 @@
         {
           "type": "frame",
           "id": "p5wL5X",
-          "x": 0,
-          "y": 1200,
+          "x": 940,
+          "y": 0,
           "name": "Recurring v2",
           "clip": true,
           "width": 390,
@@ -4258,8 +4258,8 @@
         {
           "type": "frame",
           "id": "BS75E",
-          "x": 470,
-          "y": 1200,
+          "x": 1410,
+          "y": 0,
           "name": "Debts v2",
           "clip": true,
           "width": 390,
@@ -5016,8 +5016,8 @@
         {
           "type": "frame",
           "id": "UJtgL",
-          "x": 940,
-          "y": 1200,
+          "x": 1880,
+          "y": 2332,
           "name": "Settings v2",
           "clip": true,
           "width": 390,
@@ -6228,8 +6228,8 @@
         {
           "type": "frame",
           "id": "Nd38c",
-          "x": 0,
-          "y": 2200,
+          "x": 2350,
+          "y": 1328,
           "name": "Wallet Detail v2",
           "clip": true,
           "width": 390,
@@ -6863,8 +6863,8 @@
         {
           "type": "frame",
           "id": "vOJ7I",
-          "x": 470,
-          "y": 2200,
+          "x": 940,
+          "y": 1328,
           "name": "Top Up v2",
           "clip": true,
           "width": 390,
@@ -7623,8 +7623,8 @@
         {
           "type": "frame",
           "id": "yosPi",
-          "x": 940,
-          "y": 2200,
+          "x": 1410,
+          "y": 1328,
           "name": "Transfer v2",
           "clip": true,
           "width": 390,
@@ -8063,8 +8063,8 @@
         {
           "type": "frame",
           "id": "BcSxN",
-          "x": 1410,
-          "y": 2200,
+          "x": 1880,
+          "y": 1328,
           "name": "New Wallet v2",
           "clip": true,
           "width": 390,
@@ -8790,7 +8790,7 @@
           "type": "frame",
           "id": "aojHi",
           "x": 0,
-          "y": 3200,
+          "y": 2332,
           "name": "Recurring Form v2",
           "clip": true,
           "width": 390,
@@ -10346,7 +10346,7 @@
           "type": "frame",
           "id": "k5PnuL",
           "x": 470,
-          "y": 3200,
+          "y": 2332,
           "name": "Debt Form v2",
           "clip": true,
           "width": 390,
@@ -10942,8 +10942,8 @@
         {
           "type": "frame",
           "id": "mlWT6",
-          "x": 0,
-          "y": 4200,
+          "x": 940,
+          "y": 2332,
           "name": "Category Form v2",
           "clip": true,
           "width": 390,
@@ -11960,8 +11960,8 @@
         {
           "type": "frame",
           "id": "R1iF4",
-          "x": 470,
-          "y": 4200,
+          "x": 1410,
+          "y": 2332,
           "name": "Categories v2",
           "clip": true,
           "width": 390,
@@ -12884,8 +12884,8 @@
         {
           "type": "frame",
           "id": "v8Hr5",
-          "x": 940,
-          "y": 4200,
+          "x": 0,
+          "y": 3728,
           "name": "Category Tiles — Options (выбран B, архив)",
           "clip": true,
           "width": 860,
@@ -14284,8 +14284,8 @@
         {
           "type": "browser",
           "id": "iPBFW",
-          "x": 1840,
-          "y": 0,
+          "x": 0,
+          "y": 4278,
           "name": "expo.dev",
           "width": 1200,
           "height": 1200,
@@ -14294,7 +14294,7 @@
         {
           "type": "frame",
           "id": "C9lDtb",
-          "x": 3120,
+          "x": 1880,
           "y": 0,
           "name": "Statistics v3 — план (не в приложении)",
           "clip": true,
@@ -15021,20 +15021,23 @@
                       "strokeWidth": {
                         "top": 1
                       },
+                      "layout": "vertical",
+                      "gap": 8,
                       "padding": [
                         12,
                         0,
                         0,
                         0
                       ],
-                      "justifyContent": "space_between",
                       "children": [
                         {
                           "type": "frame",
                           "id": "jkT2l",
                           "name": "Пришло Total",
-                          "layout": "vertical",
+                          "width": "fill_container",
                           "gap": 2,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
                           "children": [
                             {
                               "type": "frame",
@@ -15058,7 +15061,7 @@
                                   "fill": "$text-2",
                                   "content": "Пришло",
                                   "fontFamily": "$font",
-                                  "fontSize": 12,
+                                  "fontSize": 15,
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -15079,8 +15082,10 @@
                           "type": "frame",
                           "id": "XNIs3",
                           "name": "Ушло Total",
-                          "layout": "vertical",
+                          "width": "fill_container",
                           "gap": 2,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
                           "children": [
                             {
                               "type": "frame",
@@ -15104,7 +15109,7 @@
                                   "fill": "$text-2",
                                   "content": "Ушло",
                                   "fontFamily": "$font",
-                                  "fontSize": 12,
+                                  "fontSize": 15,
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -15125,8 +15130,10 @@
                           "type": "frame",
                           "id": "VvFtw",
                           "name": "Отложено Total",
-                          "layout": "vertical",
+                          "width": "fill_container",
                           "gap": 2,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
@@ -15135,7 +15142,7 @@
                               "fill": "$text-2",
                               "content": "Отложено",
                               "fontFamily": "$font",
-                              "fontSize": 12,
+                              "fontSize": 15,
                               "fontWeight": "normal"
                             },
                             {
@@ -15181,7 +15188,6 @@
                       "name": "Category Row",
                       "width": "fill_container",
                       "gap": 18,
-                      "alignItems": "center",
                       "children": [
                         {
                           "type": "frame",
@@ -15299,6 +15305,12 @@
                           "width": "fill_container",
                           "layout": "vertical",
                           "gap": 8,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
                           "children": [
                             {
                               "type": "frame",
@@ -15613,8 +15625,8 @@
         {
           "type": "frame",
           "id": "Y4F2Jo",
-          "x": 1880,
-          "y": 2200,
+          "x": 470,
+          "y": 1328,
           "name": "Reconcile v2",
           "clip": true,
           "width": 390,
@@ -16207,6 +16219,1057 @@
                       "fontWeight": "600"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FF0Cd",
+          "x": 2350,
+          "y": 2332,
+          "name": "Backup Settings v3",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "baKpp",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wj0aS",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "d1bEaW",
+              "name": "Nav Header",
+              "width": "fill_container",
+              "height": 52,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sqFnZ",
+                  "name": "Nav Title",
+                  "fill": "$ink",
+                  "content": "Настройки",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rNUpD",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "B98dvo",
+                  "name": "Group Title",
+                  "fill": "$text-2",
+                  "content": "Резервная копия",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "jgGM3",
+                  "name": "Backup Card",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "padding": [
+                    4,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "oYkJP",
+                      "name": "Status Row",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "dwnwV",
+                          "name": "Status Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#DFF3E7",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ReyKg",
+                              "name": "Status Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "shield-check",
+                              "library": "lucide",
+                              "fill": "#1B7A4A"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OZOqe",
+                          "name": "Status Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VNzCx",
+                              "name": "Status Title",
+                              "fill": "$ink",
+                              "content": "Последняя копия: сегодня",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "MzPmd",
+                              "name": "Status Hint",
+                              "fill": "$text-2",
+                              "content": "Следующая — 8 декабря",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ioawN",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x3E6u",
+                      "name": "Auto Row",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        12,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "cEKFy",
+                          "name": "Auto Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "calendar-sync",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SB0UI",
+                          "name": "Auto Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "h0a80n",
+                              "name": "Auto Label",
+                              "fill": "$ink",
+                              "content": "Автокопия раз в неделю",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "dK3Dr",
+                              "name": "Auto Hint",
+                              "fill": "$text-2",
+                              "content": "При открытии приложения",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vDlSu",
+                          "name": "Toggle",
+                          "width": 50,
+                          "height": 30,
+                          "fill": "$accent",
+                          "cornerRadius": 15,
+                          "padding": 3,
+                          "justifyContent": "end",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "C4PxDK",
+                              "name": "Toggle Knob",
+                              "fill": "#FFFFFF",
+                              "width": 24,
+                              "height": 24
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KHO0f",
+                      "name": "Folder Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "CU4Zm",
+                          "name": "Folder Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "folder",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "g1b16",
+                          "name": "Folder Label",
+                          "fill": "$ink",
+                          "content": "Папка",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "l657L",
+                          "name": "Folder Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "dyM61",
+                          "name": "Folder Value",
+                          "fill": "$text-2",
+                          "content": "Drive › Kanga",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "VRROX",
+                          "name": "Folder Chevron Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "#B3B0A9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Kz09z",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OBRH7",
+                      "name": "Сделать копию сейчас Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ZkPGC",
+                          "name": "Сделать копию сейчас Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "share",
+                          "library": "lucide",
+                          "fill": "$accent"
+                        },
+                        {
+                          "type": "text",
+                          "id": "uzxgx",
+                          "name": "Сделать копию сейчас Label",
+                          "fill": "$accent",
+                          "content": "Сделать копию сейчас",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ettiF",
+                      "name": "Восстановить из копии Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Ad3Nl",
+                          "name": "Восстановить из копии Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "history",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "J2prI",
+                          "name": "Восстановить из копии Label",
+                          "fill": "$ink",
+                          "content": "Восстановить из копии",
+                          "fontFamily": "$font",
+                          "fontSize": 16
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "FfZbm",
+                  "name": "Footnote",
+                  "fill": "$text-2",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Копия — один файл со всеми кошельками, операциями и настройками. Хранятся 5 последних.",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Vbgj5",
+          "x": 2820,
+          "y": 2332,
+          "name": "Restore Sheet v3",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#1A191773",
+          "layout": "vertical",
+          "justifyContent": "end",
+          "children": [
+            {
+              "type": "frame",
+              "id": "LmxTs",
+              "name": "Sheet",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": [
+                28,
+                28,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "gap": 18,
+              "padding": [
+                12,
+                24,
+                40,
+                24
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "S8UroU",
+                  "name": "Handle Row",
+                  "width": "fill_container",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 2,
+                      "id": "bgpPB",
+                      "name": "Handle",
+                      "fill": "$line",
+                      "width": 36,
+                      "height": 4
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "nM6Vl",
+                  "name": "Sheet Title",
+                  "fill": "$ink",
+                  "content": "Восстановить из копии?",
+                  "fontFamily": "$font",
+                  "fontSize": 20,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "mQNoB",
+                  "name": "Backup Info",
+                  "width": "fill_container",
+                  "fill": "$bg",
+                  "cornerRadius": 18,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "x4Mhis",
+                      "name": "Копия от Info Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bgCdm",
+                          "name": "Копия от Info Label",
+                          "fill": "$text-2",
+                          "content": "Копия от",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u7S325",
+                          "name": "Копия от Info Value",
+                          "fill": "$ink",
+                          "content": "24 ноября 2026, 10:12",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vBm1P",
+                      "name": "Кошельков Info Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CFJzR",
+                          "name": "Кошельков Info Label",
+                          "fill": "$text-2",
+                          "content": "Кошельков",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "MOeHp",
+                          "name": "Кошельков Info Value",
+                          "fill": "$ink",
+                          "content": "3",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "P7bv72",
+                      "name": "Операций Info Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "doMTK",
+                          "name": "Операций Info Label",
+                          "fill": "$text-2",
+                          "content": "Операций",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "OqBFH",
+                          "name": "Операций Info Value",
+                          "fill": "$ink",
+                          "content": "412",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ypeAG",
+                      "name": "Регулярных платежей Info Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "jOVHO",
+                          "name": "Регулярных платежей Info Label",
+                          "fill": "$text-2",
+                          "content": "Регулярных платежей",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "aFnDW",
+                          "name": "Регулярных платежей Info Value",
+                          "fill": "$ink",
+                          "content": "4",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "IqO3j",
+                  "name": "Warning",
+                  "fill": "$text-2",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Текущие данные будут заменены данными из копии. Это нельзя отменить.",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "jv2mQ",
+                  "name": "Restore Button",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "#A32D2D",
+                  "cornerRadius": 999,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jpoqM",
+                      "name": "Restore Button Label",
+                      "fill": "#FFFFFF",
+                      "content": "Восстановить",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jsZ2Z",
+                  "name": "Cancel Button",
+                  "width": "fill_container",
+                  "height": 48,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZRPyA",
+                      "name": "Cancel Label",
+                      "fill": "$accent",
+                      "content": "Отмена",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "L1VLah",
+          "x": 3290,
+          "y": 2332,
+          "name": "Backup Settings v3 — нет доступа к папке",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "g2cpR6",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y4jxn5",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RdnnK",
+              "name": "Nav Header",
+              "width": "fill_container",
+              "height": 52,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NnOoe",
+                  "name": "Nav Title",
+                  "fill": "$ink",
+                  "content": "Настройки",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PAQF3",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fH7wf",
+                  "name": "Group Title",
+                  "fill": "$text-2",
+                  "content": "Резервная копия",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "a2vIp",
+                  "name": "Backup Card",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "padding": [
+                    4,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FBW48",
+                      "name": "Status Row",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "p1Dy82",
+                          "name": "Status Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#FBE4E4",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "zkoKp",
+                              "name": "Status Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "folder-x",
+                              "library": "lucide",
+                              "fill": "#A32D2D"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a53OIc",
+                          "name": "Status Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u1RBO",
+                              "name": "Status Title",
+                              "fill": "#A32D2D",
+                              "content": "Нет доступа к папке",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "idylp",
+                              "name": "Status Hint",
+                              "fill": "$text-2",
+                              "content": "Нажмите, чтобы выбрать её заново",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OzUWG",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qfX2V",
+                      "name": "Auto Row",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        12,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Hl65K",
+                          "name": "Auto Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "calendar-sync",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cjOba",
+                          "name": "Auto Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "EIYeu",
+                              "name": "Auto Label",
+                              "fill": "$ink",
+                              "content": "Автокопия раз в неделю",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "s29lnk",
+                              "name": "Auto Hint",
+                              "fill": "$text-2",
+                              "content": "При открытии приложения",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "b4YIf",
+                          "name": "Toggle",
+                          "width": 50,
+                          "height": 30,
+                          "fill": "$accent",
+                          "cornerRadius": 15,
+                          "padding": 3,
+                          "justifyContent": "end",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "g1GgOZ",
+                              "name": "Toggle Knob",
+                              "fill": "#FFFFFF",
+                              "width": 24,
+                              "height": 24
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jiJpy",
+                      "name": "Folder Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "UrYN7",
+                          "name": "Folder Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "folder",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "kBoHf",
+                          "name": "Folder Label",
+                          "fill": "$ink",
+                          "content": "Папка",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "quccJ",
+                          "name": "Folder Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "B8E3v4",
+                          "name": "Folder Value",
+                          "fill": "$text-2",
+                          "content": "Не выбрана",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "oyBpM",
+                          "name": "Folder Chevron Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "#B3B0A9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ep22L",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dZM2l",
+                      "name": "Сделать копию сейчас Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "RybZj",
+                          "name": "Сделать копию сейчас Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "share",
+                          "library": "lucide",
+                          "fill": "$accent"
+                        },
+                        {
+                          "type": "text",
+                          "id": "O3OhI",
+                          "name": "Сделать копию сейчас Label",
+                          "fill": "$accent",
+                          "content": "Сделать копию сейчас",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MYQ0J",
+                      "name": "Восстановить из копии Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "emZUp",
+                          "name": "Восстановить из копии Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "history",
+                          "library": "lucide",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DRzDo",
+                          "name": "Восстановить из копии Label",
+                          "fill": "$ink",
+                          "content": "Восстановить из копии",
+                          "fontFamily": "$font",
+                          "fontSize": 16
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "wKSd4",
+                  "name": "Footnote",
+                  "fill": "$text-2",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Копия — один файл со всеми кошельками, операциями и настройками. Хранятся 5 последних.",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
                 }
               ]
             }
