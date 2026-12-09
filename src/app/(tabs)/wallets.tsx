@@ -80,8 +80,10 @@ export default function WalletsScreen() {
                 <DeltaChip
                   change={change}
                   goodWhen="up"
+                  // The sign is in the amount; the colour says good or bad. No arrow, no «≈».
+                  arrow={false}
                   label={t('wallet.sinceStart', {
-                    amount: startTotal.approx || total.approx ? `≈ ${changeText}` : changeText,
+                    amount: changeText,
                     date: formatDayMonth(monthStart),
                   })}
                 />

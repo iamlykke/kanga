@@ -14,13 +14,15 @@ interface DeltaChipProps {
    * isn't (`up`).
    */
   goodWhen?: 'up' | 'down';
+  /** The trend arrow; off where the label already carries a sign, like «−5 000 RSD». */
+  arrow?: boolean;
 }
 
 /**
  * A change on the dark total card: «На 12 % меньше, чем в октябре» on Home, «−18 400 RSD
  * с 1 ноября» on Wallets. Green for good news, red otherwise.
  */
-export function DeltaChip({ change, label, goodWhen = 'down' }: DeltaChipProps) {
+export function DeltaChip({ change, label, goodWhen = 'down', arrow = true }: DeltaChipProps) {
   const theme = useTheme();
   const styles = useStyles();
   const good = goodWhen === 'down' ? change <= 0 : change >= 0;
@@ -36,7 +38,7 @@ export function DeltaChip({ change, label, goodWhen = 'down' }: DeltaChipProps) 
       ]}
     >
       {/* The arrow follows the number, the colour follows whether that's good. */}
-      {change !== 0 && (
+      {arrow && change !== 0 && (
         <Icon name={change < 0 ? 'trending-down' : 'trending-up'} size={14} color={color} />
       )}
       <AppText variant="footnote" weight="medium" style={{ color }} numberOfLines={1}>
