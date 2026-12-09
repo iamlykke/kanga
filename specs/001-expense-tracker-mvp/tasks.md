@@ -213,7 +213,7 @@ Commit: `feat(settings): base currency, my currencies and reminders`.
 - [x] T065 [P] Run a final unslop pass across all four tabs and all four forms together for consistency, in `src/app/` and `src/entities/*/ui/`
 - [x] T066 [P] Add the app icon, splash screen and adaptive icon, in `assets/` and `app.json`
 - [x] T067 Write the privacy policy page text (data stays on the device; the only network call is for exchange rates; Android Auto Backup may copy app data into the user's own Google account) in `docs/privacy-policy.md`
-- [ ] T068 Configure EAS Build for an Android AAB (`eas.json` with a production profile and `versionCode` auto-increment) and confirm `android.allowBackup: true` (FR-029a), in `eas.json` and `app.json`
+- [x] T068 Configure EAS Build for an Android AAB (`eas.json` with a production profile and `versionCode` auto-increment) and confirm `android.allowBackup: true` (FR-029a), in `eas.json` and `app.json`
 - [x] T069 Write a README (what the app does, stack, structure, how to run, screenshots) in `README.md`
 
 **Checkpoint**: every quickstart scenario passes; `npm run typecheck && npm run lint && npm test` is green; an AAB builds on EAS.

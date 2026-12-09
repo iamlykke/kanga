@@ -1,4 +1,11 @@
 <!--
+Sync Impact Report (1.5.0)
+- Version change: 1.4.2 → 1.5.0 (MINOR: constraints and workflow brought up to date)
+- UI language: Russian and English (English shipped after the MVP)
+- Theme: light only for now; tokens stay mandatory for the dark theme on the roadmap
+- Development Workflow: mockups live in kanga-redesign.pen; every screen is checked in the
+  simulator before it is called done; docs/ROADMAP.md holds the plan beyond the current spec
+
 Sync Impact Report (1.4.2)
 - Version change: 1.4.1 → 1.4.2 (PATCH: naming)
 - Project renamed Keeptab → "Kanga" (Keeptab and Keeptabs were taken); branding built around a kangaroo
@@ -130,17 +137,20 @@ Rationale: these are baseline quality checks for a store-published app.
   `expo-notifications` (local notifications only),
   `react-native-reanimated`.
 - MMKV and other native modules that need a development build are out of scope (Principle VI).
-- UI language: Russian only in the MVP. Every user-facing string MUST still go through
-  translation keys, never hardcoded in components, so that English and other languages can be
-  added after the MVP without touching screens.
-- Theme: light only in the MVP. Every color MUST come from theme tokens, never a literal in a
-  component, so that a dark theme can be added after the MVP without touching screens.
+- UI languages: Russian and English. Every user-facing string MUST go through typed translation
+  keys in both dictionaries, never hardcoded in components.
+- Theme: light only for now. Every color MUST come from theme tokens, never a literal in a
+  component, so that the dark theme on the roadmap can be added without touching screens.
 - The project folder lives outside Google Drive or any other synced folder.
 
 ## Development Workflow
 
-- Work proceeds through Spec Kit: constitution → specify → clarify → plan → tasks → implement.
-  Implementation starts only after the owner says so (Principle II).
+- Work proceeds through Spec Kit: constitution → specify → clarify → plan → tasks → implement,
+  one folder per feature in `specs/`. Implementation starts only after the owner says so
+  (Principle II). `docs/ROADMAP.md` holds the order of features beyond the current spec.
+- Mockups live in `kanga-redesign.pen`; a screen is drawn and approved there before its code.
+- Every screen that gets written or changed is checked in the iOS simulator with a screenshot
+  before it is called done; Android is checked on a phone before every APK.
 - Each step is small: announce it, do it, explain how to check it on the phone.
 - Every screen or UI component that gets written or changed goes through an `unslop` skill
   pass before its task is done. Small deviations from the approved mockups that this pass
@@ -161,4 +171,4 @@ principle or materially expanding guidance, PATCH for wording fixes. Every plan
 (`/speckit-plan`) and analysis (`/speckit-analyze`) MUST check compliance with these
 principles. Any deviation requires a written justification in the plan.
 
-**Version**: 1.4.2 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.5.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-01
