@@ -26,6 +26,9 @@ interface SettingsActions {
   setLanguage: (language: LanguageChoice) => void;
   setStartTab: (tab: Settings['startTab']) => void;
   setCountDecreases: (count: boolean) => void;
+  setBackup: (
+    patch: Partial<Pick<Settings, 'backupDirUri' | 'autoBackup' | 'lastBackupAt' | 'backupError'>>,
+  ) => void;
 }
 
 export type SettingsState = Settings & SettingsActions;
@@ -71,6 +74,8 @@ export const useSettings = create<SettingsState>()(
       setStartTab: (startTab) => set({ startTab }),
 
       setCountDecreases: (countDecreases) => set({ countDecreases }),
+
+      setBackup: (patch) => set(patch),
     }),
     persistOptions('et.settings.v1', settingsSchema, (s: SettingsState) => ({
       baseCurrency: s.baseCurrency,
@@ -82,6 +87,10 @@ export const useSettings = create<SettingsState>()(
       language: s.language,
       startTab: s.startTab,
       countDecreases: s.countDecreases,
+      backupDirUri: s.backupDirUri,
+      autoBackup: s.autoBackup,
+      lastBackupAt: s.lastBackupAt,
+      backupError: s.backupError,
     })),
   ),
 );

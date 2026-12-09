@@ -6,6 +6,7 @@ import { Linking, Pressable, Switch, View } from 'react-native';
 
 import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
 import type { LanguageChoice } from '@/shared/i18n';
+import { BackupSection } from '@/entities/backup/ui/BackupSection';
 import { useSettings } from '@/entities/settings/store';
 import {
   getNotificationPermission,
@@ -128,6 +129,8 @@ export default function SettingsScreen() {
           external
         />
       </SettingsGroup>
+
+      <BackupSection />
 
       <SettingsGroup title={t('settings.groupAbout')}>
         <SettingsRow

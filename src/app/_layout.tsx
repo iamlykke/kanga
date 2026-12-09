@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState, Platform, StyleSheet, type ColorValue, type StyleProp } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
+import { autoBackupIfDue } from '@/entities/backup/service';
 import { relocalizeStarterCategories, seedCategoriesIfEmpty } from '@/entities/category/repo';
 import { syncRecurring } from '@/entities/recurring/schedule';
 import { refreshRatesIfStale } from '@/entities/rates/fetchRates';
@@ -93,6 +94,8 @@ function useForegroundRefresh(enabled: boolean) {
     const refresh = () => {
       void refreshRatesIfStale();
       syncRecurring(db).catch((e: unknown) => console.warn('[recurring] sync failed', e));
+      // A weekly copy into the chosen folder, if one is due (spec 003).
+      autoBackupIfDue(db).catch((e: unknown) => console.warn('[backup] auto failed', e));
     };
     refresh();
     const subscription = AppState.addEventListener('change', (state) => {

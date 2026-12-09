@@ -24,7 +24,24 @@ export const settingsSchema = z.object({
   startTab: z.enum(['home', 'wallets']).catch('home'),
   /** «Учитывать сверки как траты»: balance corrections down count as spending on Home. */
   countDecreases: z.boolean().catch(false),
+  /** Backup folder picked through Android's Storage Access Framework; this phone only. */
+  backupDirUri: z.string().nullable().catch(null),
+  /** «Автокопия раз в неделю». */
+  autoBackup: z.boolean().catch(true),
+  /** ISO time of the last copy written to the folder or shared. */
+  lastBackupAt: z.string().nullable().catch(null),
+  /** The folder stopped being writable (removed, permission revoked). */
+  backupError: z.boolean().catch(false),
 });
+
+/** Fields that describe this phone's backup setup: never copied into a backup or restored. */
+export const DEVICE_ONLY_SETTINGS = [
+  'backupDirUri',
+  'autoBackup',
+  'lastBackupAt',
+  'backupError',
+  'lastUsedWalletId',
+] as const;
 
 export type Settings = z.infer<typeof settingsSchema>;
 
@@ -45,6 +62,10 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     language: 'system',
     startTab: 'home',
     countDecreases: false,
+    backupDirUri: null,
+    autoBackup: true,
+    lastBackupAt: null,
+    backupError: false,
   };
 }
 
