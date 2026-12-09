@@ -35,9 +35,20 @@ export function configureNotifications(): void {
 }
 
 export interface ScheduledReminder {
+  /**
+   * Stable id, e.g. «recurring:<payment>:<date>». Scheduling the same id again replaces the
+   * notification instead of adding a second one, so repeated syncs can't stack duplicates.
+   */
+  identifier: string;
   fireAt: Date;
   title: string;
   body: string;
+}
+
+/** Ids of everything currently scheduled by the app. */
+export async function scheduledIds(): Promise<string[]> {
+  const all = await Notifications.getAllScheduledNotificationsAsync();
+  return all.map((n) => n.identifier);
 }
 
 /** Schedules local notifications and returns their ids, in order. */
@@ -49,6 +60,7 @@ export async function scheduleReminders(
   for (const reminder of reminders) {
     ids.push(
       await Notifications.scheduleNotificationAsync({
+        identifier: reminder.identifier,
         content: { title: reminder.title, body: reminder.body },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
