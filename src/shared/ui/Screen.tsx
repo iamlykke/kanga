@@ -59,7 +59,9 @@ const useStyles = makeStyles((t) => ({
   safe: { flex: 1, backgroundColor: t.colors.background },
   sheet: { backgroundColor: t.colors.surface },
   // 20 from the screen edges, as in kanga-redesign.pen.
+  // flexGrow lets an empty state below the header take the rest of the screen and centre itself.
   content: {
+    flexGrow: 1,
     paddingHorizontal: t.spacing.lg + t.spacing.xs,
     paddingBottom: t.spacing.xxl,
     gap: t.spacing.lg,

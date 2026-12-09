@@ -256,7 +256,11 @@ function RowGap() {
 
 const useStyles = makeStyles((t) => ({
   safe: { flex: 1, backgroundColor: t.colors.background },
-  content: { paddingHorizontal: t.spacing.lg + t.spacing.xs, paddingBottom: t.spacing.xl },
+  content: {
+    flexGrow: 1,
+    paddingHorizontal: t.spacing.lg + t.spacing.xs,
+    paddingBottom: t.spacing.xl,
+  },
   header: { gap: t.spacing.xl },
   // Day header and rows from «Expenses» in kanga-redesign.pen.
   day: {

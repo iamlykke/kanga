@@ -50,7 +50,10 @@ export function EmptyState({ icon, title, body, action }: EmptyStateProps) {
 }
 
 const useStyles = makeStyles((t) => ({
+  // Fills the space left in the screen and sits in its middle, not pressed to the top.
   wrap: {
+    flexGrow: 1,
+    justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: t.spacing.xxl,
     paddingHorizontal: t.spacing.xl,
