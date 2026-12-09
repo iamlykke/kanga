@@ -88,9 +88,9 @@ const useStyles = makeStyles((t) => ({
   },
   top: { gap: 6 },
   // iOS sets the digits high in their line box and keeps room for descenders digits don't have.
-  // Measured against the mockup at 3×: 5 more above the digits and 8 less under them give the
-  // 13 / 14 of «Spend Hero». Android lays text out differently and isn't adjusted blind.
-  amount: Platform.select({ ios: { marginTop: 5, marginBottom: -8 }, default: {} }),
+  // Measured against the mockup at 3×: with a line box of 1.2× (so iOS doesn't clip the digits),
+  // 4 less above and 8 less under give the 13 / 14 of «Spend Hero». Android lays text out differently and isn't adjusted blind.
+  amount: Platform.select({ ios: { marginTop: -4, marginBottom: -8 }, default: {} }),
   // Same line box as the amount, or the smaller run would add its own spacing under the row.
-  tail: { fontSize: 24, lineHeight: 52, letterSpacing: 0 },
+  tail: { fontSize: 24, lineHeight: 62, letterSpacing: 0 },
 }));

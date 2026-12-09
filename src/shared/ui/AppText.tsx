@@ -67,8 +67,8 @@ export function withFontFamily(theme: Theme, style: TextStyle): TextStyle {
 const useStyles = makeStyles((t) => ({
   display: {
     fontSize: t.font.size.display,
-    // Line box exactly the font size, as the 52 px amount row in kanga-redesign.pen.
-    lineHeight: t.font.size.display,
+    // A little taller than the font: at exactly its size iOS clips the tops of the digits.
+    lineHeight: Math.round(t.font.size.display * 1.2),
     fontWeight: t.font.weight.bold,
     letterSpacing: -2,
     fontVariant: ['tabular-nums'],

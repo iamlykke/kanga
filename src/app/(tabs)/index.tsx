@@ -119,7 +119,8 @@ export default function HomeScreen() {
       total: spent,
       shares: categoryShares(spending, baseCurrency, rates),
       sections: groupByDay(rows, todayDate),
-      delta: monthDelta(spent.totalMinor, lastSpent.totalMinor),
+      // Nothing spent yet: «на 100 % меньше» says nothing useful, so no comparison.
+      delta: spent.totalMinor > 0 ? monthDelta(spent.totalMinor, lastSpent.totalMinor) : null,
     };
   }, [
     rows,
