@@ -318,6 +318,7 @@ export const ru = {
     done: 'Данные восстановлены',
   },
   settings: {
+    privacy: 'Политика конфиденциальности',
     startTab: 'Открывать на',
     startTabs: { home: 'Траты', wallets: 'Кошельки' },
     countDecreases: 'Учитывать сверки',

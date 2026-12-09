@@ -318,6 +318,7 @@ export const en: LocaleResources = {
     done: 'Data restored',
   },
   settings: {
+    privacy: 'Privacy policy',
     startTab: 'Open on',
     startTabs: { home: 'Spending', wallets: 'Wallets' },
     countDecreases: 'Count reconciliations',

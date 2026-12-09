@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, Switch, View } from 'react-native';
 
 import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
-import type { LanguageChoice } from '@/shared/i18n';
+import { i18n, type LanguageChoice } from '@/shared/i18n';
 import { BackupSection } from '@/entities/backup/ui/BackupSection';
 import { useSettings } from '@/entities/settings/store';
 import {
@@ -23,6 +23,8 @@ const LANGUAGE_CHOICES: readonly LanguageChoice[] = ['system', 'ru', 'en'];
 
 /** ExchangeRate-API's free endpoint asks for this attribution link. */
 const RATES_URL = 'https://www.exchangerate-api.com';
+/** The public policy page; the anchor opens the part in the app's language. */
+const PRIVACY_URL = 'https://github.com/iamlykke/kanga/blob/main/docs/privacy-policy.md';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -138,6 +140,16 @@ export default function SettingsScreen() {
           label={t('settings.rates')}
           value={t('settings.ratesSource')}
           onPress={() => void Linking.openURL(RATES_URL)}
+          external
+        />
+        <SettingsRow
+          icon="shield-lock-outline"
+          label={t('settings.privacy')}
+          onPress={() =>
+            void Linking.openURL(
+              `${PRIVACY_URL}#${i18n.language.startsWith('ru') ? 'русский' : 'english'}`,
+            )
+          }
           external
         />
         <SettingsRow
