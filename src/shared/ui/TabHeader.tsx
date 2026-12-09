@@ -40,15 +40,27 @@ export function TabHeader({ title, onTitlePress, titleHint }: TabHeaderProps) {
           {title}
         </AppText>
       )}
-      <Pressable
-        onPress={() => router.push('/settings')}
-        accessibilityRole="button"
-        accessibilityLabel={t('settings.open')}
-        hitSlop={4}
-        style={({ pressed }) => [styles.gear, pressed && styles.gearPressed]}
-      >
-        <Icon name="cog-outline" size={20} color={theme.colors.textPrimary} />
-      </Pressable>
+      {/* Statistics sits left of settings on every tab (spec 002, FR-207). */}
+      <View style={styles.actions}>
+        <Pressable
+          onPress={() => router.push('/statistics')}
+          accessibilityRole="button"
+          accessibilityLabel={t('stats.open')}
+          hitSlop={4}
+          style={({ pressed }) => [styles.gear, pressed && styles.gearPressed]}
+        >
+          <Icon name="chart-line" size={20} color={theme.colors.textPrimary} />
+        </Pressable>
+        <Pressable
+          onPress={() => router.push('/settings')}
+          accessibilityRole="button"
+          accessibilityLabel={t('settings.open')}
+          hitSlop={4}
+          style={({ pressed }) => [styles.gear, pressed && styles.gearPressed]}
+        >
+          <Icon name="cog-outline" size={20} color={theme.colors.textPrimary} />
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -71,6 +83,7 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   gearPressed: PRESSED_LIFT,
+  actions: { flexDirection: 'row', gap: t.spacing.sm },
   titleButton: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs },
   titlePressed: { opacity: 0.6 },
 }));

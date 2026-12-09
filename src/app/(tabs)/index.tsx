@@ -19,6 +19,7 @@ import {
   firstExpenseDateQuery,
   monthExpensesQuery,
   monthDecreasesQuery,
+  monthIncreasesQuery,
   monthIncomeQuery,
 } from '@/entities/operation/queries';
 import { ExpenseRow } from '@/entities/operation/ui/ExpenseRow';
@@ -135,9 +136,12 @@ export default function HomeScreen() {
     lastMonthDay,
   ]);
 
+  const { data: increases } = useLiveQuery(monthIncreasesQuery(db, month), [month.slice(0, 7)]);
+  // «Учитывать сверки»: a balance that went up at a reconciliation counts as money that came in.
   const income = useMemo(
-    () => sumInBase(incomeRows, baseCurrency, rates),
-    [incomeRows, baseCurrency, rates],
+    () =>
+      sumInBase(countDecreases ? [...incomeRows, ...increases] : incomeRows, baseCurrency, rates),
+    [incomeRows, increases, countDecreases, baseCurrency, rates],
   );
   const incomeText = `+${formatMoney(income.totalMinor, baseCurrency)}`;
 

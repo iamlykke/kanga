@@ -181,6 +181,7 @@ function RootStack() {
     >
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="settings" />
+      <Stack.Screen name="statistics" />
 
       {/* The expense sheet draws its own header: ✕ and the date (kanga-redesign.pen). */}
       <Stack.Screen

@@ -1,4 +1,4 @@
-import { and, between, desc, eq, isNotNull, lt, min, ne } from 'drizzle-orm';
+import { and, between, desc, eq, gt, isNotNull, lt, min, ne } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import type { Db } from '@/shared/db/client';
@@ -18,7 +18,12 @@ export const expenseQuery = (db: Db, id: string) =>
  */
 export const monthExpensesQuery = (db: Db, month: IsoDate) => {
   const { start, end } = monthRange(month);
-  return db
+  return rangeExpensesQuery(db, start, end);
+};
+
+/** The same rows for any date range, e.g. a statistics period. */
+export const rangeExpensesQuery = (db: Db, start: IsoDate, end: IsoDate) =>
+  db
     .select({
       id: operations.id,
       amountMinor: operations.amountMinor,
@@ -39,7 +44,6 @@ export const monthExpensesQuery = (db: Db, month: IsoDate) => {
     .innerJoin(categories, eq(operations.categoryId, categories.id))
     .where(and(eq(operations.kind, 'expense'), between(operations.date, start, end)))
     .orderBy(desc(operations.date), desc(operations.createdAt));
-};
 
 /**
  * Income of the month that contains `month`: top-ups with a source, in their wallets'
@@ -80,6 +84,25 @@ export const monthDecreasesQuery = (db: Db, month: IsoDate) => {
       and(
         eq(operations.kind, 'adjustment'),
         lt(operations.amountMinor, 0),
+        between(operations.date, start, end),
+      ),
+    );
+};
+
+/**
+ * Balance corrections up in the month that contains `month`: money that came in without a
+ * top-up being written. Counted as income when «Учитывать сверки» is on.
+ */
+export const monthIncreasesQuery = (db: Db, month: IsoDate) => {
+  const { start, end } = monthRange(month);
+  return db
+    .select({ amountMinor: operations.amountMinor, currency: wallets.currency })
+    .from(operations)
+    .innerJoin(wallets, eq(operations.walletId, wallets.id))
+    .where(
+      and(
+        eq(operations.kind, 'adjustment'),
+        gt(operations.amountMinor, 0),
         between(operations.date, start, end),
       ),
     );

@@ -72,6 +72,8 @@ export interface Theme {
     inkRaised: string;
     /** Pressed buttons on `ink`. */
     inkBar: string;
+    /** The accent made brighter to read on `ink`, e.g. the line of the total-money chart. */
+    onInkAccent: string;
     onInk: string;
     /** Labels and cents on `ink`. */
     onInkMuted: string;
@@ -175,6 +177,7 @@ const baseLightTheme: Theme = {
     ink: '#1A1917',
     inkRaised: '#34322E',
     inkBar: '#5A5650',
+    onInkAccent: '#E0784C',
     onInk: '#FFFFFF',
     onInkMuted: '#A8A59E',
     onInkSuccess: '#7FD9A4',
