@@ -137,6 +137,7 @@ src/
     └── notifications/
 ```
 
+What comes next is in the roadmap, [`docs/ROADMAP.md`](docs/ROADMAP.md) (in Russian).
 The specs, data model and task list that drove the first version live in
 [`specs/001-expense-tracker-mvp`](specs/001-expense-tracker-mvp); the product concept and the
 current design rules are in [`CONCEPT.md`](CONCEPT.md) (in Russian), and the icon's sources and
@@ -176,7 +177,7 @@ npx eas-cli@latest build -p android --profile production   # Play Store app bund
 
 ## Status
 
-Feature-complete for personal use: wallets, transfers, expenses in any currency, income,
-recurring payments with auto-debit, debts, Russian and English. Next: a dark theme, backup and
-CSV export, a one-tap "Paid" for manual recurring payments, custom income sources, and a home
-screen widget.
+Feature-complete for personal use: wallets with one-tap reconciliation, transfers, expenses in
+any currency, income, recurring payments with auto-debit, debts, Russian and English. Next up:
+statistics (spec [`002-statistics`](specs/002-statistics)), then backup and the Google Play
+release — see the [roadmap](docs/ROADMAP.md).
