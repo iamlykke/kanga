@@ -12,7 +12,9 @@ import { db } from '@/shared/db/client';
 import type { Wallet } from '@/shared/db/schema';
 import { today } from '@/shared/lib/dates';
 import { EmptyState } from '@/shared/ui/EmptyState';
+import { formatMoney } from '@/shared/lib/money';
 import { Screen } from '@/shared/ui/Screen';
+import { showToast } from '@/shared/ui/Toast';
 
 /** Last used wallet if it still exists, else the first quick-pick one (FR-010). */
 function defaultWalletId(wallets: readonly Wallet[], lastUsed: string | null): string {
@@ -77,6 +79,18 @@ export default function NewExpenseScreen() {
           paid: values.paid,
         });
         useSettings.getState().setLastUsedWallet(values.walletId);
+        const category = categories.find((c) => c.id === values.categoryId);
+        const wallet = wallets.find((w) => w.id === values.walletId);
+        if (wallet) {
+          const shown = values.paid ?? {
+            amountMinor: values.amountMinor,
+            currency: wallet.currency,
+          };
+          showToast(
+            t('toast.expenseAdded'),
+            `−${formatMoney(shown.amountMinor, shown.currency)}${category ? ` · ${category.name}` : ''}`,
+          );
+        }
         router.back();
       }}
     />

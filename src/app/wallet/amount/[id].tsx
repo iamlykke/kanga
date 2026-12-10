@@ -27,6 +27,7 @@ import { Chip } from '@/shared/ui/Chip';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
 import { Keypad } from '@/shared/ui/Keypad';
+import { showToast } from '@/shared/ui/Toast';
 import { Screen } from '@/shared/ui/Screen';
 
 type Kind = 'topup' | 'balance';
@@ -91,6 +92,17 @@ export default function WalletAmountScreen() {
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
     if (isBalance) setBalance(db, wallet.id, minor);
     else addTopup(db, wallet.id, minor, source);
+    // A short confirmation once the screen closes; a queue confirms once, at its end.
+    if (!isBalance) {
+      showToast(t('toast.toppedUp'), `+${formatMoney(minor, wallet.currency)} · ${wallet.name}`);
+    } else if (!nextId) {
+      showToast(
+        queueIds.length > 1 ? t('toast.allReconciled') : t('toast.reconciled'),
+        queueIds.length > 1
+          ? t('toast.walletsCount', { count: queueIds.length })
+          : `${wallet.name} · ${formatMoney(minor, wallet.currency)}`,
+      );
+    }
     if (nextId) {
       router.replace(`/wallet/amount/${nextId}?kind=balance&queue=${queue}`);
     } else {

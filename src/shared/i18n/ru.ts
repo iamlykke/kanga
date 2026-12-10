@@ -3,6 +3,14 @@
  * the typecheck. Plurals use i18next suffixes: _one (1, 21), _few (2–4), _many (5–20), _other.
  */
 export const ru = {
+  toast: {
+    toppedUp: 'Пополнено',
+    transferred: 'Перевод выполнен',
+    reconciled: 'Сверено',
+    allReconciled: 'Все кошельки сверены',
+    expenseAdded: 'Трата добавлена',
+    walletsCount: 'Кошельков: {{count}}',
+  },
   common: {
     save: 'Сохранить',
     cancel: 'Отмена',

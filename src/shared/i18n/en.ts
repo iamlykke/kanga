@@ -5,6 +5,14 @@ import type { LocaleResources } from './ru';
  * the typecheck. English plurals need only _one and _other.
  */
 export const en: LocaleResources = {
+  toast: {
+    toppedUp: 'Topped up',
+    transferred: 'Transfer done',
+    reconciled: 'Reconciled',
+    allReconciled: 'All wallets reconciled',
+    expenseAdded: 'Expense added',
+    walletsCount: 'Wallets: {{count}}',
+  },
   common: {
     save: 'Save',
     cancel: 'Cancel',

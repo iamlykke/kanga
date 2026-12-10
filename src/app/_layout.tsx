@@ -30,6 +30,7 @@ import { configureNotifications } from '@/shared/notifications/scheduler';
 import { ThemeProvider, useTheme } from '@/shared/theme';
 import { ModalHeader } from '@/shared/ui/ModalHeader';
 import { StartupError } from '@/shared/ui/StartupError';
+import { ToastHost } from '@/shared/ui/Toast';
 
 void SplashScreen.preventAutoHideAsync();
 configureNotifications();
@@ -132,6 +133,7 @@ export default function RootLayout() {
         <StatusBar style="dark" />
         {/* A new language remounts the screens, so memoised rows and money re-render too. */}
         <RootStack key={language} />
+        <ToastHost />
       </ThemeProvider>
     </KeyboardProvider>
   );

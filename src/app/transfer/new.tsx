@@ -10,7 +10,9 @@ import { walletsQuery } from '@/entities/wallet/queries';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
 import { EmptyState } from '@/shared/ui/EmptyState';
+import { formatMoney } from '@/shared/lib/money';
 import { Screen } from '@/shared/ui/Screen';
+import { showToast } from '@/shared/ui/Toast';
 
 export default function NewTransferScreen() {
   const { t } = useTranslation();
@@ -51,6 +53,14 @@ export default function NewTransferScreen() {
         rates={rates}
         onSubmit={(input) => {
           addTransfer(db, input);
+          const to = wallets.find((w) => w.id === input.toWalletId);
+          const from = wallets.find((w) => w.id === input.fromWalletId);
+          if (from && to) {
+            showToast(
+              t('toast.transferred'),
+              `${formatMoney(input.fromMinor, from.currency)} → ${to.name}`,
+            );
+          }
           router.back();
         }}
       />
