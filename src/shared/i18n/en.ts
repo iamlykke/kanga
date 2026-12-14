@@ -88,8 +88,6 @@ export const en: LocaleResources = {
     delete: 'Delete expense',
     deleteTitle: 'Delete this expense?',
     deleteBody: 'The money goes back to the wallet.',
-    noWalletsTitle: 'Add a wallet first',
-    noWalletsBody: 'Expenses come out of a wallet, so you need at least one.',
     notFound: 'Expense not found',
   },
   income: {
@@ -105,6 +103,13 @@ export const en: LocaleResources = {
     },
   },
   wallet: {
+    firstTitle: 'Let’s add\nyour first wallet',
+    firstBody: 'Expenses will come out of it. You can add more wallets later.',
+    firstCard: 'Card',
+    firstCash: 'Cash',
+    firstCustom: 'Custom…',
+    firstBalance: 'Balance, if you like',
+    firstBalanceHint: 'You can leave it at 0 and change it later',
     reconcile: 'Reconcile',
     reconcileAll: 'Reconcile all',
     reconcileStep: 'Reconcile {{n}} of {{total}}',

@@ -51,6 +51,11 @@ describe('expenseFormSchema', () => {
   ])('rejects %s', (_, patch, message) =>
     expect(messages({ ...valid, ...patch })).toContain(message),
   );
+
+  it('accepts no category when «Другое» is there to take it', () => {
+    const withFallback = expenseFormSchema(() => asCurrencyCode('RSD'), 'other');
+    expect(withFallback.safeParse({ ...valid, categoryId: '' }).success).toBe(true);
+  });
 });
 
 describe('suggestDebitText', () => {

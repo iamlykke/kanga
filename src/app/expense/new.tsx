@@ -7,13 +7,14 @@ import { addExpense } from '@/entities/operation/repo';
 import { ExpenseForm } from '@/entities/operation/ui/ExpenseForm';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
+import { createWalletFromForm } from '@/entities/wallet/create';
+import { initialMinorFromForm } from '@/entities/wallet/model';
 import { walletsQuery } from '@/entities/wallet/queries';
+import { FirstWalletForm } from '@/entities/wallet/ui/FirstWalletForm';
 import { db } from '@/shared/db/client';
 import type { Wallet } from '@/shared/db/schema';
 import { today } from '@/shared/lib/dates';
-import { EmptyState } from '@/shared/ui/EmptyState';
 import { formatMoney } from '@/shared/lib/money';
-import { Screen } from '@/shared/ui/Screen';
 import { showToast } from '@/shared/ui/Toast';
 
 /** Last used wallet if it still exists, else the first quick-pick one (FR-010). */
@@ -32,20 +33,28 @@ export default function NewExpenseScreen() {
   const { data: categories } = useLiveQuery(categoriesQuery(db));
   const lastUsedWalletId = useSettings((s) => s.lastUsedWalletId);
   const myCurrencies = useSettings((s) => s.myCurrencies);
+  const baseCurrency = useSettings((s) => s.baseCurrency);
   const rates = useRates((s) => s.cache);
 
   if (updatedAt === undefined) return null; // first read not done yet
 
+  // No wallet yet: add the first one here, then the same screen becomes the expense form.
   if (wallets.length === 0) {
     return (
-      <Screen edges={['bottom']}>
-        <EmptyState
-          icon="wallet-outline"
-          title={t('expense.noWalletsTitle')}
-          body={t('expense.noWalletsBody')}
-          action={{ label: t('wallet.add'), onPress: () => router.replace('/wallet/new') }}
-        />
-      </Screen>
+      <FirstWalletForm
+        currency={baseCurrency}
+        onClose={() => router.back()}
+        onSubmit={(values) => {
+          const id = createWalletFromForm(db, {
+            name: values.name,
+            currency: values.currency,
+            initialMinor: initialMinorFromForm(values),
+            color: values.color,
+            quickPick: values.quickPick,
+          });
+          useSettings.getState().setLastUsedWallet(id);
+        }}
+      />
     );
   }
 

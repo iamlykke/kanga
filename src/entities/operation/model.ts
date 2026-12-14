@@ -81,18 +81,25 @@ function amountIssue(text: string, currency: CurrencyCode): AmountIssue | null {
  * in `currency`; when that isn't the wallet's currency, `debit` is what left the wallet, in the
  * wallet's currency. Amounts stay raw text; the wallet's currency is looked up per form.
  */
-export function expenseFormSchema(currencyOf: (walletId: string) => CurrencyCode | undefined) {
+export function expenseFormSchema(
+  currencyOf: (walletId: string) => CurrencyCode | undefined,
+  /** «Другое»: an expense saved without a category goes there. Without one, a category is required. */
+  fallbackCategoryId?: string,
+) {
   return z
     .object({
       amount: z.string(),
       currency: currencyCodeSchema,
       debit: z.string(),
       walletId: z.string().min(1, 'errors.walletRequired'),
-      categoryId: z.string().min(1, 'errors.categoryRequired'),
+      categoryId: z.string(),
       date: isoDateSchema,
       note: z.string().trim().max(80, 'errors.noteTooLong'),
     })
     .superRefine((value, ctx) => {
+      if (value.categoryId === '' && !fallbackCategoryId) {
+        ctx.addIssue({ code: 'custom', path: ['categoryId'], message: 'errors.categoryRequired' });
+      }
       const walletCurrency = currencyOf(value.walletId);
       if (!walletCurrency) return; // reported by walletId
       const paid = amountIssue(value.amount, value.currency);

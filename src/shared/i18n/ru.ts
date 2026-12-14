@@ -86,8 +86,6 @@ export const ru = {
     delete: 'Удалить трату',
     deleteTitle: 'Удалить трату?',
     deleteBody: 'Сумма вернётся в кошелёк.',
-    noWalletsTitle: 'Сначала заведите кошелёк',
-    noWalletsBody: 'Траты списываются с кошелька, поэтому нужен хотя бы один.',
     notFound: 'Трата не найдена',
   },
   income: {
@@ -103,6 +101,13 @@ export const ru = {
     },
   },
   wallet: {
+    firstTitle: 'Давай добавим\nпервый кошелёк',
+    firstBody: 'С него будут списываться траты. Остальные кошельки добавишь потом.',
+    firstCard: 'Карта',
+    firstCash: 'Наличные',
+    firstCustom: 'Своё…',
+    firstBalance: 'Баланс, если хочешь',
+    firstBalanceHint: 'Можно оставить 0 и поправить потом',
     reconcile: 'Сверить',
     reconcileAll: 'Сверить все',
     reconcileStep: 'Сверка {{n}} из {{total}}',

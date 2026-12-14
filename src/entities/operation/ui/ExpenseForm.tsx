@@ -75,9 +75,11 @@ export function ExpenseForm({
   const styles = useStyles();
   const insets = useSafeAreaInsets();
 
+  const fallbackCategoryId = categories.find((c) => c.isFallback)?.id;
   const schema = useMemo(
-    () => expenseFormSchema((id) => wallets.find((w) => w.id === id)?.currency),
-    [wallets],
+    () =>
+      expenseFormSchema((id) => wallets.find((w) => w.id === id)?.currency, fallbackCategoryId),
+    [wallets, fallbackCategoryId],
   );
   const { control, handleSubmit, formState, setValue } = useForm<ExpenseFormValues>({
     resolver: zodResolver(schema),
@@ -128,7 +130,9 @@ export function ExpenseForm({
   const submit = handleSubmit((values) => {
     const target = wallets.find((w) => w.id === values.walletId);
     const amounts = target ? expenseAmounts(values, target.currency) : null;
-    if (amounts) onSubmit({ ...values, ...amounts });
+    // No category picked: the expense goes to «Другое».
+    const categoryId = values.categoryId || fallbackCategoryId || '';
+    if (amounts) onSubmit({ ...values, categoryId, ...amounts });
   });
 
   const debitHint =

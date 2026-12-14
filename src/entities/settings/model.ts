@@ -22,7 +22,8 @@ export const settingsSchema = z.object({
   language: z.enum(['system', 'ru', 'en']).catch('system'),
   /** «Открывать приложение на»: the tab shown at launch. Older settings open on «Траты». */
   startTab: z.enum(['home', 'wallets']).catch('home'),
-  /** «Учитывать сверки как траты»: balance corrections down count as spending on Home. */
+  /** «Учитывать сверки как траты»: balance corrections down count as spending on Home. On for new
+   * installs; settings saved before that keep their value, and a broken one falls back to off. */
   countDecreases: z.boolean().catch(false),
   /** Backup folder picked through Android's Storage Access Framework; this phone only. */
   backupDirUri: z.string().nullable().catch(null),
@@ -61,7 +62,7 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     accent: 'clay',
     language: 'system',
     startTab: 'home',
-    countDecreases: false,
+    countDecreases: true,
     backupDirUri: null,
     autoBackup: true,
     lastBackupAt: null,
