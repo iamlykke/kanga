@@ -1,7 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { asCurrencyCode } from '@/shared/lib/currency';
-import { asIsoDate } from '@/shared/lib/dates';
+import { sumInBase } from '@/shared/lib/convert';
+import { asIsoDate, monthRange, type IsoDate } from '@/shared/lib/dates';
 
 import {
   flowByMonth,
@@ -117,5 +118,103 @@ describe('periodAverages', () => {
       perMonth: 1500,
       perDay: 48, // 3400 over 31 + 30 + 10 days
     });
+  });
+});
+
+describe('one-pass statistics match the plain month-by-month count', () => {
+  // A seeded pseudo-random history: three years, several wallets and currencies, every kind.
+  let seed = 7;
+  const rand = (n: number) => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed % n;
+  };
+  const currencies = [RSD, EUR, asCurrencyCode('USD')];
+  const wallets = [0, 1, 2, 3].map((i) => ({
+    id: `w${i}`,
+    initialMinor: rand(100000),
+    currency: currencies[i % 3]!,
+  }));
+  const kinds = ['expense', 'topup', 'adjustment', 'transfer_in', 'transfer_out'] as const;
+  const ops: StatOperation[] = Array.from({ length: 2000 }, () => {
+    const kind = kinds[rand(5)]!;
+    const d = new Date(2024, 0, 1 + rand(1100)); // a few land after today, and must not count
+    return op({
+      walletId: `w${rand(5)}`, // w4 is a deleted wallet
+      kind,
+      amountMinor: kind === 'adjustment' && rand(2) ? -(1 + rand(5000)) : 1 + rand(5000),
+      currency: currencies[rand(3)]!,
+      incomeSource: kind === 'topup' && rand(2) ? 'salary' : null,
+      date: asIsoDate(
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+      ),
+    });
+  });
+  const rates = { base: EUR, rates: { RSD: 117.2, USD: 1.08 } };
+  const months = periodMonths(today, 13);
+
+  /** The way it was counted before: every month walks the whole history again. */
+  const plainWorth = (month: IsoDate) => {
+    const end = month.slice(0, 7) === today.slice(0, 7) ? today : monthRange(month).end;
+    const balances = new Map(wallets.map((w) => [w.id, w.initialMinor]));
+    for (const o of ops) {
+      const b = balances.get(o.walletId);
+      if (b === undefined || o.date > end) continue;
+      balances.set(
+        o.walletId,
+        b + (o.kind === 'expense' || o.kind === 'transfer_out' ? -o.amountMinor : o.amountMinor),
+      );
+    }
+    return sumInBase(
+      wallets.map((w) => ({ amountMinor: balances.get(w.id)!, currency: w.currency })),
+      EUR,
+      rates,
+    );
+  };
+
+  it('net worth, from the whole history', () =>
+    expect(netWorthSeries(wallets, ops, months, today, EUR, rates)).toEqual(
+      months.map(plainWorth),
+    ));
+
+  it('net worth, from the period plus what the database summed before it', () => {
+    const start = months[0]!;
+    const opening = new Map<string, number>();
+    for (const o of ops.filter((x) => x.date < start)) {
+      const sign = o.kind === 'expense' || o.kind === 'transfer_out' ? -1 : 1;
+      opening.set(o.walletId, (opening.get(o.walletId) ?? 0) + sign * o.amountMinor);
+    }
+    const inPeriod = ops.filter((x) => x.date >= start);
+    expect(netWorthSeries(wallets, inPeriod, months, today, EUR, rates, opening)).toEqual(
+      months.map(plainWorth),
+    );
+  });
+
+  it('money in and out per month', () => {
+    for (const countRecon of [false, true]) {
+      const plain = months.map((month) => {
+        const inMonth = ops.filter((o) => o.date.slice(0, 7) === month.slice(0, 7));
+        const pick = (f: (o: StatOperation) => boolean) =>
+          sumInBase(
+            inMonth
+              .filter(f)
+              .map((o) => ({ amountMinor: Math.abs(o.amountMinor), currency: o.currency })),
+            EUR,
+            rates,
+          );
+        return {
+          month,
+          income: pick(
+            (o) =>
+              (o.kind === 'topup' && o.incomeSource !== null) ||
+              (countRecon && o.kind === 'adjustment' && o.amountMinor > 0),
+          ),
+          spent: pick(
+            (o) =>
+              o.kind === 'expense' || (countRecon && o.kind === 'adjustment' && o.amountMinor < 0),
+          ),
+        };
+      });
+      expect(flowByMonth(ops, months, EUR, rates, countRecon)).toEqual(plain);
+    }
   });
 });

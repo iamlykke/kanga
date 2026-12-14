@@ -14,9 +14,10 @@ import {
   periodAverages,
   periodMonths,
 } from '@/entities/stats/compute';
-import { allBalanceOperationsQuery } from '@/entities/stats/queries';
+import { periodBalanceOperationsQuery } from '@/entities/stats/queries';
 import { Donut, LineChart, PairBars } from '@/entities/stats/ui/charts';
-import { walletsQuery } from '@/entities/wallet/queries';
+import { balancesByWallet } from '@/entities/wallet/balance';
+import { walletsQuery, walletTotalsBeforeQuery } from '@/entities/wallet/queries';
 import { db } from '@/shared/db/client';
 import { i18n } from '@/shared/i18n';
 import { today, type IsoDate } from '@/shared/lib/dates';
@@ -59,13 +60,20 @@ export default function StatisticsScreen() {
   const allMonths = periodMonths(todayDate, count + 1);
   const months = allMonths.slice(1);
   const start = months[0] ?? todayDate;
+  const first = allMonths[0] ?? todayDate;
 
   const { data: wallets } = useLiveQuery(walletsQuery(db));
-  const { data: ops } = useLiveQuery(allBalanceOperationsQuery(db));
+  // Only the period's operations; everything before it arrives summed per wallet.
+  const { data: ops } = useLiveQuery(periodBalanceOperationsQuery(db, first), [first]);
+  const { data: before } = useLiveQuery(walletTotalsBeforeQuery(db, first), [first]);
   const { data: expenses } = useLiveQuery(rangeExpensesQuery(db, start, todayDate), [start]);
 
   const stats = useMemo(() => {
-    const worth = netWorthSeries(wallets, ops, allMonths, todayDate, base, rates);
+    const opening = balancesByWallet(
+      wallets.map((w) => ({ id: w.id, initialMinor: 0 })),
+      before,
+    );
+    const worth = netWorthSeries(wallets, ops, allMonths, todayDate, base, rates, opening);
     const flow = flowByMonth(ops, months, base, rates, countRecon);
     const income = flow.reduce((s, m) => s + m.income.totalMinor, 0);
     const spent = flow.reduce((s, m) => s + m.spent.totalMinor, 0);
@@ -98,7 +106,7 @@ export default function StatisticsScreen() {
     return { worth, flow, income, spent, shares, averages };
     // allMonths and months derive from period and today.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wallets, ops, expenses, period, todayDate, base, rates, countRecon, t]);
+  }, [wallets, ops, before, expenses, period, todayDate, base, rates, countRecon, t]);
 
   const { worth, flow, income, spent, shares, averages } = stats;
   const now = worth.at(-1)?.totalMinor ?? 0;
@@ -106,7 +114,7 @@ export default function StatisticsScreen() {
   const money = (v: number, sign = false) =>
     `${sign && v > 0 ? '+' : v < 0 ? '−' : ''}${formatMoney(Math.abs(v), base)}`;
   const shareTotal = shares.reduce((s, x) => s + x.amountMinor, 0);
-  const empty = wallets.length === 0 && ops.length === 0;
+  const empty = wallets.length === 0 && ops.length === 0 && before.length === 0;
 
   return (
     <Screen gap={24}>
