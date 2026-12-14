@@ -72,14 +72,18 @@ export function FirstWalletForm({ currency, onClose, onSubmit }: FirstWalletForm
 
   return (
     <SheetContext.Provider value>
-      <View style={[styles.screen, { paddingBottom: insets.bottom + theme.spacing.lg }]}>
+      <View
+        style={[
+          styles.screen,
+          { paddingBottom: insets.bottom + theme.spacing.lg },
+          // Android opens modals full screen: the page starts below the status bar, so the
+          // fields never scroll under the clock.
+          Platform.OS === 'android' && { paddingTop: insets.top },
+        ]}
+      >
         <KeyboardAwareScrollView
           style={styles.scroll}
-          // Android opens modals full screen, so the ✕ must clear the status bar.
-          contentContainerStyle={[
-            styles.form,
-            Platform.OS === 'android' && { paddingTop: insets.top + 12 },
-          ]}
+          contentContainerStyle={styles.form}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           // Keeps the focused field and the hint under it above «Дальше», which rides on top of

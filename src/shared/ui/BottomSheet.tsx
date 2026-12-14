@@ -22,7 +22,16 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
   const insets = useSafeAreaInsets();
   const enter = useEnter(visible);
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}>
+    // Translucent bars, as in ConfirmDialog: on Android the dim then covers the status and
+    // navigation bars too, and the sheet reaches the bottom edge instead of stopping above them.
+    <Modal
+      visible={visible}
+      transparent
+      animationType="none"
+      statusBarTranslucent
+      navigationBarTranslucent
+      onRequestClose={onClose}
+    >
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: enter }]}>
         <Pressable
           style={[StyleSheet.absoluteFill, styles.backdrop]}

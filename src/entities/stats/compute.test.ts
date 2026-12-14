@@ -101,4 +101,21 @@ describe('periodAverages', () => {
       perMonth: 400,
       perDay: 40,
     }));
+
+  it('leaves out the empty months before spending began', () => {
+    // Half a year picked, but the first expense is in December: not «0 a month».
+    const months = periodMonths(today, 6);
+    expect(periodAverages([0, 0, 0, 0, 0, 400], months, today)).toEqual({
+      perMonth: 400,
+      perDay: 40,
+    });
+  });
+
+  it('keeps an empty month once spending has begun', () => {
+    const months = periodMonths(today, 3); // October, November, December
+    expect(periodAverages([3000, 0, 400], months, today)).toEqual({
+      perMonth: 1500,
+      perDay: 48, // 3400 over 31 + 30 + 10 days
+    });
+  });
 });

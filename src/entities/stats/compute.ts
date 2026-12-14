@@ -105,13 +105,18 @@ export function flowByMonth(
 
 /**
  * Average spending per month (over finished months; the current one alone when none is
- * finished) and per day (over every day of the period up to today).
+ * finished) and per day (over every day of the period up to today). Empty months before the
+ * first spending are left out: a user who started in December did not spend «0 a month».
  */
 export function periodAverages(
-  spentByMonth: readonly number[],
-  months: readonly IsoDate[],
+  allSpentByMonth: readonly number[],
+  allMonths: readonly IsoDate[],
   todayDate: IsoDate,
 ): { perMonth: number; perDay: number } {
+  const started = allSpentByMonth.findIndex((v) => v > 0);
+  if (started < 0) return { perMonth: 0, perDay: 0 };
+  const spentByMonth = allSpentByMonth.slice(started);
+  const months = allMonths.slice(started);
   const total = spentByMonth.reduce((sum, v) => sum + v, 0);
   const finished = months
     .map((m, i) => ({ m, v: spentByMonth[i] ?? 0 }))

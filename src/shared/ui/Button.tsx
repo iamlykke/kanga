@@ -19,7 +19,7 @@ interface ButtonProps {
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
-  /** `compact` (44) for a button inside a card, like «Вернул» on a debt. */
+  /** `compact` (44) for a button inside a card, like «Долг отдан» on a debt. */
   size?: 'regular' | 'compact';
 }
 

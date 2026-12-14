@@ -39,7 +39,7 @@ export function updateDebt(db: Db, id: string, fields: DebtFields): void {
   db.update(debts).set(fields).where(eq(debts.id, id)).run();
 }
 
-/** «Вернул» / «Вернули»: the debt is gone, with no history (data-model.md, Debt). Wallets stay. */
+/** «Долг отдан» / «Долг вернули»: the debt is gone, with no history (data-model.md, Debt). Wallets stay. */
 export function settleDebt(db: Db, id: string): void {
   db.delete(debts).where(eq(debts.id, id)).run();
 }

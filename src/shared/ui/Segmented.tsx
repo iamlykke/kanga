@@ -10,7 +10,7 @@ interface SegmentedProps<T extends string> {
   onChange: (value: T) => void;
 }
 
-/** Two or three mutually exclusive options: «Неделя / Месяц / Год», «Я должен / Мне должны». */
+/** Two or three mutually exclusive options: «Неделя / Месяц / Год», «Мои долги / Мне должны». */
 export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
   const styles = useStyles();
   return (

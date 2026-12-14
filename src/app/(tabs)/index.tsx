@@ -274,7 +274,7 @@ const useStyles = makeStyles((t) => ({
     paddingBottom: t.spacing.md,
   },
   rowGap: { height: t.spacing.sm },
-  // «Пришло за месяц» under a line, like «Я должен» on Debts.
+  // «Пришло за месяц» under a line, like «Мои долги» on Debts.
   income: {
     flexDirection: 'row',
     justifyContent: 'space-between',

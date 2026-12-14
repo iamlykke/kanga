@@ -24,7 +24,7 @@ interface DebtCardProps {
 
 /**
  * No avatar (CONCEPT.md, Долги): name and amount on top, the note in full, the due line, and a
- * full-width «Вернул» / «Вернули». Overdue is said in words and with an icon, not only in red.
+ * full-width «Долг отдан» / «Долг вернули». Overdue is said in words and with an icon, not only in red.
  */
 export const DebtCard = memo(function DebtCard({ debt, today, onOpen, onSettle }: DebtCardProps) {
   const { t } = useTranslation();
