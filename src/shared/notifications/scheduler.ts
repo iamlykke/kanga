@@ -20,18 +20,27 @@ export function configureNotifications(): void {
     }),
   });
   if (Platform.OS === 'android') {
-    channelReady = Notifications.setNotificationChannelAsync(REMINDERS_CHANNEL_ID, {
-      name: i18n.t('recurring.channelName'),
-      importance: AndroidImportance.DEFAULT,
-    })
-      .then(() => true)
-      .catch((e: unknown) => {
-        // Expo Go on some Android versions rejects channel creation (a native NullPointerException).
-        // Reminders still go out on the default channel, so this must not crash startup.
-        console.warn('[notifications] reminders channel unavailable, using the default one', e);
-        return false;
-      });
+    channelReady = createRemindersChannel();
+    // The channel is created before settings load, while texts are still in Russian. Creating it
+    // again with the same id renames it, so the name in system settings follows the app language.
+    i18n.on('languageChanged', () => {
+      channelReady = createRemindersChannel();
+    });
   }
+}
+
+function createRemindersChannel(): Promise<boolean> {
+  return Notifications.setNotificationChannelAsync(REMINDERS_CHANNEL_ID, {
+    name: i18n.t('recurring.channelName'),
+    importance: AndroidImportance.DEFAULT,
+  })
+    .then(() => true)
+    .catch((e: unknown) => {
+      // Expo Go on some Android versions rejects channel creation (a native NullPointerException).
+      // Reminders still go out on the default channel, so this must not crash startup.
+      console.warn('[notifications] reminders channel unavailable, using the default one', e);
+      return false;
+    });
 }
 
 export interface ScheduledReminder {
