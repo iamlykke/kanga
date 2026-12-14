@@ -8,6 +8,10 @@ import { ACCENTS, type Accent } from '@/shared/theme/tokens';
 export const REMIND_DAYS_OPTIONS = [0, 1, 3, 7] as const;
 export type RemindDaysBefore = (typeof REMIND_DAYS_OPTIONS)[number];
 
+/** «Напоминать о сверке»: off (0), or this many days after the last reconciliation. */
+export const RECONCILE_REMIND_OPTIONS = [0, 3, 7] as const;
+export type ReconcileRemindDays = (typeof RECONCILE_REMIND_OPTIONS)[number];
+
 /** data-model.md, Settings. */
 export const settingsSchema = z.object({
   baseCurrency: currencyCodeSchema,
@@ -25,6 +29,10 @@ export const settingsSchema = z.object({
   /** «Учитывать сверки как траты»: balance corrections down count as spending on Home. On for new
    * installs; settings saved before that keep their value, and a broken one falls back to off. */
   countDecreases: z.boolean().catch(false),
+  /** «Напоминать о сверке». Settings saved before it existed get the default, 3 days. */
+  reconcileRemindDays: z.union(RECONCILE_REMIND_OPTIONS.map((n) => z.literal(n))).catch(3),
+  /** ISO time of the last reconciliation or new wallet: the reminder counts from it. */
+  lastReconciledAt: z.string().nullable().catch(null),
   /** Backup folder picked through Android's Storage Access Framework; this phone only. */
   backupDirUri: z.string().nullable().catch(null),
   /** «Автокопия раз в неделю». */
@@ -42,6 +50,7 @@ export const DEVICE_ONLY_SETTINGS = [
   'lastBackupAt',
   'backupError',
   'lastUsedWalletId',
+  'lastReconciledAt',
 ] as const;
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -63,6 +72,8 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     language: 'system',
     startTab: 'home',
     countDecreases: true,
+    reconcileRemindDays: 3,
+    lastReconciledAt: null,
     backupDirUri: null,
     autoBackup: true,
     lastBackupAt: null,

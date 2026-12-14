@@ -9,7 +9,8 @@ import {
   useFonts,
 } from '@expo-google-fonts/onest';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
+import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -23,6 +24,12 @@ import { syncRecurring } from '@/entities/recurring/schedule';
 import { refreshRatesIfStale } from '@/entities/rates/fetchRates';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
+import { walletsQuery } from '@/entities/wallet/queries';
+import {
+  RECONCILE_REMINDER_ID,
+  reconcileAllHref,
+  syncReconcileReminder,
+} from '@/entities/wallet/reconcileSchedule';
 import { db } from '@/shared/db/client';
 import migrations from '@/shared/db/migrations/migrations';
 import { useHydrated } from '@/shared/lib/useHydrated';
@@ -45,6 +52,9 @@ function syncLanguage() {
   const language = resolveLanguage(useSettings.getState().language);
   applyLanguage(language);
   relocalizeStarterCategories(db, language);
+  // Scheduled reminders carry their text: schedule them again in the new language.
+  syncRecurring(db).catch((e: unknown) => console.warn('[recurring] sync failed', e));
+  syncReconcileReminder(db).catch((e: unknown) => console.warn('[reconcile] sync failed', e));
 }
 useSettings.persist.onFinishHydration(() =>
   applyLanguage(resolveLanguage(useSettings.getState().language)),
@@ -53,6 +63,9 @@ if (useSettings.persist.hasHydrated())
   applyLanguage(resolveLanguage(useSettings.getState().language));
 useSettings.subscribe((state, prev) => {
   if (state.language !== prev.language) syncLanguage();
+  if (state.reconcileRemindDays !== prev.reconcileRemindDays) {
+    syncReconcileReminder(db).catch((e: unknown) => console.warn('[reconcile] sync failed', e));
+  }
 });
 
 /**
@@ -95,6 +108,7 @@ function useForegroundRefresh(enabled: boolean) {
     const refresh = () => {
       void refreshRatesIfStale();
       syncRecurring(db).catch((e: unknown) => console.warn('[recurring] sync failed', e));
+      syncReconcileReminder(db).catch((e: unknown) => console.warn('[reconcile] sync failed', e));
       // A weekly copy into the chosen folder, if one is due (spec 003).
       autoBackupIfDue(db).catch((e: unknown) => console.warn('[backup] auto failed', e));
     };
@@ -106,12 +120,31 @@ function useForegroundRefresh(enabled: boolean) {
   }, [enabled]);
 }
 
+/**
+ * A tap on «Пора сверить кошельки» opens «Сверить все», also when it started the app. Handled
+ * once the app is ready, then cleared so it doesn't open again on the next render.
+ */
+function useReconcileReminderTap(ready: boolean) {
+  const response = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    if (!ready || response?.notification.request.identifier !== RECONCILE_REMINDER_ID) return;
+    Notifications.clearLastNotificationResponse();
+    const href = reconcileAllHref(
+      walletsQuery(db)
+        .all()
+        .map((w) => w.id),
+    );
+    if (href) router.push(href);
+  }, [ready, response]);
+}
+
 export default function RootLayout() {
   const { ready, error } = useAppReady();
   const accent = useSettings((s) => s.accent);
   const { i18n } = useTranslation();
   const language = i18n.language;
   useForegroundRefresh(ready);
+  useReconcileReminderTap(ready);
 
   useEffect(() => {
     if (ready || error) void SplashScreen.hideAsync();

@@ -8,6 +8,7 @@ import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import { balancesByWallet, totalMoney } from '@/entities/wallet/balance';
 import { walletTotalsBeforeQuery } from '@/entities/wallet/queries';
+import { reconcileAllHref } from '@/entities/wallet/reconcileSchedule';
 import { WalletCard } from '@/entities/wallet/ui/WalletCard';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { makeStyles, useTheme } from '@/shared/theme';
@@ -41,10 +42,9 @@ export default function WalletsScreen() {
   const change = total.totalMinor - startTotal.totalMinor;
   const changeText = `${change > 0 ? '+' : change < 0 ? '−' : ''}${formatMoney(Math.abs(change), baseCurrency)}`;
   const reconcile = (id: string) => router.push(`/wallet/amount/${id}?kind=balance`);
-  // «Сверить все»: one wallet after another, each asking «Сколько сейчас».
   const reconcileAll = () => {
-    const ids = wallets.map((w) => w.id);
-    if (ids[0]) router.push(`/wallet/amount/${ids[0]}?kind=balance&queue=${ids.join(',')}`);
+    const href = reconcileAllHref(wallets.map((w) => w.id));
+    if (href) router.push(href);
   };
   const openWallet = useCallback((id: string) => router.push(`/wallet/${id}`), []);
   const addWallet = () => router.push('/wallet/new');

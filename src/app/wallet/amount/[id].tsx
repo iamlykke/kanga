@@ -6,11 +6,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { INCOME_SOURCES } from '@/entities/operation/income';
 import { addTopup, setBalance } from '@/entities/operation/repo';
+import { useSettings } from '@/entities/settings/store';
+import { syncReconcileReminder } from '@/entities/wallet/reconcileSchedule';
 import { useWallets } from '@/entities/wallet/useWallets';
 import { db } from '@/shared/db/client';
 import type { IncomeSource } from '@/shared/db/schema';
 import { errorText } from '@/shared/i18n';
 import { applyKey, type KeypadKey } from '@/shared/lib/keypad';
+import { ensureNotificationPermission } from '@/shared/notifications/permissions';
 import {
   formatAmountInput,
   formatDecimalInput,
@@ -90,8 +93,11 @@ export default function WalletAmountScreen() {
     const minor = parseAmountInput(value, wallet.currency);
     if (minor === null) return setError('errors.amountInvalid');
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
-    if (isBalance) setBalance(db, wallet.id, minor);
-    else addTopup(db, wallet.id, minor, source);
+    if (isBalance) {
+      setBalance(db, wallet.id, minor);
+      // Even an unchanged balance is a reconciliation: the reminder counts from now.
+      useSettings.getState().markReconciled();
+    } else addTopup(db, wallet.id, minor, source);
     // A short confirmation once the screen closes; a queue confirms once, at its end.
     if (!isBalance) {
       showToast(t('toast.toppedUp'), `+${formatMoney(minor, wallet.currency)} · ${wallet.name}`);
@@ -102,6 +108,12 @@ export default function WalletAmountScreen() {
           ? t('toast.walletsCount', { count: queueIds.length })
           : `${wallet.name} · ${formatMoney(minor, wallet.currency)}`,
       );
+    }
+    if (isBalance && !nextId) {
+      // The first reconciliation is when the reminder starts to matter, so that's when we ask.
+      void ensureNotificationPermission()
+        .then(() => syncReconcileReminder(db))
+        .catch((e: unknown) => console.warn('[reconcile] reminder failed', e));
     }
     if (nextId) {
       router.replace(`/wallet/amount/${nextId}?kind=balance&queue=${queue}`);

@@ -1,6 +1,7 @@
 import { useSettings } from '@/entities/settings/store';
 import type { Db } from '@/shared/db/client';
 
+import { syncReconcileReminder } from './reconcileSchedule';
 import { createWallet, liveWalletCount, type NewWallet } from './repo';
 
 /**
@@ -11,5 +12,8 @@ export function createWalletFromForm(db: Db, input: NewWallet): string {
   const isFirst = liveWalletCount(db) === 0;
   const id = createWallet(db, input);
   if (isFirst) useSettings.getState().adoptFirstWalletCurrency(input.currency);
+  // A new wallet's balance was just typed in: as good as a reconciliation.
+  useSettings.getState().markReconciled();
+  syncReconcileReminder(db).catch((e: unknown) => console.warn('[reconcile] reminder failed', e));
   return id;
 }

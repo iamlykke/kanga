@@ -10,6 +10,7 @@ import {
   defaultSettings,
   settingsSchema,
   withBaseFirst,
+  type ReconcileRemindDays,
   type RemindDaysBefore,
   type Settings,
 } from './model';
@@ -26,6 +27,9 @@ interface SettingsActions {
   setLanguage: (language: LanguageChoice) => void;
   setStartTab: (tab: Settings['startTab']) => void;
   setCountDecreases: (count: boolean) => void;
+  setReconcileRemindDays: (days: ReconcileRemindDays) => void;
+  /** A wallet was reconciled or created: the reconcile reminder counts from now. */
+  markReconciled: (now?: Date) => void;
   setBackup: (
     patch: Partial<Pick<Settings, 'backupDirUri' | 'autoBackup' | 'lastBackupAt' | 'backupError'>>,
   ) => void;
@@ -74,6 +78,10 @@ export const useSettings = create<SettingsState>()(
       setStartTab: (startTab) => set({ startTab }),
 
       setCountDecreases: (countDecreases) => set({ countDecreases }),
+
+      setReconcileRemindDays: (reconcileRemindDays) => set({ reconcileRemindDays }),
+
+      markReconciled: (now = new Date()) => set({ lastReconciledAt: now.toISOString() }),
 
       setBackup: (patch) => set(patch),
     }),

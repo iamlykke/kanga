@@ -4,7 +4,12 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, Switch, View } from 'react-native';
 
-import { REMIND_DAYS_OPTIONS, type RemindDaysBefore } from '@/entities/settings/model';
+import {
+  RECONCILE_REMIND_OPTIONS,
+  REMIND_DAYS_OPTIONS,
+  type ReconcileRemindDays,
+  type RemindDaysBefore,
+} from '@/entities/settings/model';
 import { i18n, type LanguageChoice } from '@/shared/i18n';
 import { BackupSection } from '@/entities/backup/ui/BackupSection';
 import { useSettings } from '@/entities/settings/store';
@@ -33,6 +38,8 @@ export default function SettingsScreen() {
   const myCurrencies = useSettings((s) => s.myCurrencies);
   const remindDays = useSettings((s) => s.defaultRemindDaysBefore);
   const setRemindDays = useSettings((s) => s.setDefaultRemindDaysBefore);
+  const reconcileDays = useSettings((s) => s.reconcileRemindDays);
+  const setReconcileDays = useSettings((s) => s.setReconcileRemindDays);
   const language = useSettings((s) => s.language);
   const setLanguage = useSettings((s) => s.setLanguage);
   const startTab = useSettings((s) => s.startTab);
@@ -119,6 +126,19 @@ export default function SettingsScreen() {
               }))}
               value={String(remindDays) as `${RemindDaysBefore}`}
               onChange={(v) => setRemindDays(Number(v) as RemindDaysBefore)}
+            />
+          </View>
+        </View>
+        <View style={styles.inline}>
+          <SettingsRow icon="scale-balance" label={t('settings.remindReconcile')} />
+          <View style={styles.segmented}>
+            <Segmented
+              options={RECONCILE_REMIND_OPTIONS.map((d) => ({
+                value: String(d) as `${ReconcileRemindDays}`,
+                label: t(`settings.reconcileRemindOptions.${d}`),
+              }))}
+              value={String(reconcileDays) as `${ReconcileRemindDays}`}
+              onChange={(v) => setReconcileDays(Number(v) as ReconcileRemindDays)}
             />
           </View>
         </View>

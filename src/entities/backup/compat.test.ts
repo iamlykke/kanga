@@ -31,9 +31,7 @@ describe('restoring older backups', () => {
     'needs no column in %# that old copies lack',
     (table) => {
       const config = getTableConfig(table);
-      const required = config.columns
-        .filter((c) => c.notNull && !c.hasDefault)
-        .map((c) => c.name);
+      const required = config.columns.filter((c) => c.notNull && !c.hasDefault).map((c) => c.name);
       // If this fails, give the new column a default (or make it nullable), or fill it in
       // replaceAllTables when an older backup is restored; otherwise old copies stop restoring.
       expect({ table: config.name, required }).toEqual({
