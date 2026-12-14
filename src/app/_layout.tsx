@@ -19,6 +19,9 @@ import { AppState, Platform, StyleSheet, type ColorValue, type StyleProp } from 
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { autoBackupIfDue } from '@/entities/backup/service';
+import { grantEarlyProIfEligible } from '@/entities/pro/early';
+import { effectiveAccent } from '@/entities/pro/model';
+import { usePro } from '@/entities/pro/usePro';
 import { relocalizeStarterCategories, seedCategoriesIfEmpty } from '@/entities/category/repo';
 import { syncRecurring } from '@/entities/recurring/schedule';
 import { refreshRatesIfStale } from '@/entities/rates/fetchRates';
@@ -89,7 +92,10 @@ function useAppReady(): { ready: boolean; error: Error | undefined } {
   useEffect(() => {
     // Settings first: starter categories are seeded in the user's language.
     if (!migration.success || !hydrated) return;
-    seedCategoriesIfEmpty(db)
+    // Pro for an early install is settled before the first screen, so no lock flashes by.
+    grantEarlyProIfEligible()
+      .catch((e: unknown) => console.warn('[pro] early grant failed', e))
+      .then(() => seedCategoriesIfEmpty(db))
       .then(() => relocalizeStarterCategories(db, resolveLanguage(useSettings.getState().language)))
       .then(() => setSeeded(true))
       .catch((e: unknown) => setSeedError(e instanceof Error ? e : new Error(String(e))));
@@ -140,7 +146,11 @@ function useReconcileReminderTap(ready: boolean) {
 
 export default function RootLayout() {
   const { ready, error } = useAppReady();
-  const accent = useSettings((s) => s.accent);
+  const pro = usePro();
+  const accent = effectiveAccent(
+    useSettings((s) => s.accent),
+    pro,
+  );
   const { i18n } = useTranslation();
   const language = i18n.language;
   useForegroundRefresh(ready);
@@ -247,6 +257,7 @@ function RootStack() {
       <Stack.Screen name="category/[id]" options={{ ...modal, title: t('screens.categoryEdit') }} />
       <Stack.Screen name="debt/new" options={{ ...modal, title: t('screens.debtNew') }} />
       <Stack.Screen name="debt/[id]" options={{ ...modal, title: t('screens.debtEdit') }} />
+      <Stack.Screen name="pro" options={{ ...modal, title: t('screens.pro') }} />
     </Stack>
   );
 }

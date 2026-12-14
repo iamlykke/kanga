@@ -8,6 +8,7 @@ import { persistOptions } from '@/shared/lib/persist';
 
 import {
   defaultSettings,
+  persistedSettings,
   settingsSchema,
   withBaseFirst,
   type ReconcileRemindDays,
@@ -30,6 +31,8 @@ interface SettingsActions {
   setReconcileRemindDays: (days: ReconcileRemindDays) => void;
   /** A wallet was reconciled or created: the reconcile reminder counts from now. */
   markReconciled: (now?: Date) => void;
+  /** Pro for an early install; only ever turned on. */
+  setEarlyPro: (on: boolean) => void;
   setBackup: (
     patch: Partial<Pick<Settings, 'backupDirUri' | 'autoBackup' | 'lastBackupAt' | 'backupError'>>,
   ) => void;
@@ -83,22 +86,10 @@ export const useSettings = create<SettingsState>()(
 
       markReconciled: (now = new Date()) => set({ lastReconciledAt: now.toISOString() }),
 
+      setEarlyPro: (earlyPro) => set({ earlyPro }),
+
       setBackup: (patch) => set(patch),
     }),
-    persistOptions('et.settings.v1', settingsSchema, (s: SettingsState) => ({
-      baseCurrency: s.baseCurrency,
-      baseCurrencyChosen: s.baseCurrencyChosen,
-      myCurrencies: s.myCurrencies,
-      defaultRemindDaysBefore: s.defaultRemindDaysBefore,
-      lastUsedWalletId: s.lastUsedWalletId,
-      accent: s.accent,
-      language: s.language,
-      startTab: s.startTab,
-      countDecreases: s.countDecreases,
-      backupDirUri: s.backupDirUri,
-      autoBackup: s.autoBackup,
-      lastBackupAt: s.lastBackupAt,
-      backupError: s.backupError,
-    })),
+    persistOptions('et.settings.v1', settingsSchema, (s: SettingsState) => persistedSettings(s)),
   ),
 );

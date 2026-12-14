@@ -6,6 +6,7 @@ import { Pressable, View } from 'react-native';
 
 import { categoryShares, type MonthExpense } from '@/entities/operation/aggregate';
 import { rangeExpensesQuery } from '@/entities/operation/queries';
+import { usePro } from '@/entities/pro/usePro';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
 import {
@@ -49,7 +50,10 @@ export default function StatisticsScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
-  const [period, setPeriod] = useState<Period>('6');
+  const pro = usePro();
+  // Free statistics cover 3 months; «Полгода» and «Год» come with Pro.
+  const [chosen, setPeriod] = useState<Period>(pro ? '6' : '3');
+  const period: Period = pro ? chosen : '3';
   const todayDate = today();
   const base = useSettings((s) => s.baseCurrency);
   const rates = useRates((s) => s.cache);
@@ -138,9 +142,14 @@ export default function StatisticsScreen() {
       ) : (
         <>
           <Segmented
-            options={PERIODS.map((p) => ({ value: p, label: t(`stats.periods.${p}`) }))}
+            options={PERIODS.map((p) => ({
+              value: p,
+              label: t(`stats.periods.${p}`),
+              locked: !pro && p !== '3',
+            }))}
+            lockedHint={t('pro.locked')}
             value={period}
-            onChange={setPeriod}
+            onChange={(p) => (pro || p === '3' ? setPeriod(p) : router.push('/pro'))}
           />
 
           <TotalCard

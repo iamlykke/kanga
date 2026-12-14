@@ -41,6 +41,8 @@ export const settingsSchema = z.object({
   lastBackupAt: z.string().nullable().catch(null),
   /** The folder stopped being writable (removed, permission revoked). */
   backupError: z.boolean().catch(false),
+  /** Kanga Pro for installs from before the paid version (entities/pro). Goes into backups. */
+  earlyPro: z.boolean().catch(false),
 });
 
 /** Fields that describe this phone's backup setup: never copied into a backup or restored. */
@@ -54,6 +56,13 @@ export const DEVICE_ONLY_SETTINGS = [
 ] as const;
 
 export type Settings = z.infer<typeof settingsSchema>;
+
+/** Every schema field, so a new setting can't be left out of what's saved on the phone. */
+export function persistedSettings(state: Settings): Settings {
+  const out: Record<string, unknown> = {};
+  for (const key of Object.keys(settingsSchema.shape)) out[key] = state[key as keyof Settings];
+  return out as Settings;
+}
 
 /** The phone's regional currency if we support it, otherwise euros. */
 export function localeCurrency(): CurrencyCode {
@@ -78,6 +87,7 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     autoBackup: true,
     lastBackupAt: null,
     backupError: false,
+    earlyPro: false,
   };
 }
 

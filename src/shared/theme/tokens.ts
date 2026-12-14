@@ -114,8 +114,19 @@ export interface Theme {
 export const PRESSED_LIFT = { opacity: 0.7, transform: [{ scale: 0.96 }] } as const;
 
 /** Accent colours the user can pick in settings («Акцентный цвет»). */
-export type Accent = 'clay' | 'violet' | 'brown';
-export const ACCENTS: readonly Accent[] = ['clay', 'violet', 'brown'];
+export type Accent =
+  'clay' | 'violet' | 'brown' | 'green' | 'blue' | 'berry' | 'graphite' | 'mustard';
+/** The first three are free; the rest come with Kanga Pro (entities/pro). */
+export const ACCENTS: readonly Accent[] = [
+  'clay',
+  'violet',
+  'brown',
+  'green',
+  'blue',
+  'berry',
+  'graphite',
+  'mustard',
+];
 
 interface AccentTokens {
   accent: string;
@@ -147,6 +158,38 @@ const ACCENT_TOKENS: Record<Accent, AccentTokens> = {
     accentPressed: '#6B3F22',
     accentTint: '#F5EAE0',
     onAccentMuted: '#F0DFD0',
+  },
+  // Pro colours, held to the same 4.5:1 contrast checks as the others (tokens.test.ts).
+  green: {
+    accent: '#2A7048',
+    accentPressed: '#1F5736',
+    accentTint: '#E2F0E7',
+    onAccentMuted: '#EEF6F1',
+  },
+  blue: {
+    accent: '#2862A6',
+    accentPressed: '#1C4C83',
+    accentTint: '#E1ECF8',
+    onAccentMuted: '#EEF3FA',
+  },
+  berry: {
+    accent: '#A83664',
+    accentPressed: '#86284E',
+    accentTint: '#F7E2EA',
+    onAccentMuted: '#FBEFF4',
+  },
+  graphite: {
+    accent: '#3D3B38',
+    accentPressed: '#282725',
+    accentTint: '#ECEBE8',
+    onAccentMuted: '#DAD8D4',
+  },
+  /** Darker than a true mustard: lighter ones fail white-text contrast. */
+  mustard: {
+    accent: '#835B12',
+    accentPressed: '#68470B',
+    accentTint: '#F6ECD6',
+    onAccentMuted: '#FAF4E8',
   },
 };
 

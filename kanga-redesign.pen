@@ -18801,7 +18801,7 @@
                       "fontWeight": "700",
                       "letterSpacing": -0.5,
                       "lineHeight": 1.15,
-                      "content": "Давай добавим\nпервый кошелёк"
+                      "content": "Добавьте\nпервый кошелёк"
                     },
                     {
                       "type": "text",
@@ -18812,7 +18812,7 @@
                       "fontSize": 15,
                       "fontWeight": "normal",
                       "lineHeight": 1.4,
-                      "content": "С него будут списываться траты.\nОстальные кошельки добавишь потом."
+                      "content": "С него будут списываться траты.\nОстальные кошельки добавите потом."
                     }
                   ]
                 },
@@ -19134,7 +19134,7 @@
                       "fontFamily": "$font",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "content": "Баланс, если хочешь"
+                      "content": "Баланс, если хотите"
                     },
                     {
                       "type": "frame",
@@ -20321,6 +20321,4849 @@
                       "fontSize": 17,
                       "fontWeight": "600",
                       "content": "Добавить трату"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "iGdts",
+          "x": 5600,
+          "y": 1100,
+          "name": "Pro v3 — покупка скоро",
+          "width": 390,
+          "height": 844,
+          "fill": "$surface",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "BzcH0",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aTemz",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                },
+                {
+                  "type": "frame",
+                  "id": "RYFJI",
+                  "name": "Status Icons",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "nFCQv",
+                      "name": "signal Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "signal",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "ljTOa",
+                      "name": "wifi Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "wifi",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "gH7Vq",
+                      "name": "battery-full Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "battery-full",
+                      "fill": "#000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "I1t74",
+              "name": "Sheet Header",
+              "width": "fill_container",
+              "height": 56,
+              "padding": [
+                0,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aYJ5x",
+                  "name": "Close Button",
+                  "width": 40,
+                  "height": 40,
+                  "fill": "$bg",
+                  "cornerRadius": 20,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "x2Vgbi",
+                      "name": "Close Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "x",
+                      "fill": "$ink"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ll5f9",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dzEuG",
+                  "name": "Intro",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TPrud",
+                      "name": "Pro Tag",
+                      "fill": "$accent-tint",
+                      "cornerRadius": 999,
+                      "padding": [
+                        5,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "T06Sg",
+                          "name": "Pro Tag Label",
+                          "fill": "$accent",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Kanga Pro"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "h8g6Jn",
+                      "name": "Title",
+                      "fill": "$ink",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5,
+                      "lineHeight": 1.15,
+                      "content": "Больше кошельков\nи вся история денег"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mxE4y",
+                      "name": "Subtitle",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4,
+                      "content": "Для тех, у кого несколько банков, валют\nи наличных. Покупка один раз, навсегда."
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UA3Rc",
+                  "name": "Perks",
+                  "width": "fill_container",
+                  "fill": "$bg",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "padding": [
+                    6,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xH1k2",
+                      "name": "Perk 1",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "zhh9Q",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "pCOBo",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "wallet",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ep7F3",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jaWx9",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Кошельки без ограничений"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bWMB9",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "В бесплатной версии — до трёх"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v42Gn",
+                      "name": "Perk 2",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rJZJ1",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "M9VRWa",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "chart-line",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zGbxW",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YMpTS",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Статистика за полгода и год"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ypTID",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "В бесплатной — за последние 3 месяца"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wffiW",
+                      "name": "Perk 3",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "O0S0x",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "WPChk",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "folder-sync",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kNqX5",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zISaK",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Автокопия раз в неделю"
+                            },
+                            {
+                              "type": "text",
+                              "id": "qIPJi",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Копия сама ложится в выбранную папку"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x0vv9",
+                      "name": "Perk 4",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NF2xY",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "IuE8A",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "palette",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bQxOo",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YnOit",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Ещё 5 цветов оформления"
+                            },
+                            {
+                              "type": "text",
+                              "id": "LOTK2",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Зелёный, синий, графит и другие"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QhJbt",
+                  "name": "Push Spacer",
+                  "width": "fill_container",
+                  "height": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "GFIYv",
+                  "name": "Soon Button",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "$bg",
+                  "cornerRadius": 999,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DBIDR",
+                      "name": "Soon Label",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "content": "Покупка — скоро"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "e4UbO",
+                  "name": "Soon Note",
+                  "width": "fill_container",
+                  "fill": "$text-2",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "textAlign": "center",
+                  "content": "Появится в следующей версии приложения",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rufAB",
+          "x": 6070,
+          "y": 1100,
+          "name": "Pro v3 — ранний пользователь",
+          "width": 390,
+          "height": 844,
+          "fill": "$surface",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "mAVfR",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cN4A6",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                },
+                {
+                  "type": "frame",
+                  "id": "LqV9v",
+                  "name": "Status Icons",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "W0kMz2",
+                      "name": "signal Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "signal",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "aQvDq",
+                      "name": "wifi Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "wifi",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "X1rjDi",
+                      "name": "battery-full Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "battery-full",
+                      "fill": "#000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yi6kL",
+              "name": "Sheet Header",
+              "width": "fill_container",
+              "height": 56,
+              "padding": [
+                0,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vcAVx",
+                  "name": "Close Button",
+                  "width": 40,
+                  "height": 40,
+                  "fill": "$bg",
+                  "cornerRadius": 20,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "t5NggY",
+                      "name": "Close Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "x",
+                      "fill": "$ink"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WInad",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "G9AKN",
+                  "name": "Intro",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vo68N",
+                      "name": "Pro Tag",
+                      "fill": "$accent-tint",
+                      "cornerRadius": 999,
+                      "padding": [
+                        5,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "J4Abyi",
+                          "name": "Pro Tag Label",
+                          "fill": "$accent",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Kanga Pro"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "GFgFr",
+                      "name": "Title",
+                      "fill": "$ink",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5,
+                      "lineHeight": 1.15,
+                      "content": "Больше кошельков\nи вся история денег"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tqDDn",
+                      "name": "Subtitle",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4,
+                      "content": "Для тех, у кого несколько банков, валют\nи наличных. Покупка один раз, навсегда."
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dnPlL",
+                  "name": "Perks",
+                  "width": "fill_container",
+                  "fill": "$bg",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "padding": [
+                    6,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "UqPTo",
+                      "name": "Perk 1",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "F8GUNf",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "p9O4ex",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "wallet",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ui4sW",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xF5lQ",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Кошельки без ограничений"
+                            },
+                            {
+                              "type": "text",
+                              "id": "uW82o",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "В бесплатной версии — до трёх"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xgLKc",
+                      "name": "Perk 2",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "U2rfQf",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "yYVbe",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "chart-line",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DTZfZ",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ydPbm",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Статистика за полгода и год"
+                            },
+                            {
+                              "type": "text",
+                              "id": "AXnDk",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "В бесплатной — за последние 3 месяца"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lsDyc",
+                      "name": "Perk 3",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "T8EZYi",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "c0uuQ",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "folder-sync",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hyD4s",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "nXxUA",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Автокопия раз в неделю"
+                            },
+                            {
+                              "type": "text",
+                              "id": "xyzSe",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Копия сама ложится в выбранную папку"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KwTi4",
+                      "name": "Perk 4",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "c5uIw",
+                          "name": "Perk Icon Tile",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "$surface",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "i7NUU",
+                              "name": "Perk Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "palette",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qcDKi",
+                          "name": "Perk Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "f5LOl",
+                              "name": "Perk Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Ещё 5 цветов оформления"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kWi16",
+                              "name": "Perk Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Зелёный, синий, графит и другие"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lgGT6",
+                  "name": "Push Spacer",
+                  "width": "fill_container",
+                  "height": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "qzl86",
+                  "name": "Early Status",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "padding": [
+                    16,
+                    0
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "sm7lz",
+                      "name": "Check",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "check",
+                      "fill": "$success"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xg8DZ",
+                      "name": "Early Status Label",
+                      "fill": "$success",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "600",
+                      "content": "Pro у вас навсегда"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "BTmDZ",
+          "x": 6540,
+          "y": 1100,
+          "name": "Wallets v3 — лимит 3 кошелька",
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ycbKm",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tbODc",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                },
+                {
+                  "type": "frame",
+                  "id": "nA8Jg",
+                  "name": "Status Icons",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "OHOjE",
+                      "name": "signal",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "signal",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "uzkmY",
+                      "name": "wifi",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "wifi",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "u3SDAZ",
+                      "name": "battery-full",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "battery-full",
+                      "fill": "#000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CD88P",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                4,
+                20,
+                24,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Ww6Ai",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CfQt0",
+                      "name": "Month Picker",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UpZEw",
+                          "name": "Month Label",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.5,
+                          "content": "Кошельки"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pL5sp",
+                      "name": "Settings Button",
+                      "width": 44,
+                      "height": 44,
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "cX1SO",
+                          "name": "Settings Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "settings-2",
+                          "fill": "$ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ji5Hy",
+                  "name": "Spend Hero",
+                  "width": "fill_container",
+                  "fill": "$ink",
+                  "cornerRadius": 28,
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    22,
+                    22,
+                    18,
+                    22
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ys1ik",
+                      "name": "Hero Top",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "icQgG",
+                          "name": "Hero Label",
+                          "fill": "#A8A59E",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "content": "Всего денег"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "D4kqY",
+                          "name": "Amount",
+                          "gap": 2,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "H2G27",
+                              "name": "Amount Whole",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "$font",
+                              "fontSize": 52,
+                              "fontWeight": "700",
+                              "letterSpacing": -2,
+                              "lineHeight": 1,
+                              "content": "≈ 428"
+                            },
+                            {
+                              "type": "text",
+                              "id": "MEmMZ",
+                              "name": "Amount Cents",
+                              "fill": "#8E8B84",
+                              "fontFamily": "$font",
+                              "fontSize": 24,
+                              "fontWeight": "600",
+                              "lineHeight": 1.4,
+                              "content": ",56 €"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZjFbt",
+                          "name": "Month Change",
+                          "fill": "#3E2620",
+                          "cornerRadius": 999,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HaHTX",
+                              "name": "Month Change Label",
+                              "fill": "#FF9B85",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "−42,70 € с 1 декабря"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v57V3",
+                      "name": "Hero Actions",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "y4xhDV",
+                          "name": "Сверить Action",
+                          "width": "fill_container",
+                          "height": 44,
+                          "fill": "#34322E",
+                          "cornerRadius": 22,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Q9P9V",
+                              "name": "Сверить Action Label",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "$font",
+                              "fontSize": 14,
+                              "fontWeight": "600",
+                              "content": "Сверить"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "k9wPMQ",
+                          "name": "Пополнить Action",
+                          "width": "fill_container",
+                          "height": 44,
+                          "fill": "#34322E",
+                          "cornerRadius": 22,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "D103P",
+                              "name": "Пополнить Action Label",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "$font",
+                              "fontSize": 14,
+                              "fontWeight": "600",
+                              "content": "Пополнить"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "XRZOg",
+                          "name": "Перевод Action",
+                          "width": "fill_container",
+                          "height": 44,
+                          "fill": "#34322E",
+                          "cornerRadius": 22,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "EDI9l",
+                              "name": "Перевод Action Label",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "$font",
+                              "fontSize": 14,
+                              "fontWeight": "600",
+                              "content": "Перевод"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UukFw",
+                  "name": "Wallet List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JRotR",
+                      "name": "Личный счёт Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lkFvJ",
+                          "name": "Личный счёт Top",
+                          "width": "fill_container",
+                          "gap": 14,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LKDO9",
+                              "name": "Личный счёт Tile",
+                              "width": 46,
+                              "height": 46,
+                              "fill": "#534AB7",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "X7F19h",
+                                  "name": "Личный счёт Icon",
+                                  "width": 20,
+                                  "height": 20,
+                                  "library": "lucide",
+                                  "icon": "wallet",
+                                  "fill": "#FFFFFF"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VwrF5",
+                              "name": "Личный счёт Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 3,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "v0a63l",
+                                  "name": "Личный счёт Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600",
+                                  "content": "Личный счёт"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "LNS2y",
+                                  "name": "Личный счёт Meta",
+                                  "fill": "$text-2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "RSD · 15 651 RSD"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ipOGm",
+                              "name": "Личный счёт Balance Button",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vTGYP",
+                                  "name": "Личный счёт Balance",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700",
+                                  "letterSpacing": -0.3,
+                                  "content": "133,60 €"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "Dv9qE",
+                                  "name": "Личный счёт Pencil Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "library": "lucide",
+                                  "icon": "pencil",
+                                  "fill": "#B3B0A9"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "u3HCR",
+                      "name": "Наличные Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "f2CLY",
+                          "name": "Наличные Top",
+                          "width": "fill_container",
+                          "gap": 14,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Q9LK8P",
+                              "name": "Наличные Tile",
+                              "width": 46,
+                              "height": 46,
+                              "fill": "#198663",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "pcMwo",
+                                  "name": "Наличные Icon",
+                                  "width": 20,
+                                  "height": 20,
+                                  "library": "lucide",
+                                  "icon": "wallet",
+                                  "fill": "#FFFFFF"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nF0XV",
+                              "name": "Наличные Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 3,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "C5QcX",
+                                  "name": "Наличные Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600",
+                                  "content": "Наличные"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mqLDq",
+                                  "name": "Наличные Meta",
+                                  "fill": "$text-2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "EUR"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XhU59",
+                              "name": "Наличные Balance Button",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WrBAx",
+                                  "name": "Наличные Balance",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700",
+                                  "letterSpacing": -0.3,
+                                  "content": "295,50 €"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "P3nENU",
+                                  "name": "Наличные Pencil Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "library": "lucide",
+                                  "icon": "pencil",
+                                  "fill": "#B3B0A9"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "K92cc",
+                      "name": "Сбережения Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QGzFD",
+                          "name": "Сбережения Top",
+                          "width": "fill_container",
+                          "gap": 14,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "w0W22",
+                              "name": "Сбережения Tile",
+                              "width": 46,
+                              "height": 46,
+                              "fill": "#A56814",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "oF9ww",
+                                  "name": "Сбережения Icon",
+                                  "width": 20,
+                                  "height": 20,
+                                  "library": "lucide",
+                                  "icon": "wallet",
+                                  "fill": "#FFFFFF"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "S5OVm",
+                              "name": "Сбережения Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 3,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "XWeLw",
+                                  "name": "Сбережения Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 16,
+                                  "fontWeight": "600",
+                                  "content": "Сбережения"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tEq5b",
+                                  "name": "Сбережения Meta",
+                                  "fill": "$text-2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "EUR · скрыт в формах"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "T3lO5x",
+                              "name": "Сбережения Balance Button",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gnq7I",
+                                  "name": "Сбережения Balance",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 18,
+                                  "fontWeight": "700",
+                                  "letterSpacing": -0.3,
+                                  "content": "0,00 €"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "ztFgm",
+                                  "name": "Сбережения Pencil Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "library": "lucide",
+                                  "icon": "pencil",
+                                  "fill": "#B3B0A9"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t2ldqq",
+                      "name": "New Wallet",
+                      "width": "fill_container",
+                      "height": 56,
+                      "stroke": "#CFCDC7",
+                      "strokeWidth": 1.5,
+                      "strokeDash": [
+                        6,
+                        5
+                      ],
+                      "cornerRadius": 22,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "y0JkfU",
+                          "name": "New Wallet Icon",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "plus",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "U4gtvo",
+                          "name": "New Wallet Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "content": "Новый кошелёк"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Kd9qQ",
+                          "name": "Pro Pill",
+                          "fill": "$accent-tint",
+                          "cornerRadius": 999,
+                          "gap": 4,
+                          "padding": [
+                            3,
+                            8,
+                            3,
+                            6
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "oxZQz",
+                              "name": "Lock",
+                              "width": 12,
+                              "height": 12,
+                              "library": "lucide",
+                              "icon": "lock",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "text",
+                              "id": "CYRNF",
+                              "name": "Pro",
+                              "fill": "$accent",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "600",
+                              "content": "Pro"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EGsYN",
+              "name": "Bottom Bar",
+              "width": "fill_container",
+              "gap": 10,
+              "padding": [
+                8,
+                16,
+                20,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "UbwkC",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 60,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1A19171A",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 20
+                  },
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "#FFFFFFE6",
+                  "cornerRadius": 30,
+                  "padding": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Mco8g",
+                      "name": "Траты Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$accent-tint",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "O2G3UZ",
+                          "name": "Траты Tab Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "receipt",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NJJE4",
+                          "name": "Траты Tab Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 10,
+                          "fontWeight": "500",
+                          "content": "Траты"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "llgZz",
+                      "name": "Кошельки Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$accent-tint",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "pC9EJ",
+                          "name": "Кошельки Tab Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "wallet",
+                          "fill": "$accent"
+                        },
+                        {
+                          "type": "text",
+                          "id": "eV1Wl",
+                          "name": "Кошельки Tab Label",
+                          "fill": "$accent",
+                          "fontFamily": "$font",
+                          "fontSize": 10,
+                          "fontWeight": "600",
+                          "content": "Кошельки"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TvDOw",
+                      "name": "Регулярные Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Y48QC",
+                          "name": "Регулярные Tab Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "repeat",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QIVDZ",
+                          "name": "Регулярные Tab Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 10,
+                          "fontWeight": "500",
+                          "content": "Регулярные"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "s3orJy",
+                      "name": "Долги Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "T5raP",
+                          "name": "Долги Tab Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "users",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "l3qzn9",
+                          "name": "Долги Tab Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 10,
+                          "fontWeight": "500",
+                          "content": "Долги"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z9kNR",
+                  "name": "Add Button",
+                  "width": 60,
+                  "height": 60,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#C0532B55",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 16
+                  },
+                  "fill": "$accent",
+                  "cornerRadius": 30,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "UuZSO",
+                      "name": "Add Icon",
+                      "width": 26,
+                      "height": 26,
+                      "library": "lucide",
+                      "icon": "plus",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "J9dkJb",
+          "x": 7010,
+          "y": 1100,
+          "name": "Statistics v3 — полгода и год в Pro",
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "LoHHF",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "WsBJw",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "M0qcc7",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                4,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "kYIUK",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vk6y6",
+                      "name": "Title",
+                      "fill": "$ink",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5,
+                      "content": "Статистика"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eOB2A",
+                  "name": "Period Switch",
+                  "width": "fill_container",
+                  "height": 44,
+                  "fill": "#E6E5E1",
+                  "cornerRadius": 999,
+                  "padding": 4,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "u67Mgv",
+                      "name": "Месяц Period",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 999,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Ince1",
+                          "name": "Месяц Period Label",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "600",
+                          "content": "3 мес"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jnsYz",
+                      "name": "Полгода Period",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#E6E5E1",
+                      "cornerRadius": 999,
+                      "gap": 5,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DHxTW",
+                          "name": "Полгода Period Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Полгода"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Fk5Tk",
+                          "name": "Lock",
+                          "width": 13,
+                          "height": 13,
+                          "library": "lucide",
+                          "icon": "lock",
+                          "fill": "$text-2"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EFpxm",
+                      "name": "Год Period",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "cornerRadius": 999,
+                      "gap": 5,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "d7pbt",
+                          "name": "Год Period Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Год"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Jfhge",
+                          "name": "Lock",
+                          "width": 13,
+                          "height": 13,
+                          "library": "lucide",
+                          "icon": "lock",
+                          "fill": "$text-2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v9AOz9",
+                  "name": "Money Card",
+                  "width": "fill_container",
+                  "fill": "$ink",
+                  "cornerRadius": 28,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    22,
+                    22,
+                    18,
+                    22
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "psthg",
+                      "name": "Money Label",
+                      "fill": "#A8A59E",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Всего денег"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GvaHc",
+                      "name": "Money Amount",
+                      "gap": 2,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UWXdD",
+                          "name": "Money Value",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "$font",
+                          "fontSize": 40,
+                          "fontWeight": "700",
+                          "letterSpacing": -1.5,
+                          "lineHeight": 1,
+                          "content": "≈ 85 761"
+                        },
+                        {
+                          "type": "text",
+                          "id": "wdrku",
+                          "name": "Money Cur",
+                          "fill": "#8E8B84",
+                          "fontFamily": "$font",
+                          "fontSize": 18,
+                          "fontWeight": "600",
+                          "lineHeight": 1.4,
+                          "content": " RSD"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o1s0lI",
+                      "name": "Money Delta",
+                      "fill": "#24372B",
+                      "cornerRadius": 999,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "G7OJB",
+                          "name": "Money Delta Label",
+                          "fill": "#7FD9A4",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "content": "+12 300 RSD за 3 месяца"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J8JQk0",
+                      "name": "Money Chart",
+                      "width": "fill_container",
+                      "height": 110,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "TcpfP",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Money Area",
+                          "width": 306,
+                          "height": 100,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 180,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#A8462055",
+                                "position": 0
+                              },
+                              {
+                                "color": "#A8462000",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "geometry": "M0 48l153-34 153 5 0 81-306 0z",
+                          "viewBox": [
+                            0,
+                            0,
+                            306,
+                            100
+                          ]
+                        },
+                        {
+                          "type": "path",
+                          "id": "TiTGQ",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Money Line",
+                          "width": 306,
+                          "height": 100,
+                          "stroke": "#E0784C",
+                          "strokeWidth": 2.5,
+                          "strokeLinecap": "round",
+                          "strokeLinejoin": "round",
+                          "geometry": "M0 48l153-34 153 5",
+                          "viewBox": [
+                            0,
+                            0,
+                            306,
+                            100
+                          ]
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "Wox44",
+                          "x": 301,
+                          "y": 14.199999999999989,
+                          "name": "Money Dot",
+                          "width": 10,
+                          "height": 10,
+                          "stroke": "#1A1917",
+                          "strokeWidth": 2,
+                          "fill": "#E0784C"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V3v2hs",
+                      "name": "Money Axis",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vPvzq",
+                          "name": "Axis сен",
+                          "fill": "#8E8B84",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "сен"
+                        },
+                        {
+                          "type": "text",
+                          "id": "s8jpq",
+                          "name": "Axis окт",
+                          "fill": "#8E8B84",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "окт"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WRoTC",
+                          "name": "Axis ноя",
+                          "fill": "#8E8B84",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "content": "ноя"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e9hko",
+                  "name": "Flow Card",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BIH5X",
+                      "name": "Flow Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RyCMs",
+                          "name": "Flow Title",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600",
+                          "content": "По месяцам"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vQCdL",
+                      "name": "Flow Bars",
+                      "width": "fill_container",
+                      "height": 120,
+                      "gap": 10,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "D0KK7",
+                          "name": "сен Bars",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "justifyContent": "end",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "J6IDvV",
+                              "name": "сен Pair",
+                              "gap": 3,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "G21Fs",
+                                  "name": "сен In",
+                                  "width": 12,
+                                  "height": 64,
+                                  "fill": "#1B7A4A",
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "eJvxt",
+                                  "name": "сен Out",
+                                  "width": 12,
+                                  "height": 52.800000000000004,
+                                  "fill": "#A84620",
+                                  "cornerRadius": 4
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "NEkiM",
+                              "name": "сен Label",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "сен"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EkAZ4",
+                          "name": "окт Bars",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "justifyContent": "end",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "PMVF2",
+                              "name": "окт Pair",
+                              "gap": 3,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "m9hoe",
+                                  "name": "окт In",
+                                  "width": 12,
+                                  "height": 96,
+                                  "fill": "#1B7A4A",
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "a9aON",
+                                  "name": "окт Out",
+                                  "width": 12,
+                                  "height": 62.400000000000006,
+                                  "fill": "#A84620",
+                                  "cornerRadius": 4
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "w39YHB",
+                              "name": "окт Label",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "окт"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Dk1GM",
+                          "name": "ноя Bars",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "justifyContent": "end",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zLqXG",
+                              "name": "ноя Pair",
+                              "gap": 3,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "DiWFD",
+                                  "name": "ноя In",
+                                  "width": 12,
+                                  "height": 64,
+                                  "fill": "#1B7A4A",
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "Abptz",
+                                  "name": "ноя Out",
+                                  "width": 12,
+                                  "height": 48,
+                                  "fill": "#A84620",
+                                  "cornerRadius": 4
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "f1vI7",
+                              "name": "ноя Label",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "ноя"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wnrdY",
+                      "name": "Flow Summary",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": [
+                        12,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "SoW6t",
+                          "name": "Пришло Total",
+                          "width": "fill_container",
+                          "gap": 2,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Vsqyr",
+                              "name": "Пришло Label Row",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "DCHQa",
+                                  "name": "Пришло Key Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#1B7A4A"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "znloJ",
+                                  "name": "Пришло Total Label",
+                                  "fill": "$text-2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "Пришло"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "KjEoF",
+                              "name": "Пришло Total Value",
+                              "fill": "#1B7A4A",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "700",
+                              "content": "+260 000"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Q1vQkK",
+                          "name": "Ушло Total",
+                          "width": "fill_container",
+                          "gap": 2,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "aRySh",
+                              "name": "Ушло Label Row",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "FdpG3",
+                                  "name": "Ушло Key Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#A84620"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "TcXzh",
+                                  "name": "Ушло Total Label",
+                                  "fill": "$text-2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "Ушло"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "QpM0U",
+                              "name": "Ушло Total Value",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "700",
+                              "content": "−221 000"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VYyRJ",
+                          "name": "Отложено Total",
+                          "width": "fill_container",
+                          "gap": 2,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NndST",
+                              "name": "Отложено Total Label",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "Отложено"
+                            },
+                            {
+                              "type": "text",
+                              "id": "R4qAS",
+                              "name": "Отложено Total Value",
+                              "fill": "#1B7A4A",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "700",
+                              "content": "+39 000"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "q14ln0",
+                  "name": "Category Card",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WOok8",
+                      "name": "Category Title",
+                      "fill": "$ink",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "content": "Куда ушли деньги"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "i2x9OL",
+                      "name": "Category Row",
+                      "width": "fill_container",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "RQDmf",
+                          "name": "Donut",
+                          "width": 128,
+                          "height": 128,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "XH66l",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Аренда Slice",
+                              "width": 128,
+                              "height": 128,
+                              "fill": "#A56814",
+                              "innerRadius": 0.68,
+                              "startAngle": 90,
+                              "sweepAngle": -203.70000000000002
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "rVwEU",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Еда Slice",
+                              "width": 128,
+                              "height": 128,
+                              "fill": "#198663",
+                              "innerRadius": 0.68,
+                              "startAngle": -115.20000000000002,
+                              "sweepAngle": -48.9
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "kSHmw",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Покупки Slice",
+                              "width": 128,
+                              "height": 128,
+                              "fill": "#C24C73",
+                              "innerRadius": 0.68,
+                              "startAngle": -165.60000000000002,
+                              "sweepAngle": -30.9
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "lkdYr",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Подписки Slice",
+                              "width": 128,
+                              "height": 128,
+                              "fill": "#534AB7",
+                              "innerRadius": 0.68,
+                              "startAngle": -198.00000000000003,
+                              "sweepAngle": -27.3
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "QRonb",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Другое Slice",
+                              "width": 128,
+                              "height": 128,
+                              "fill": "#8E8B84",
+                              "innerRadius": 0.68,
+                              "startAngle": -226.80000000000004,
+                              "sweepAngle": -41.7
+                            },
+                            {
+                              "type": "frame",
+                              "id": "P9OBK8",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Donut Center",
+                              "width": 128,
+                              "height": 128,
+                              "layout": "vertical",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bNT8s",
+                                  "name": "Donut Value",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "700",
+                                  "content": "221 000"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Sqtk7",
+                                  "name": "Donut Cur",
+                                  "fill": "$text-2",
+                                  "fontFamily": "$font",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "RSD"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "plQPf",
+                          "name": "Category Legend",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "lnHQv",
+                              "name": "Аренда Legend Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "HpugT",
+                                  "name": "Аренда Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#A56814"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "W9cYS",
+                                  "name": "Аренда Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "Аренда"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "s1eVu7",
+                                  "name": "Аренда Spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "wSRdn",
+                                  "name": "Аренда Pct",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "content": "57%"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nwnIF",
+                              "name": "Еда Legend Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "kIeg7",
+                                  "name": "Еда Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#198663"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Os7ur",
+                                  "name": "Еда Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "Еда"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "r55PE",
+                                  "name": "Еда Spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bVmz6",
+                                  "name": "Еда Pct",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "content": "14%"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "o1KDF",
+                              "name": "Покупки Legend Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "L8Qxr",
+                                  "name": "Покупки Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#C24C73"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "phs1E",
+                                  "name": "Покупки Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "Покупки"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "H98wB",
+                                  "name": "Покупки Spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "NmZFO",
+                                  "name": "Покупки Pct",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "content": "9%"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "f1jl9",
+                              "name": "Подписки Legend Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "K3Mmb",
+                                  "name": "Подписки Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#534AB7"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "x9g5Q7",
+                                  "name": "Подписки Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "Подписки"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "F8OFX",
+                                  "name": "Подписки Spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "rFiOo",
+                                  "name": "Подписки Pct",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "content": "8%"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "W1EMH",
+                              "name": "Другое Legend Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "g8i44",
+                                  "name": "Другое Dot",
+                                  "width": 8,
+                                  "height": 8,
+                                  "fill": "#8E8B84"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "PURny",
+                                  "name": "Другое Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "Другое"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "RzTul",
+                                  "name": "Другое Spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zwlPW",
+                                  "name": "Другое Pct",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "600",
+                                  "content": "12%"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "G8Fq7",
+                  "name": "Averages",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aELQA",
+                      "name": "В среднем в месяц Tile",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 20,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JYPOB",
+                          "name": "В среднем в месяц Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "В среднем в месяц"
+                        },
+                        {
+                          "type": "text",
+                          "id": "UP6Ss",
+                          "name": "В среднем в месяц Value",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "700",
+                          "content": "73 500 RSD"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R2cug",
+                      "name": "В среднем в день Tile",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 20,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WbTou",
+                          "name": "В среднем в день Label",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "В среднем в день"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ddx8e",
+                          "name": "В среднем в день Value",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "700",
+                          "content": "2 410 RSD"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DtEov",
+          "x": 7480,
+          "y": 1100,
+          "name": "Backup Settings v3 — автокопия в Pro",
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "gYCin",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "K9UHm",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OP5bS",
+              "name": "Nav Header",
+              "width": "fill_container",
+              "height": 52,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "G54KT",
+                  "name": "Nav Title",
+                  "fill": "$ink",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                  "content": "Настройки"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XDdW3",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "rlBQp",
+                  "name": "Group Title",
+                  "fill": "$text-2",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "content": "Резервная копия"
+                },
+                {
+                  "type": "frame",
+                  "id": "B3oxf",
+                  "name": "Backup Card",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "padding": [
+                    4,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Mt7w6",
+                      "name": "Status Row",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FGoy2",
+                          "name": "Status Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#DFF3E7",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "d2xl3",
+                              "name": "Status Icon",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "shield-check",
+                              "fill": "#1B7A4A"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e1h3cd",
+                          "name": "Status Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "iQpp0",
+                              "name": "Status Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "content": "Последняя копия: сегодня"
+                            },
+                            {
+                              "type": "text",
+                              "id": "o1bQQn",
+                              "name": "Status Hint",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Сделана вручную"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ue5dY",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "A13xh",
+                      "name": "Auto Row",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "padding": [
+                        12,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "m7kbsQ",
+                          "name": "Auto Icon",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "calendar-sync",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "G86kZ",
+                          "name": "Auto Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "r2e4eX",
+                              "name": "Auto Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal",
+                              "content": "Автокопия раз в неделю"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cyYTW",
+                              "name": "Auto Hint",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "При открытии приложения"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "evCfc",
+                          "name": "Pro Pill",
+                          "fill": "$accent-tint",
+                          "cornerRadius": 999,
+                          "gap": 4,
+                          "padding": [
+                            3,
+                            8,
+                            3,
+                            6
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Bm5Uf",
+                              "name": "Lock",
+                              "width": 12,
+                              "height": 12,
+                              "library": "lucide",
+                              "icon": "lock",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "text",
+                              "id": "eg7Oo",
+                              "name": "Pro",
+                              "fill": "$accent",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "600",
+                              "content": "Pro"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UIeww",
+                      "name": "Folder Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "FuFr9",
+                          "name": "Folder Icon",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "folder",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FYQw8",
+                          "name": "Folder Label",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "normal",
+                          "content": "Папка"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DrXX2",
+                          "name": "Folder Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "NwUNJ",
+                          "name": "Folder Value",
+                          "fill": "$text-2",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "content": "Drive › Kanga"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "N3rF0",
+                          "name": "Folder Chevron Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "#B3B0A9"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V2OYLF",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WQbw3",
+                      "name": "Сделать копию сейчас Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "rWpRv",
+                          "name": "Сделать копию сейчас Icon",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "share",
+                          "fill": "$accent"
+                        },
+                        {
+                          "type": "text",
+                          "id": "GbpBS",
+                          "name": "Сделать копию сейчас Label",
+                          "fill": "$accent",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "content": "Сделать копию сейчас"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q4OEV",
+                      "name": "Восстановить из копии Row",
+                      "width": "fill_container",
+                      "height": 56,
+                      "gap": 14,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "pu3jd",
+                          "name": "Восстановить из копии Icon",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "history",
+                          "fill": "$text-2"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NBBKr",
+                          "name": "Восстановить из копии Label",
+                          "fill": "$ink",
+                          "fontFamily": "$font",
+                          "fontSize": 16,
+                          "fontWeight": "normal",
+                          "content": "Восстановить из копии"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "o2QWi9",
+                  "name": "Footnote",
+                  "width": "fill_container",
+                  "fill": "$text-2",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "normal",
+                  "content": "Копия — один файл со всеми кошельками, операциями и настройками. Хранятся 5 последних.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "EZ4XT",
+          "x": 7950,
+          "y": 2100,
+          "name": "Settings v3 — строка Pro (бесплатная)",
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "QasEQ",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VwGDW",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                },
+                {
+                  "type": "frame",
+                  "id": "M8Cwn",
+                  "name": "Status Icons",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "z2Z8p",
+                      "name": "signal Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "signal",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "ZFLII",
+                      "name": "wifi Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "wifi",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "T8M8SL",
+                      "name": "battery-full Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "battery-full",
+                      "fill": "#000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vC9gr",
+              "name": "Nav Header",
+              "width": "fill_container",
+              "height": 52,
+              "padding": [
+                0,
+                20
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SyYop",
+                  "name": "Nav Title",
+                  "fill": "$ink",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                  "content": "Настройки"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ePqxK",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "C45VAc",
+                  "name": "Pro Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dU73w",
+                      "name": "Pro Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "gap": 14,
+                      "padding": 16,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "swI7h",
+                          "name": "Pro Tile",
+                          "width": 44,
+                          "height": 44,
+                          "fill": "$accent-tint",
+                          "cornerRadius": 14,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "OMqN3",
+                              "name": "Pro Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "wallet-cards",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EWs46",
+                          "name": "Pro Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "j8hM3",
+                              "name": "Pro Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "600",
+                              "content": "Kanga Pro"
+                            },
+                            {
+                              "type": "text",
+                              "id": "w9DbRM",
+                              "name": "Pro Sub",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Больше кошельков и вся история"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "y8Y6a",
+                          "name": "Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$text-2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "adqtc",
+                  "name": "Оформление Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KWPEv",
+                      "name": "Оформление Title",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "content": "Оформление"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MCIQ4",
+                      "name": "Accent Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "OMHOf",
+                          "name": "Accent Row",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "fVgTe",
+                              "name": "Accent Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "palette",
+                              "fill": "$text-2"
+                            },
+                            {
+                              "type": "text",
+                              "id": "RGH29",
+                              "name": "Accent Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "Акцентный цвет"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "d1mm40",
+                              "name": "Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZvAaU",
+                              "name": "Accent Hint",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "5 цветов — в Pro"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gkFil",
+                          "name": "Swatches",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xT8pA",
+                              "name": "Swatch 0",
+                              "width": 36,
+                              "height": 36,
+                              "stroke": "$ink",
+                              "strokeWidth": 2,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "ge2Ny",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#A84620"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rUX4K",
+                              "name": "Swatch 1",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "jFfKB",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#534AB7"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aUtFL",
+                              "name": "Swatch 2",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "ADYRK",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#8B5531"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "AmltB",
+                              "name": "Swatch 3",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "RxZXR",
+                                  "name": "Swatch Fill",
+                                  "opacity": 0.35,
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#2F7A4F"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "S9eub9",
+                                  "x": 12,
+                                  "y": 12,
+                                  "name": "Swatch Lock",
+                                  "layoutPosition": "absolute",
+                                  "width": 12,
+                                  "height": 12,
+                                  "library": "lucide",
+                                  "icon": "lock",
+                                  "fill": "$ink"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w9a8O",
+                              "name": "Swatch 4",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "DOfVe",
+                                  "name": "Swatch Fill",
+                                  "opacity": 0.35,
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#2C6DB5"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "qh0rF",
+                                  "x": 12,
+                                  "y": 12,
+                                  "name": "Swatch Lock",
+                                  "layoutPosition": "absolute",
+                                  "width": 12,
+                                  "height": 12,
+                                  "library": "lucide",
+                                  "icon": "lock",
+                                  "fill": "$ink"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "KypjJ",
+                              "name": "Swatch 5",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "ugLoR",
+                                  "name": "Swatch Fill",
+                                  "opacity": 0.35,
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#B03A6A"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "yCOYn",
+                                  "x": 12,
+                                  "y": 12,
+                                  "name": "Swatch Lock",
+                                  "layoutPosition": "absolute",
+                                  "width": 12,
+                                  "height": 12,
+                                  "library": "lucide",
+                                  "icon": "lock",
+                                  "fill": "$ink"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k61dyV",
+                              "name": "Swatch 6",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "wnDYR",
+                                  "name": "Swatch Fill",
+                                  "opacity": 0.35,
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#3D3B38"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "ebuTZ",
+                                  "x": 12,
+                                  "y": 12,
+                                  "name": "Swatch Lock",
+                                  "layoutPosition": "absolute",
+                                  "width": 12,
+                                  "height": 12,
+                                  "library": "lucide",
+                                  "icon": "lock",
+                                  "fill": "$ink"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "q7CVn",
+                              "name": "Swatch 7",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "h9LAQ9",
+                                  "name": "Swatch Fill",
+                                  "opacity": 0.35,
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#B8862B"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "Qxg42",
+                                  "x": 12,
+                                  "y": 12,
+                                  "name": "Swatch Lock",
+                                  "layoutPosition": "absolute",
+                                  "width": 12,
+                                  "height": 12,
+                                  "library": "lucide",
+                                  "icon": "lock",
+                                  "fill": "$ink"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LBBiz",
+                  "name": "Валюты Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "J2gqKP",
+                      "name": "Валюты Title",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "content": "Валюты"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j7Sihd",
+                      "name": "Валюты Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "padding": [
+                        4,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BGIea",
+                          "name": "Основная валюта Row",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 14,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "byofD",
+                              "name": "Основная валюта Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "banknote",
+                              "fill": "$text-2"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bKpPI",
+                              "name": "Основная валюта Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal",
+                              "content": "Основная валюта"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "C1AXkn",
+                              "name": "Основная валюта Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "v7vKa",
+                              "name": "Основная валюта Value",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "RSD"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "HK7RG",
+                              "name": "Основная валюта Chevron Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "chevron-right",
+                              "fill": "#B3B0A9"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "trk1t",
+                          "name": "Мои валюты Row",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 14,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "vQize",
+                              "name": "Мои валюты Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "list-checks",
+                              "fill": "$text-2"
+                            },
+                            {
+                              "type": "text",
+                              "id": "EQyso",
+                              "name": "Мои валюты Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal",
+                              "content": "Мои валюты"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "OLL5W",
+                              "name": "Мои валюты Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "JyKxp",
+                              "name": "Мои валюты Value",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "RSD"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "fwIcH",
+                              "name": "Мои валюты Chevron Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "chevron-right",
+                              "fill": "#B3B0A9"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T0FGlc",
+          "x": 8420,
+          "y": 2100,
+          "name": "Settings v3 — строка Pro (ранний)",
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "WqF2Y",
+              "name": "Status Bar",
+              "width": "fill_container",
+              "height": 62,
+              "padding": [
+                0,
+                28
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "HMsG3",
+                  "name": "Time",
+                  "fill": "#000000",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "9:41"
+                },
+                {
+                  "type": "frame",
+                  "id": "qX0YF",
+                  "name": "Status Icons",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ZpLXe",
+                      "name": "signal Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "signal",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "IBjRv",
+                      "name": "wifi Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "wifi",
+                      "fill": "#000000"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "wsCGK",
+                      "name": "battery-full Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "battery-full",
+                      "fill": "#000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VCVts",
+              "name": "Nav Header",
+              "width": "fill_container",
+              "height": 52,
+              "padding": [
+                0,
+                20
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ZwZMH",
+                  "name": "Nav Title",
+                  "fill": "$ink",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                  "content": "Настройки"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tpfZ3",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "padding": [
+                8,
+                20,
+                32,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "U9k9X",
+                  "name": "Pro Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mx1o9",
+                      "name": "My Pro Card",
+                      "width": "fill_container",
+                      "fill": "$ink",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 18,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VMpQo",
+                          "name": "My Pro Top",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "KvkkU",
+                              "name": "My Pro Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 3,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ucDnJ",
+                                  "name": "My Pro Title",
+                                  "fill": "#FFFFFF",
+                                  "fontFamily": "$font",
+                                  "fontSize": 20,
+                                  "fontWeight": "700",
+                                  "content": "Kanga Pro"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "A4pQO",
+                                  "name": "My Pro Sub",
+                                  "fill": "#B9B6AF",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "content": "Навсегда"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Ic4B9",
+                          "name": "My Pro Perks",
+                          "width": "fill_container",
+                          "fill": "#E8E6E1",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.45,
+                          "content": "Кошельки без лимита · статистика за год · автокопия · цвета оформления",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P8UUrm",
+                  "name": "Оформление Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "I7Jh4",
+                      "name": "Оформление Title",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "content": "Оформление"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bjn4X",
+                      "name": "Accent Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "P4vyx",
+                          "name": "Accent Row",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "EIovd",
+                              "name": "Accent Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "palette",
+                              "fill": "$text-2"
+                            },
+                            {
+                              "type": "text",
+                              "id": "uldc0",
+                              "name": "Accent Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "Акцентный цвет"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "d6qHhU",
+                          "name": "Swatches",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "PZxpo",
+                              "name": "Swatch 0",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "ekjp8",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#A84620"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gfEeL",
+                              "name": "Swatch 1",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "nTD6X",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#534AB7"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Aq5oN",
+                              "name": "Swatch 2",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "quZgZ",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#8B5531"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Jx1aC",
+                              "name": "Swatch 3",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "rN03E",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#2F7A4F"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "e2oo3",
+                              "name": "Swatch 4",
+                              "width": 36,
+                              "height": 36,
+                              "stroke": "$ink",
+                              "strokeWidth": 2,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "VKDIi",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#2C6DB5"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LDXNa",
+                              "name": "Swatch 5",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "w9oyl",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#B03A6A"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nu1uw",
+                              "name": "Swatch 6",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "qOOFV",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#3D3B38"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zoa8z",
+                              "name": "Swatch 7",
+                              "width": 36,
+                              "height": 36,
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "MQxUN",
+                                  "name": "Swatch Fill",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "#B8862B"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UQEHA",
+                  "name": "Валюты Group",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DI9cH",
+                      "name": "Валюты Title",
+                      "fill": "$text-2",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "content": "Валюты"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j1SUW",
+                      "name": "Валюты Card",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "padding": [
+                        4,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eN0oT",
+                          "name": "Основная валюта Row",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 14,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "hAIQZ",
+                              "name": "Основная валюта Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "banknote",
+                              "fill": "$text-2"
+                            },
+                            {
+                              "type": "text",
+                              "id": "A1Y5xG",
+                              "name": "Основная валюта Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal",
+                              "content": "Основная валюта"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "g5936",
+                              "name": "Основная валюта Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "PkJa6",
+                              "name": "Основная валюта Value",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "RSD"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "S5ybN",
+                              "name": "Основная валюта Chevron Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "chevron-right",
+                              "fill": "#B3B0A9"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Qlel9",
+                          "name": "Мои валюты Row",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 14,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "hHfzU",
+                              "name": "Мои валюты Icon",
+                              "width": 22,
+                              "height": 22,
+                              "library": "lucide",
+                              "icon": "list-checks",
+                              "fill": "$text-2"
+                            },
+                            {
+                              "type": "text",
+                              "id": "b5PCU",
+                              "name": "Мои валюты Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font",
+                              "fontSize": 16,
+                              "fontWeight": "normal",
+                              "content": "Мои валюты"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "hO5Ff",
+                              "name": "Мои валюты Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "S5swXz",
+                              "name": "Мои валюты Value",
+                              "fill": "$text-2",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "content": "RSD"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "ZbuMu",
+                              "name": "Мои валюты Chevron Icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "lucide",
+                              "icon": "chevron-right",
+                              "fill": "#B3B0A9"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

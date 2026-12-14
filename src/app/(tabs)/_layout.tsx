@@ -4,6 +4,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
+import { useNewWallet } from '@/entities/pro/useNewWallet';
 import { useSettings } from '@/entities/settings/store';
 import { useTheme } from '@/shared/theme';
 import { TabBar, type TabConfig } from '@/shared/ui/TabBar';
@@ -14,6 +15,7 @@ let startTabApplied = false;
 export default function TabsLayout() {
   const { t } = useTranslation();
   const theme = useTheme();
+  const newWallet = useNewWallet();
 
   useEffect(() => {
     if (startTabApplied) return;
@@ -33,7 +35,8 @@ export default function TabsLayout() {
       icon: 'wallet-outline',
       activeIcon: 'wallet',
       // «Перевод» lives on the total card, so «+» here adds a wallet, like «+» on every tab.
-      action: { icon: 'plus', label: t('wallet.add'), onPress: () => router.push('/wallet/new') },
+      // Past the free limit «+» opens the Pro screen, like «Новый кошелёк» on the tab.
+      action: { icon: 'plus', label: t('wallet.add'), onPress: newWallet.open },
     },
     recurring: {
       label: t('tabs.recurring'),

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable } from 'react-native';
 
 import { makeStyles, useTheme } from '@/shared/theme';
@@ -9,10 +10,12 @@ interface AddRowProps {
   /** «Новый кошелёк», «Новый долг». */
   label: string;
   onPress: () => void;
+  /** After the label, e.g. the Pro mark when the free limit is reached. */
+  trailing?: ReactNode;
 }
 
 /** Dashed card at the end of a list that creates a new item. */
-export function AddRow({ label, onPress }: AddRowProps) {
+export function AddRow({ label, onPress, trailing }: AddRowProps) {
   const theme = useTheme();
   const styles = useStyles();
   return (
@@ -26,6 +29,7 @@ export function AddRow({ label, onPress }: AddRowProps) {
       <AppText variant="body" tone="secondary" weight="medium">
         {label}
       </AppText>
+      {trailing}
     </Pressable>
   );
 }

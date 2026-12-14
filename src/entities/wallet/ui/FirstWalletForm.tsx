@@ -33,7 +33,7 @@ interface FirstWalletFormProps {
 }
 
 /**
- * «Давай добавим первый кошелёк»: shown instead of the expense form while there are no wallets
+ * «Добавьте первый кошелёк»: shown instead of the expense form while there are no wallets
  * («First Wallet v3» in kanga-redesign.pen). Everything is prefilled, so «Дальше» works at once;
  * the balance is optional and 0 by default. Color and quick pick take their defaults.
  */

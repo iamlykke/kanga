@@ -12,6 +12,9 @@ import {
 } from '@/entities/settings/model';
 import { i18n, type LanguageChoice } from '@/shared/i18n';
 import { BackupSection } from '@/entities/backup/ui/BackupSection';
+import { isAccentOpen } from '@/entities/pro/model';
+import { usePro } from '@/entities/pro/usePro';
+import { ProSettingsCard } from '@/entities/pro/ui/ProSettingsCard';
 import { useSettings } from '@/entities/settings/store';
 import {
   getNotificationPermission,
@@ -61,6 +64,8 @@ export default function SettingsScreen() {
 
   return (
     <Screen edges={['bottom']}>
+      <ProSettingsCard />
+
       <SettingsGroup title={t('settings.groupCurrencies')}>
         <SettingsRow
           icon="cash-multiple"
@@ -216,36 +221,58 @@ function CountDecreasesRow() {
   );
 }
 
-/** «Акцентный цвет»: one swatch per accent; the whole app recolours as soon as one is tapped. */
+/**
+ * «Акцентный цвет»: one swatch per accent; the whole app recolours as soon as one is tapped. Pro
+ * colours are faded with a lock for free users, and a tap on one opens the Pro screen.
+ */
 function AccentRow() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
+  const pro = usePro();
   const accent = useSettings((s) => s.accent);
   const setAccent = useSettings((s) => s.setAccent);
 
   return (
-    <View style={styles.accentRow}>
-      <Icon name="palette-outline" size={22} color={theme.colors.textSecondary} />
-      <AppText variant="bodyLarge" style={styles.accentLabel} numberOfLines={1}>
-        {t('settings.accent')}
-      </AppText>
+    <View style={styles.accentBlock}>
+      <View style={styles.accentRow}>
+        <Icon name="palette-outline" size={22} color={theme.colors.textSecondary} />
+        <AppText variant="bodyLarge" style={styles.accentLabel} numberOfLines={1}>
+          {t('settings.accent')}
+        </AppText>
+        {!pro && (
+          <AppText variant="footnote" tone="secondary">
+            {t('pro.accentsHint')}
+          </AppText>
+        )}
+      </View>
       <View style={styles.swatches} accessibilityRole="radiogroup">
         {ACCENTS.map((option: Accent) => {
+          const open = isAccentOpen(option, pro);
           const selected = option === accent;
+          const name = t(`settings.accents.${option}`);
           return (
             <Pressable
               key={option}
-              onPress={() => setAccent(option)}
+              onPress={() => (open ? setAccent(option) : router.push('/pro'))}
               accessibilityRole="radio"
               accessibilityState={{ checked: selected }}
-              accessibilityLabel={t(`settings.accents.${option}`)}
-              hitSlop={6}
+              accessibilityLabel={open ? name : `${name}, ${t('pro.locked')}`}
+              hitSlop={4}
               style={[styles.swatchRing, selected && { borderColor: theme.colors.textPrimary }]}
             >
               <View
-                style={[styles.swatch, { backgroundColor: buildTheme(option).colors.accent }]}
+                style={[
+                  styles.swatch,
+                  { backgroundColor: buildTheme(option).colors.accent },
+                  !open && styles.swatchLocked,
+                ]}
               />
+              {!open && (
+                <View style={styles.lock}>
+                  <Icon name="lock-outline" size={13} color={theme.colors.textPrimary} />
+                </View>
+              )}
             </Pressable>
           );
         })}
@@ -264,15 +291,16 @@ const useStyles = makeStyles((t) => ({
     paddingVertical: t.spacing.md,
   },
   switchText: { flex: 1, gap: 2 },
+  accentBlock: { paddingHorizontal: t.spacing.lg, paddingBottom: t.spacing.lg },
   accentRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: t.spacing.md,
     minHeight: 56,
-    paddingHorizontal: t.spacing.lg,
   },
   accentLabel: { flex: 1 },
-  swatches: { flexDirection: 'row', gap: t.spacing.sm },
+  // Eight swatches spread over the card's width; on a 360 dp phone they just fit, edge to edge.
+  swatches: { flexDirection: 'row', justifyContent: 'space-between' },
   // A 2 px ring with a 2 px gap marks the chosen accent, like the colour picker in forms.
   swatchRing: {
     width: 36,
@@ -284,6 +312,8 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   swatch: { width: 28, height: 28, borderRadius: 14 },
+  swatchLocked: { opacity: 0.35 },
+  lock: { position: 'absolute' },
   inline: { paddingBottom: t.spacing.lg },
   segmented: { paddingHorizontal: t.spacing.lg },
 }));

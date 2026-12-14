@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Switch, View } from 'react-native';
 
+import { usePro } from '@/entities/pro/usePro';
+import { ProPill } from '@/entities/pro/ui/ProPill';
 import { useSettings } from '@/entities/settings/store';
 import { db } from '@/shared/db/client';
 import { formatDayMonth } from '@/shared/i18n';
@@ -35,6 +37,7 @@ export function BackupSection() {
   const last = useSettings((s) => s.lastBackupAt);
   const error = useSettings((s) => s.backupError);
   const setBackup = useSettings((s) => s.setBackup);
+  const pro = usePro();
   const [pending, setPending] = useState<Backup | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -62,15 +65,17 @@ export function BackupSection() {
           title: lastDate ? t('backup.last', { when: when(lastDate) }) : t('backup.never'),
           hint: !canUseFolder
             ? t('backup.footnote')
-            : !dir
-              ? t('backup.noFolder')
-              : !auto
-                ? t('backup.nextOff')
-                : t('backup.next', {
-                    date: formatDayMonth(
-                      lastDate ? addDays(lastDate as never, BACKUP_EVERY_DAYS) : todayDate,
-                    ),
-                  }),
+            : !pro
+              ? t('backup.nextOff')
+              : !dir
+                ? t('backup.noFolder')
+                : !auto
+                  ? t('backup.nextOff')
+                  : t('backup.next', {
+                      date: formatDayMonth(
+                        lastDate ? addDays(lastDate as never, BACKUP_EVERY_DAYS) : todayDate,
+                      ),
+                    }),
         };
 
   const run = async (job: () => Promise<unknown>) => {
@@ -155,10 +160,12 @@ export function BackupSection() {
         {canUseFolder && (
           <>
             <Pressable
-              onPress={() => setBackup({ autoBackup: !auto })}
-              accessibilityRole="switch"
-              accessibilityState={{ checked: auto }}
-              style={styles.row}
+              // Without Pro the row explains itself on the Pro screen instead of switching.
+              onPress={() => (pro ? setBackup({ autoBackup: !auto }) : router.push('/pro'))}
+              accessibilityRole={pro ? 'switch' : 'button'}
+              accessibilityState={pro ? { checked: auto } : undefined}
+              accessibilityLabel={pro ? undefined : `${t('backup.auto')}, ${t('pro.locked')}`}
+              style={({ pressed }) => [styles.row, !pro && pressed && styles.pressed]}
             >
               <Icon name="calendar-sync-outline" size={22} color={theme.colors.textSecondary} />
               <View style={styles.text}>
@@ -167,13 +174,17 @@ export function BackupSection() {
                   {t('backup.autoHint')}
                 </AppText>
               </View>
-              <Switch
-                value={auto}
-                onValueChange={(v) => setBackup({ autoBackup: v })}
-                trackColor={{ false: theme.colors.borderStrong, true: theme.colors.accent }}
-                thumbColor={theme.colors.surface}
-                importantForAccessibility="no"
-              />
+              {pro ? (
+                <Switch
+                  value={auto}
+                  onValueChange={(v) => setBackup({ autoBackup: v })}
+                  trackColor={{ false: theme.colors.borderStrong, true: theme.colors.accent }}
+                  thumbColor={theme.colors.surface}
+                  importantForAccessibility="no"
+                />
+              ) : (
+                <ProPill />
+              )}
             </Pressable>
             <Pressable
               onPress={chooseFolder}

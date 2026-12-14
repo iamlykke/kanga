@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { useRates } from '@/entities/rates/store';
+import { useNewWallet } from '@/entities/pro/useNewWallet';
+import { ProPill } from '@/entities/pro/ui/ProPill';
 import { useSettings } from '@/entities/settings/store';
 import { balancesByWallet, totalMoney } from '@/entities/wallet/balance';
 import { walletTotalsBeforeQuery } from '@/entities/wallet/queries';
@@ -47,7 +49,8 @@ export default function WalletsScreen() {
     if (href) router.push(href);
   };
   const openWallet = useCallback((id: string) => router.push(`/wallet/${id}`), []);
-  const addWallet = () => router.push('/wallet/new');
+  const newWallet = useNewWallet();
+  const addWallet = newWallet.open;
   const openTransfer = () => router.push('/transfer/new');
   const topUp = (id: string) => router.push(`/wallet/amount/${id}?kind=topup`);
   // One wallet goes straight to the amount; with several, a sheet asks which one.
@@ -106,7 +109,11 @@ export default function WalletsScreen() {
                 onReconcile={reconcile}
               />
             ))}
-            <AddRow label={t('wallet.add')} onPress={addWallet} />
+            <AddRow
+              label={t('wallet.add')}
+              onPress={addWallet}
+              trailing={newWallet.locked ? <ProPill /> : undefined}
+            />
           </View>
           <BottomSheet
             visible={pickOpen}

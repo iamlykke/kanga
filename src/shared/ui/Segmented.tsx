@@ -1,17 +1,26 @@
 import { Pressable, View } from 'react-native';
 
-import { makeStyles } from '@/shared/theme';
+import { makeStyles, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
+import { Icon } from './Icon';
 
 interface SegmentedProps<T extends string> {
-  options: readonly { value: T; label: string }[];
+  /** `locked`: drawn with a lock and read out with `lockedHint`; the screen decides what a tap does. */
+  options: readonly { value: T; label: string; locked?: boolean }[];
+  lockedHint?: string;
   value: T;
   onChange: (value: T) => void;
 }
 
 /** Two or three mutually exclusive options: «Неделя / Месяц / Год», «Мои долги / Мне должны». */
-export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
+export function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+  lockedHint,
+}: SegmentedProps<T>) {
+  const theme = useTheme();
   const styles = useStyles();
   return (
     <View style={styles.track} accessibilityRole="radiogroup">
@@ -23,6 +32,9 @@ export function Segmented<T extends string>({ options, value, onChange }: Segmen
             onPress={() => onChange(option.value)}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
+            accessibilityLabel={
+              option.locked && lockedHint ? `${option.label}, ${lockedHint}` : undefined
+            }
             style={[styles.segment, selected && styles.selected]}
           >
             <AppText
@@ -32,6 +44,9 @@ export function Segmented<T extends string>({ options, value, onChange }: Segmen
             >
               {option.label}
             </AppText>
+            {option.locked && (
+              <Icon name="lock-outline" size={14} color={theme.colors.textSecondary} />
+            )}
           </Pressable>
         );
       })}
@@ -51,6 +66,8 @@ const useStyles = makeStyles((t) => ({
     flex: 1,
     minHeight: t.hitTarget,
     borderRadius: t.radius.pill,
+    flexDirection: 'row',
+    gap: t.spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
   },

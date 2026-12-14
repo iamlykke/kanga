@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 
 import { syncRecurring } from '@/entities/recurring/schedule';
 import { DEVICE_ONLY_SETTINGS, settingsSchema } from '@/entities/settings/model';
+import { isProNow } from '@/entities/pro/usePro';
 import { useSettings } from '@/entities/settings/store';
 import type { Db } from '@/shared/db/client';
 
@@ -66,7 +67,10 @@ export async function backupToFolder(db: Db, now: Date = new Date()): Promise<bo
 /** On start and return to the app: a copy once a week, if a folder is set and there is data. */
 export async function autoBackupIfDue(db: Db, now: Date = new Date()): Promise<void> {
   const { backupDirUri, autoBackup, lastBackupAt } = useSettings.getState();
-  if (!canUseFolder || !backupDirUri || !autoBackup || !isDue(lastBackupAt, now)) return;
+  // «Автокопия» is a Pro feature; manual copies stay free.
+  if (!isProNow() || !canUseFolder || !backupDirUri || !autoBackup || !isDue(lastBackupAt, now)) {
+    return;
+  }
   if (readAllTables(db).wallets.length === 0) return; // nothing worth copying yet
   await backupToFolder(db, now);
 }
@@ -109,6 +113,8 @@ export async function restoreBackup(db: Db, backup: Backup): Promise<void> {
   if (merged.success) {
     const next: Record<string, unknown> = { ...merged.data };
     for (const key of DEVICE_ONLY_SETTINGS) delete next[key];
+    // Pro given to this phone or to the backup's phone stays: a restore never takes it away.
+    next.earlyPro = current.earlyPro || merged.data.earlyPro;
     useSettings.setState(next);
   }
   await syncRecurring(db);
