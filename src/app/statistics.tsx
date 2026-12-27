@@ -122,7 +122,7 @@ export default function StatisticsScreen() {
   const empty = wallets.length === 0 && ops.length === 0 && before.length === 0;
 
   return (
-    <Screen gap={24}>
+    <Screen edges={['top', 'bottom']} gap={24}>
       <View style={styles.header}>
         <Pressable
           onPress={() => router.back()}
