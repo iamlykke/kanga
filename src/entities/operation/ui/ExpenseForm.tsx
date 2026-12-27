@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Platform, Pressable, View } from 'react-native';
+import { Keyboard, Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,6 +10,7 @@ import { CategoryGrid } from '@/entities/category/ui/CategoryGrid';
 import { WalletChips } from '@/entities/wallet/ui/WalletChips';
 import type { Category, Wallet } from '@/shared/db/schema';
 import { errorText } from '@/shared/i18n';
+import { isCompactHeight } from '@/shared/lib/amountSize';
 import type { Rates } from '@/shared/lib/convert';
 import type { CurrencyCode } from '@/shared/lib/currency';
 import { applyKey, type KeypadKey } from '@/shared/lib/keypad';
@@ -74,11 +75,11 @@ export function ExpenseForm({
   const theme = useTheme();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
+  const compact = isCompactHeight(useWindowDimensions().height);
 
   const fallbackCategoryId = categories.find((c) => c.isFallback)?.id;
   const schema = useMemo(
-    () =>
-      expenseFormSchema((id) => wallets.find((w) => w.id === id)?.currency, fallbackCategoryId),
+    () => expenseFormSchema((id) => wallets.find((w) => w.id === id)?.currency, fallbackCategoryId),
     [wallets, fallbackCategoryId],
   );
   const { control, handleSubmit, formState, setValue } = useForm<ExpenseFormValues>({
@@ -149,6 +150,7 @@ export function ExpenseForm({
           // already starts below it.
           contentContainerStyle={[
             styles.form,
+            compact && styles.formCompact,
             Platform.OS === 'android' && { paddingTop: insets.top + 12 },
           ]}
           keyboardShouldPersistTaps="handled"
@@ -179,7 +181,7 @@ export function ExpenseForm({
             />
           </View>
 
-          <View style={styles.amount}>
+          <View style={[styles.amount, compact && styles.amountCompact]}>
             <Controller
               control={control}
               name="amount"
@@ -328,6 +330,8 @@ const useStyles = makeStyles((t) => ({
     paddingHorizontal: t.spacing.lg + t.spacing.xs,
     paddingBottom: t.spacing.xl,
   },
+  // On a 360×640 phone the categories must show above the keypad without scrolling.
+  formCompact: { gap: 12 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   close: {
     width: 40,
@@ -339,6 +343,7 @@ const useStyles = makeStyles((t) => ({
   },
   closePressed: { backgroundColor: t.colors.surfacePressed },
   amount: { alignItems: 'center', gap: 10, paddingVertical: t.spacing.sm },
+  amountCompact: { gap: 4, paddingVertical: 0 },
   // The keypad and the save button stay put under the scrolling fields.
   panel: {
     gap: t.spacing.sm,

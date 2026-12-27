@@ -303,7 +303,7 @@ export const en: LocaleResources = {
   backup: {
     group: 'Backup',
     last: 'Last backup: {{when}}',
-    never: 'No backups yet',
+    never: 'No automatic backups yet',
     next: 'Next — {{date}}',
     nextOff: 'Automatic backup is off',
     noFolder: 'Choose a folder for automatic backups',

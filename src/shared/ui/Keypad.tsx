@@ -1,8 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
+import { isCompactHeight } from '@/shared/lib/amountSize';
 import type { KeypadKey } from '@/shared/lib/keypad';
 import { formatDecimalInput } from '@/shared/lib/money';
 import { makeStyles, PRESSED_LIFT, useTheme } from '@/shared/theme';
@@ -33,6 +34,7 @@ export const Keypad = memo(function Keypad({ onKey, onClear, allowDecimal }: Key
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles();
+  const keyHeight = { height: isCompactHeight(useWindowDimensions().height) ? 40 : 46 };
   // «,» or «.» as the language writes it.
   const decimalMark = formatDecimalInput(1.5).charAt(1);
 
@@ -46,7 +48,8 @@ export const Keypad = memo(function Keypad({ onKey, onClear, allowDecimal }: Key
       {ROWS.map((row, i) => (
         <View key={i} style={styles.row}>
           {row.map((key) => {
-            if (key === 'decimal' && !allowDecimal) return <View key={key} style={styles.key} />;
+            if (key === 'decimal' && !allowDecimal)
+              return <View key={key} style={[styles.key, keyHeight]} />;
             const label =
               key === 'back' ? t('keypad.delete') : key === 'decimal' ? decimalMark : key;
             return (
@@ -63,7 +66,12 @@ export const Keypad = memo(function Keypad({ onKey, onClear, allowDecimal }: Key
                 }
                 accessibilityRole="keyboardkey"
                 accessibilityLabel={label}
-                style={({ pressed }) => [styles.key, styles.face, pressed && styles.pressed]}
+                style={({ pressed }) => [
+                  styles.key,
+                  keyHeight,
+                  styles.face,
+                  pressed && styles.pressed,
+                ]}
               >
                 {key === 'back' ? (
                   <Icon name="backspace-outline" size={24} color={theme.colors.textPrimary} />
@@ -84,7 +92,7 @@ export const Keypad = memo(function Keypad({ onKey, onClear, allowDecimal }: Key
 const useStyles = makeStyles((t) => ({
   pad: { gap: t.spacing.sm },
   row: { flexDirection: 'row', gap: t.spacing.sm },
-  key: { flex: 1, height: 46 },
+  key: { flex: 1 },
   face: {
     borderRadius: t.radius.sm,
     backgroundColor: t.colors.surface,
