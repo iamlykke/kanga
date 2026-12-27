@@ -3,7 +3,7 @@ import { beforeEach, expect, it, jest } from '@jest/globals';
 import { useSettings } from '@/entities/settings/store';
 import type { Db } from '@/shared/db/client';
 
-import { shareBackup } from './service';
+import { backupToFolder, shareBackup } from './service';
 
 jest.mock('expo-file-system', () => ({
   Paths: { cache: '/cache' },
@@ -14,12 +14,21 @@ jest.mock('expo-file-system', () => ({
     write() {}
   },
 }));
+const mockFolder: string[] = [];
 jest.mock('expo-file-system/legacy', () => ({
   StorageAccessFramework: {
-    readDirectoryAsync: async () => [],
-    createFileAsync: async () => 'content://folder/kanga.json',
+    readDirectoryAsync: async () => [...mockFolder],
+    // Like Android: a taken name gets «(1)» instead of replacing the file.
+    createFileAsync: async (dir: string, name: string) => {
+      const uri = `${dir}/${name}`;
+      const free = mockFolder.includes(uri) ? uri.replace('.json', ' (1).json') : uri;
+      mockFolder.push(free);
+      return free;
+    },
     writeAsStringAsync: async () => {},
-    deleteAsync: async () => {},
+    deleteAsync: async (uri: string) => {
+      mockFolder.splice(mockFolder.indexOf(uri), 1);
+    },
   },
 }));
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -45,6 +54,7 @@ const db = {} as Db;
 const now = new Date('2026-12-27T12:00:00.000Z');
 
 beforeEach(() => {
+  mockFolder.length = 0;
   useSettings.setState({ backupDirUri: null, lastBackupAt: null });
 });
 
@@ -57,4 +67,10 @@ it('with a folder, the copy written there counts as the last one', async () => {
   useSettings.setState({ backupDirUri: 'content://folder' });
   await shareBackup(db, now);
   expect(useSettings.getState().lastBackupAt).toBe(now.toISOString());
+});
+
+it('two copies started together leave one file', async () => {
+  useSettings.setState({ backupDirUri: 'content://folder' });
+  await Promise.all([backupToFolder(db, now), backupToFolder(db, now)]);
+  expect(mockFolder).toHaveLength(1);
 });

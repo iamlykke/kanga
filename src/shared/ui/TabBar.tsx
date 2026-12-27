@@ -1,5 +1,5 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { makeStyles, useTheme } from '@/shared/theme';
@@ -33,9 +33,12 @@ export function TabBar({ state, descriptors, emitter, navigateToTab, tabs }: Tab
   const activeRoute = state.routes[state.index];
   const action = activeRoute ? tabs[activeRoute.name]?.action : undefined;
 
+  // 20 under the bar as in the mockup. The iOS home indicator area counts as part of it; Android's
+  // inset doesn't: with three-button navigation the system draws over everything inside it.
+  const belowBar = Platform.OS === 'android' ? insets.bottom + 8 : insets.bottom - 14;
+
   return (
-    // 20 under the bar as in the mockup, counting the home indicator area as part of it.
-    <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom - 14, 20) }]}>
+    <View style={[styles.wrap, { paddingBottom: Math.max(belowBar, 20) }]}>
       <View style={styles.bar} role="tablist">
         {state.routes.map((route, index) => {
           const tab = tabs[route.name];

@@ -36,12 +36,21 @@ function collect(db: Db, now: Date): Backup {
   return buildBackup(readAllTables(db), settingsSnapshot(), now);
 }
 
+let lastWrite: Promise<unknown> = Promise.resolve();
+
 /**
  * Writes today's copy into the chosen folder and trims it to the newest five. A same-day copy is
- * replaced (SAF would otherwise add «(1)» to the name). Any failure marks the folder as
- * unavailable instead of throwing: this runs unattended on app start.
+ * replaced (SAF would otherwise add «(1)» to the name), so writes go one at a time: returning
+ * from the folder picker starts the automatic copy together with the first one.
  */
-export async function backupToFolder(db: Db, now: Date = new Date()): Promise<boolean> {
+export function backupToFolder(db: Db, now: Date = new Date()): Promise<boolean> {
+  const write = lastWrite.then(() => writeToFolder(db, now));
+  lastWrite = write;
+  return write;
+}
+
+/** Any failure marks the folder as unavailable instead of throwing: this runs unattended. */
+async function writeToFolder(db: Db, now: Date): Promise<boolean> {
   const dir = useSettings.getState().backupDirUri;
   if (!canUseFolder || !dir) return false;
   try {
