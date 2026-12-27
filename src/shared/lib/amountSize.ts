@@ -4,8 +4,8 @@ const HERO_FONT_SIZE_COMPACT = 48;
 /** Screens lower than this (360×640 phones) get tighter forms, so the categories stay in sight. */
 const COMPACT_HEIGHT = 700;
 
-/** Room for a digit in em, letter spacing included; rounded up, separators are narrower. */
-const DIGIT_EM = 0.62;
+/** Room for a character in em, letter spacing included, with a margin over Onest Bold's digits. */
+const DIGIT_EM = 0.66;
 /** Space at the screen edges, and the caret with the currency code after the number. */
 const EDGES = 40;
 const CURRENCY = 60;
