@@ -5,6 +5,8 @@ import { asCurrencyCode } from '@/shared/lib/currency';
 import { currencyCodeSchema } from '@/shared/lib/zod';
 
 export const RATES_ENDPOINT = 'https://open.er-api.com/v6/latest/EUR';
+/** The Bank of Russia's daily rates: roubles per unit, about 55 currencies. */
+export const CBR_ENDPOINT = 'https://www.cbr.ru/scripts/XML_daily.asp';
 export const RATES_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 /** The part of the open.er-api.com response we rely on (contracts/exchange-rates-api.md). */
@@ -29,6 +31,29 @@ export function parseRatesResponse(body: unknown, now: Date): RatesCache | null 
   return {
     base: asCurrencyCode('EUR'),
     rates: parsed.data.rates,
+    fetchedAt: now.toISOString(),
+  };
+}
+
+/**
+ * Turns the Bank of Russia's XML into the same shape, per euro. The body is windows-1251, read as
+ * UTF-8: only the Russian names suffer, and they aren't used. Null for anything unexpected.
+ */
+export function parseCbrResponse(xml: string, now: Date): RatesCache | null {
+  const roubles: Record<string, number> = { RUB: 1 };
+  for (const [, valute = ''] of xml.matchAll(/<Valute\b[^>]*>(.*?)<\/Valute>/gs)) {
+    const code = /<CharCode>([A-Z]{3})<\/CharCode>/.exec(valute)?.[1];
+    const number = (tag: string) =>
+      Number(new RegExp(`<${tag}>([\\d,.]+)</${tag}>`).exec(valute)?.[1]?.replace(',', '.'));
+    // The price is for `Nominal` units, e.g. 100 dinars.
+    const perUnit = number('Value') / number('Nominal');
+    if (code && Number.isFinite(perUnit) && perUnit > 0) roubles[code] = perUnit;
+  }
+  const euro = roubles.EUR;
+  if (euro === undefined) return null;
+  return {
+    base: asCurrencyCode('EUR'),
+    rates: Object.fromEntries(Object.entries(roubles).map(([c, rub]) => [c, euro / rub])),
     fetchedAt: now.toISOString(),
   };
 }

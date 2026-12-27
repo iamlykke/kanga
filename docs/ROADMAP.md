@@ -100,3 +100,9 @@
    обновляются в том же коммите, что и фича.
 6. **Сборка**: `npx eas-cli@latest build -p android --profile preview` для APK,
    `--profile production` для Google Play.
+7. **Два магазина, один код**: магазин задаёт `EXPO_PUBLIC_STORE` (`play` по умолчанию или
+   `rustore`), см. `app.config.ts`. В RuStore — всё открыто и статистика AppMetrica, в Google Play — Pro и
+   без обоих SDK. Реклама в RuStore выключена, пока нет настоящих блоков: вписать их в `AdBanner.tsx`,
+   вернуть [раздел политики](privacy-policy-rustore-ads.md) и задать `EXPO_PUBLIC_ADS=on` в `eas.json`. RuStore: `--profile rustore-preview` для проверки, `--profile rustore` для
+   публикации. Локально: `npm run android:rustore` и `npm run android:play`; обе пересоздают
+   `android/`, иначе в сборке останется состав модулей от другого магазина.

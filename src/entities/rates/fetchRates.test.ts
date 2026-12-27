@@ -44,17 +44,19 @@ describe('refreshRatesIfStale (quickstart scenario 8: offline)', () => {
   });
 
   it('ignores a server error and an unexpected body', async () => {
-    mockFetch(() => Promise.resolve({ ok: false, json: () => Promise.resolve({}) }));
+    mockFetch(() => Promise.resolve({ ok: false, text: () => Promise.resolve('') }));
     await refreshRatesIfStale(now);
     mockFetch(() =>
-      Promise.resolve({ ok: true, json: () => Promise.resolve({ result: 'error' }) }),
+      Promise.resolve({ ok: true, text: () => Promise.resolve('{"result":"error"}') }),
     );
     await refreshRatesIfStale(now);
     expect(useRates.getState().cache).toBeNull();
   });
 
   it('stores fresh rates when online, and skips the request while they are under a day old', async () => {
-    mockFetch(() => Promise.resolve({ ok: true, json: () => Promise.resolve(goodBody) }));
+    mockFetch(() =>
+      Promise.resolve({ ok: true, text: () => Promise.resolve(JSON.stringify(goodBody)) }),
+    );
     await refreshRatesIfStale(now);
     expect(useRates.getState().cache?.rates.RSD).toBe(117.2);
 

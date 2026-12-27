@@ -10,6 +10,7 @@ import {
   type ReconcileRemindDays,
   type RemindDaysBefore,
 } from '@/entities/settings/model';
+import { HAS_ADS, IS_RUSTORE, PRIVACY_URL_RUSTORE } from '@/shared/config/store';
 import { i18n, type LanguageChoice } from '@/shared/i18n';
 import { BackupSection } from '@/entities/backup/ui/BackupSection';
 import { isAccentOpen } from '@/entities/pro/model';
@@ -22,7 +23,7 @@ import {
 } from '@/shared/notifications/permissions';
 import { ACCENTS, buildTheme, makeStyles, useTheme, type Accent } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
-import { Icon } from '@/shared/ui/Icon';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { Screen } from '@/shared/ui/Screen';
 import { Segmented } from '@/shared/ui/Segmented';
 import { SettingsGroup, SettingsRow } from '@/shared/ui/SettingsRow';
@@ -31,6 +32,8 @@ const LANGUAGE_CHOICES: readonly LanguageChoice[] = ['system', 'ru', 'en'];
 
 /** ExchangeRate-API's free endpoint asks for this attribution link. */
 const RATES_URL = 'https://www.exchangerate-api.com';
+/** The Bank of Russia asks for a link when its data is used. */
+const CBR_URL = 'https://www.cbr.ru/currency_base/daily/';
 /** The public policy page; the anchor opens the part in the app's language. */
 const PRIVACY_URL = 'https://github.com/iamlykke/kanga/blob/main/docs/privacy-policy.md';
 
@@ -64,7 +67,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen edges={['bottom']}>
-      <ProSettingsCard />
+      {!IS_RUSTORE && <ProSettingsCard />}
 
       <SettingsGroup title={t('settings.groupCurrencies')}>
         <SettingsRow
@@ -159,10 +162,31 @@ export default function SettingsScreen() {
 
       <BackupSection />
 
+      {IS_RUSTORE && (
+        <SettingsGroup title={t('usageStats.group')}>
+          <UsageStatsRow />
+        </SettingsGroup>
+      )}
+
+      {HAS_ADS && (
+        <SettingsGroup title={t('ads.group')}>
+          <AdsByInterestRow />
+        </SettingsGroup>
+      )}
+
       <SettingsGroup title={t('settings.groupAbout')}>
+        {IS_RUSTORE && (
+          <SettingsRow
+            icon="swap-horizontal"
+            label={t('settings.rates')}
+            value={t('settings.ratesCbr')}
+            onPress={() => void Linking.openURL(CBR_URL)}
+            external
+          />
+        )}
         <SettingsRow
           icon="swap-horizontal"
-          label={t('settings.rates')}
+          label={t(IS_RUSTORE ? 'settings.ratesOther' : 'settings.rates')}
           value={t('settings.ratesSource')}
           onPress={() => void Linking.openURL(RATES_URL)}
           external
@@ -172,7 +196,9 @@ export default function SettingsScreen() {
           label={t('settings.privacy')}
           onPress={() =>
             void Linking.openURL(
-              `${PRIVACY_URL}#${i18n.language.startsWith('ru') ? 'русский' : 'english'}`,
+              IS_RUSTORE
+                ? PRIVACY_URL_RUSTORE
+                : `${PRIVACY_URL}#${i18n.language.startsWith('ru') ? 'русский' : 'english'}`,
             )
           }
           external
@@ -190,29 +216,75 @@ export default function SettingsScreen() {
 /** «Сверки как траты»: balances that went down at a reconciliation count as spent on Home. */
 function CountDecreasesRow() {
   const { t } = useTranslation();
+  return (
+    <ToggleRow
+      icon="scale-balance"
+      label={t('settings.countDecreases')}
+      hint={t('settings.countDecreasesHint')}
+      on={useSettings((s) => s.countDecreases)}
+      onChange={useSettings((s) => s.setCountDecreases)}
+    />
+  );
+}
+
+/** RuStore: the answer from StatsChoiceSheet, open to change. Off while there is no answer. */
+function UsageStatsRow() {
+  const { t } = useTranslation();
+  return (
+    <ToggleRow
+      icon="chart-line"
+      label={t('usageStats.setting')}
+      hint={t('usageStats.settingHint')}
+      on={useSettings((s) => s.usageStats === true)}
+      onChange={useSettings((s) => s.setUsageStats)}
+    />
+  );
+}
+
+/** RuStore: the answer from AdChoiceSheet, open to change. Off while there is no answer. */
+function AdsByInterestRow() {
+  const { t } = useTranslation();
+  return (
+    <ToggleRow
+      icon="bullhorn-outline"
+      label={t('ads.setting')}
+      hint={t('ads.settingHint')}
+      on={useSettings((s) => s.adsByInterest === true)}
+      onChange={useSettings((s) => s.setAdsByInterest)}
+    />
+  );
+}
+
+interface ToggleRowProps {
+  icon: IconName;
+  label: string;
+  hint: string;
+  on: boolean;
+  onChange: (on: boolean) => void;
+}
+
+function ToggleRow({ icon, label, hint, on, onChange }: ToggleRowProps) {
   const theme = useTheme();
   const styles = useStyles();
-  const on = useSettings((s) => s.countDecreases);
-  const setOn = useSettings((s) => s.setCountDecreases);
   return (
     <Pressable
-      onPress={() => setOn(!on)}
+      onPress={() => onChange(!on)}
       accessibilityRole="switch"
       accessibilityState={{ checked: on }}
-      accessibilityLabel={t('settings.countDecreases')}
-      accessibilityHint={t('settings.countDecreasesHint')}
+      accessibilityLabel={label}
+      accessibilityHint={hint}
       style={styles.switchRow}
     >
-      <Icon name="scale-balance" size={22} color={theme.colors.textSecondary} />
+      <Icon name={icon} size={22} color={theme.colors.textSecondary} />
       <View style={styles.switchText}>
-        <AppText variant="bodyLarge">{t('settings.countDecreases')}</AppText>
+        <AppText variant="bodyLarge">{label}</AppText>
         <AppText variant="footnote" tone="secondary">
-          {t('settings.countDecreasesHint')}
+          {hint}
         </AppText>
       </View>
       <Switch
         value={on}
-        onValueChange={setOn}
+        onValueChange={onChange}
         trackColor={{ false: theme.colors.borderStrong, true: theme.colors.accent }}
         thumbColor={theme.colors.surface}
         importantForAccessibility="no"

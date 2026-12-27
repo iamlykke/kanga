@@ -5,6 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { SectionList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdBanner } from '@/entities/ads/ui/AdBanner';
+import { AdChoiceSheet } from '@/entities/ads/ui/AdChoiceSheet';
+import { StatsChoiceSheet } from '@/entities/analytics/ui/StatsChoiceSheet';
 import { categoriesQuery } from '@/entities/category/queries';
 import { TopCategories } from '@/entities/category/ui/TopCategories';
 import {
@@ -25,6 +28,7 @@ import {
 import { ExpenseRow } from '@/entities/operation/ui/ExpenseRow';
 import { useRates } from '@/entities/rates/store';
 import { useSettings } from '@/entities/settings/store';
+import { HAS_ADS, IS_RUSTORE } from '@/shared/config/store';
 import { db } from '@/shared/db/client';
 import type { Category } from '@/shared/db/schema';
 import { formatDayMonth, monthPrepositional, monthTitle } from '@/shared/i18n';
@@ -194,6 +198,8 @@ export default function HomeScreen() {
         ) : null}
       </TotalCard>
       <TopCategories shares={shares} icons={icons} base={baseCurrency} />
+      {/* RuStore only, and not on an empty month (design/screens/ads.png, option Б). */}
+      {shares.length > 0 && <AdBanner />}
     </View>
   );
 
@@ -248,6 +254,9 @@ export default function HomeScreen() {
         }}
         onClose={() => setPickerOpen(false)}
       />
+      {/* Asked once there is spending: the user has seen what the app does. */}
+      {IS_RUSTORE && shares.length > 0 && !pickerOpen && <StatsChoiceSheet />}
+      {HAS_ADS && shares.length > 0 && !pickerOpen && <AdChoiceSheet />}
     </SafeAreaView>
   );
 }

@@ -19,6 +19,7 @@ import { periodBalanceOperationsQuery } from '@/entities/stats/queries';
 import { Donut, LineChart, PairBars } from '@/entities/stats/ui/charts';
 import { balancesByWallet } from '@/entities/wallet/balance';
 import { walletsQuery, walletTotalsBeforeQuery } from '@/entities/wallet/queries';
+import { AdBanner } from '@/entities/ads/ui/AdBanner';
 import { db } from '@/shared/db/client';
 import { i18n } from '@/shared/i18n';
 import { today, type IsoDate } from '@/shared/lib/dates';
@@ -277,6 +278,9 @@ export default function StatisticsScreen() {
               </AppText>
             </View>
           </View>
+
+          {/* RuStore only (design/screens/ads.png). */}
+          <AdBanner />
         </>
       )}
     </Screen>
