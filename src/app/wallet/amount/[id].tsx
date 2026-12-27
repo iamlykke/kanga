@@ -71,9 +71,7 @@ export default function WalletAmountScreen() {
   }
 
   // Correcting starts from the current balance; a top-up starts empty.
-  const startValue = isBalance
-    ? formatAmountInput(Math.max(0, wallet.balanceMinor), wallet.currency)
-    : '';
+  const startValue = isBalance ? formatAmountInput(wallet.balanceMinor, wallet.currency) : '';
   const value = text ?? startValue;
   const title = isBalance ? t('wallet.reconcileTitle') : t('wallet.topUpTitle');
 
@@ -99,7 +97,11 @@ export default function WalletAmountScreen() {
     if (saved.current) return; // a second tap while the screen is closing
     const entered = latest.current ?? startValue;
     if (entered.trim() === '') return setError('errors.amountRequired');
-    const minor = parseAmountInput(entered, wallet.currency);
+    // Untouched, the balance is confirmed as it is: the field can't parse a minus.
+    const minor =
+      isBalance && latest.current === null
+        ? wallet.balanceMinor
+        : parseAmountInput(entered, wallet.currency);
     if (minor === null) return setError('errors.amountInvalid');
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
     if (isBalance) {
@@ -225,11 +227,12 @@ export default function WalletAmountScreen() {
       </BottomSheet>
       <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Keypad
-          // The current balance is a starting point: the first key replaces it, backspace edits it.
+          // The current balance is a starting point: the first key replaces it, backspace edits it,
+          // or clears it when negative, as the keypad has no minus.
           onKey={(key: KeypadKey) =>
             type(
               applyKey(
-                latest.current ?? (key === 'back' ? startValue : ''),
+                latest.current ?? (key === 'back' && wallet.balanceMinor >= 0 ? startValue : ''),
                 key,
                 fractionDigits,
                 decimalMark,

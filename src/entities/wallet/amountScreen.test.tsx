@@ -1,8 +1,9 @@
-import { beforeEach, expect, it, jest } from '@jest/globals';
-import { render } from '@testing-library/react-native';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import WalletAmountScreen from '@/app/wallet/amount/[id]';
+import { useSettings } from '@/entities/settings/store';
 import '@/shared/i18n';
 import { pressAtOnce } from '@/shared/testing/pressAtOnce';
 import { ThemeProvider } from '@/shared/theme';
@@ -10,6 +11,7 @@ import { ThemeProvider } from '@/shared/theme';
 const mockParams = { id: 'w', kind: 'topup' };
 const mockAddTopup = jest.fn();
 const mockSetBalance = jest.fn();
+let mockBalance = 12345;
 
 jest.mock('expo-router', () => ({
   router: { back: jest.fn(), replace: jest.fn(), setParams: jest.fn() },
@@ -36,7 +38,9 @@ jest.mock('@/shared/notifications/permissions', () => ({
 jest.mock('@/shared/ui/Screen', () => ({ Screen: () => null }));
 jest.mock('@/entities/wallet/useWallets', () => ({
   useWallets: () => ({
-    wallets: [{ id: 'w', name: 'Личный', currency: 'RSD', color: 'violet', balanceMinor: 12345 }],
+    wallets: [
+      { id: 'w', name: 'Личный', currency: 'RSD', color: 'violet', balanceMinor: mockBalance },
+    ],
   }),
 }));
 
@@ -58,6 +62,7 @@ async function open(kind: 'topup' | 'balance') {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockBalance = 12345;
 });
 
 it('tops up by every digit typed, once, however fast «Сохранить» follows', async () => {
@@ -76,4 +81,41 @@ it('backspace edits the current balance', async () => {
   await open('balance');
   await pressAtOnce('Стереть', 'Стереть', 'Сохранить');
   expect(mockSetBalance.mock.calls).toEqual([[{}, 'w', 123]]);
+});
+
+describe('a wallet below zero', () => {
+  const field = () => screen.getByLabelText('Сколько сейчас').props.accessibilityValue;
+
+  beforeEach(() => {
+    mockBalance = -500;
+  });
+
+  it('shows the real balance and confirms it unchanged without input', async () => {
+    const markReconciled = jest.spyOn(useSettings.getState(), 'markReconciled');
+    await open('balance');
+    expect(field()).toEqual({ text: '-500 RSD' });
+    await pressAtOnce('Сохранить');
+    expect(mockSetBalance.mock.calls).toEqual([[{}, 'w', -500]]);
+    expect(markReconciled).toHaveBeenCalledTimes(1);
+  });
+
+  it('is replaced by the first digit', async () => {
+    await open('balance');
+    await pressAtOnce('7', 'Сохранить');
+    expect(mockSetBalance.mock.calls).toEqual([[{}, 'w', 7]]);
+  });
+
+  it('is cleared by backspace, and an empty field saves nothing', async () => {
+    await open('balance');
+    await pressAtOnce('Стереть', 'Сохранить');
+    expect(mockSetBalance).not.toHaveBeenCalled();
+    expect(field()).toEqual({ text: '0 RSD' });
+    expect(screen.getByText('Введите сумму')).toBeTruthy();
+  });
+
+  it('becomes zero on an explicit 0', async () => {
+    await open('balance');
+    await pressAtOnce('0', 'Сохранить');
+    expect(mockSetBalance.mock.calls).toEqual([[{}, 'w', 0]]);
+  });
 });
