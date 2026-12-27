@@ -18,7 +18,8 @@ allprojects {
 
 module.exports = function withLocalExpoModules(config) {
   return withProjectBuildGradle(config, (c) => {
-    if (!c.modResults.contents.includes('withLocalExpoModules.js')) c.modResults.contents += OFFLINE;
+    if (!c.modResults.contents.includes('withLocalExpoModules.js'))
+      c.modResults.contents += OFFLINE;
     return c;
   });
 };
