@@ -67,8 +67,10 @@ export default function WalletAmountScreen() {
   }
 
   // Correcting starts from the current balance; a top-up starts empty.
-  const value =
-    text ?? (isBalance ? formatAmountInput(Math.max(0, wallet.balanceMinor), wallet.currency) : '');
+  const startValue = isBalance
+    ? formatAmountInput(Math.max(0, wallet.balanceMinor), wallet.currency)
+    : '';
+  const value = text ?? startValue;
   const title = isBalance ? t('wallet.reconcileTitle') : t('wallet.topUpTitle');
 
   const fractionDigits = minorDigits(wallet.currency);
@@ -217,16 +219,18 @@ export default function WalletAmountScreen() {
       <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Keypad
           // The current balance is a starting point: the first key replaces it, backspace edits it.
-          onKey={(key: KeypadKey) =>
-            type(
+          onKey={(key: KeypadKey) => {
+            // From the latest text, not the rendered one: fast typing gets ahead of it.
+            setText((latest) =>
               applyKey(
-                text === null && key !== 'back' ? '' : value,
+                latest ?? (key === 'back' ? startValue : ''),
                 key,
                 fractionDigits,
                 decimalMark,
               ),
-            )
-          }
+            );
+            setError(undefined);
+          }}
           onClear={() => type('')}
           allowDecimal={fractionDigits > 0}
         />

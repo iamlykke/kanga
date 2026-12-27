@@ -1,5 +1,5 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import '@/shared/i18n';
@@ -83,6 +83,16 @@ async function renderForm(onSubmit: (values: ExpenseSubmit) => void) {
 }
 
 describe('ExpenseForm', () => {
+  it('keeps every digit when keys come faster than the screen redraws', async () => {
+    await renderForm(jest.fn());
+    const keys = [...'450'].map((name) => screen.getByRole('keyboardkey', { name }));
+    // One act for all three: no render in between, unlike fireEvent.
+    await act(async () => {
+      for (const key of keys) (key.props.onClick as (e: object) => void)({});
+    });
+    expect(screen.getByLabelText('Сумма')).toHaveTextContent(/450/);
+  });
+
   it('preselects the default wallet', async () => {
     await renderForm(jest.fn());
     expect(screen.getByRole('button', { name: /Бизнес/, selected: true })).toBeTruthy();

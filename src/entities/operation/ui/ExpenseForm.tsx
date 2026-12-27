@@ -82,7 +82,7 @@ export function ExpenseForm({
     () => expenseFormSchema((id) => wallets.find((w) => w.id === id)?.currency, fallbackCategoryId),
     [wallets, fallbackCategoryId],
   );
-  const { control, handleSubmit, formState, setValue } = useForm<ExpenseFormValues>({
+  const { control, getValues, handleSubmit, formState, setValue } = useForm<ExpenseFormValues>({
     resolver: zodResolver(schema),
     defaultValues,
   });
@@ -118,7 +118,8 @@ export function ExpenseForm({
   const fractionDigits = minorDigits(currency as CurrencyCode);
   const decimalMark = formatDecimalInput(1.5).charAt(1);
   const typeKey = (key: KeypadKey) => {
-    setValue('amount', applyKey(amount, key, fractionDigits, decimalMark), {
+    // Not `amount`: it is as of the last render, and fast typing gets ahead of it.
+    setValue('amount', applyKey(getValues('amount'), key, fractionDigits, decimalMark), {
       shouldValidate: formState.isSubmitted,
     });
     setDebitEdited(false);
