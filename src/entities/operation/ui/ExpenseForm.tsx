@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Platform, Pressable, useWindowDimensions, View } from 'react-native';
@@ -129,13 +129,24 @@ export function ExpenseForm({
     setDebitEdited(false);
   };
 
-  const submit = handleSubmit((values) => {
+  const saved = useRef(false);
+  const save = (values: ExpenseFormValues) => {
+    if (saved.current) return; // a second tap while the screen is closing
     const target = wallets.find((w) => w.id === values.walletId);
-    const amounts = target ? expenseAmounts(values, target.currency) : null;
+    if (!target) return;
+    // The prefilled debit follows the amount a render later, so take it afresh.
+    const debit =
+      debitEdited || values.currency === target.currency
+        ? values.debit
+        : suggestDebitText(values.amount, values.currency, target.currency, target.fxFeeBp, rates);
+    const amounts = expenseAmounts({ ...values, debit }, target.currency);
     // No category picked: the expense goes to «Другое».
     const categoryId = values.categoryId || fallbackCategoryId || '';
-    if (amounts) onSubmit({ ...values, categoryId, ...amounts });
-  });
+    if (!amounts) return;
+    onSubmit({ ...values, debit, categoryId, ...amounts });
+    saved.current = true;
+  };
+  const submit = () => void handleSubmit(save)();
 
   const debitHint =
     wallet && wallet.fxFeeBp > 0

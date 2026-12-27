@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -52,6 +52,10 @@ export default function WalletAmountScreen() {
   const wallet = wallets.find((w) => w.id === id);
   const isBalance = kind === 'balance';
   const [text, setText] = useState<string | null>(null);
+  // The same text as of the last key, not the last render: fast typing gets ahead of the screen,
+  // and both the next key and «Сохранить» must see every digit.
+  const latest = useRef<string | null>(null);
+  const saved = useRef(false);
   const [error, setError] = useState<string>();
   const insets = useSafeAreaInsets();
   const [pickOpen, setPickOpen] = useState(false);
@@ -75,7 +79,8 @@ export default function WalletAmountScreen() {
 
   const fractionDigits = minorDigits(wallet.currency);
   const decimalMark = formatDecimalInput(1.5).charAt(1);
-  const type = (next: string) => {
+  const type = (next: string | null) => {
+    latest.current = next;
     setText(next);
     setError(undefined);
   };
@@ -91,8 +96,10 @@ export default function WalletAmountScreen() {
       : null;
 
   const submit = () => {
-    if (value.trim() === '') return setError('errors.amountRequired');
-    const minor = parseAmountInput(value, wallet.currency);
+    if (saved.current) return; // a second tap while the screen is closing
+    const entered = latest.current ?? startValue;
+    if (entered.trim() === '') return setError('errors.amountRequired');
+    const minor = parseAmountInput(entered, wallet.currency);
     if (minor === null) return setError('errors.amountInvalid');
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
     if (isBalance) {
@@ -100,6 +107,7 @@ export default function WalletAmountScreen() {
       // Even an unchanged balance is a reconciliation: the reminder counts from now.
       useSettings.getState().markReconciled();
     } else addTopup(db, wallet.id, minor, source);
+    saved.current = true;
     // A short confirmation once the screen closes; a queue confirms once, at its end.
     if (!isBalance) {
       showToast(t('toast.toppedUp'), `+${formatMoney(minor, wallet.currency)} · ${wallet.name}`);
@@ -197,8 +205,7 @@ export default function WalletAmountScreen() {
             key={w.id}
             onPress={() => {
               setPickOpen(false);
-              setText(null);
-              setError(undefined);
+              type(null);
               router.setParams({ id: w.id });
             }}
             accessibilityRole="button"
@@ -219,18 +226,16 @@ export default function WalletAmountScreen() {
       <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Keypad
           // The current balance is a starting point: the first key replaces it, backspace edits it.
-          onKey={(key: KeypadKey) => {
-            // From the latest text, not the rendered one: fast typing gets ahead of it.
-            setText((latest) =>
+          onKey={(key: KeypadKey) =>
+            type(
               applyKey(
-                latest ?? (key === 'back' ? startValue : ''),
+                latest.current ?? (key === 'back' ? startValue : ''),
                 key,
                 fractionDigits,
                 decimalMark,
               ),
-            );
-            setError(undefined);
-          }}
+            )
+          }
           onClear={() => type('')}
           allowDecimal={fractionDigits > 0}
         />

@@ -1,5 +1,5 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import '@/shared/i18n';
@@ -7,6 +7,7 @@ import type { Category, Wallet } from '@/shared/db/schema';
 import { asCurrencyCode } from '@/shared/lib/currency';
 import { asIsoDate } from '@/shared/lib/dates';
 import { ThemeProvider } from '@/shared/theme';
+import { pressAtOnce } from '@/shared/testing/pressAtOnce';
 
 import { ExpenseForm, type ExpenseSubmit } from './ExpenseForm';
 
@@ -84,13 +85,31 @@ async function renderForm(onSubmit: (values: ExpenseSubmit) => void) {
 
 describe('ExpenseForm', () => {
   it('keeps every digit when keys come faster than the screen redraws', async () => {
-    await renderForm(jest.fn());
-    const keys = [...'450'].map((name) => screen.getByRole('keyboardkey', { name }));
-    // One act for all three: no render in between, unlike fireEvent.
-    await act(async () => {
-      for (const key of keys) (key.props.onClick as (e: object) => void)({});
-    });
+    const onSubmit = jest.fn<(values: ExpenseSubmit) => void>();
+    await renderForm(onSubmit);
+    await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
+    await pressAtOnce('4', '5', '0', 'Сохранить', 'Сохранить');
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+
     expect(screen.getByLabelText('Сумма')).toHaveTextContent(/450/);
+    expect(onSubmit).toHaveBeenCalledTimes(1); // the second tap adds nothing
+    expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({ amountMinor: 450 });
+  });
+
+  it('debits the wallet for the whole amount when saved right after the last digit', async () => {
+    const onSubmit = jest.fn<(values: ExpenseSubmit) => void>();
+    await renderForm(onSubmit);
+    await typeAmount('1');
+    await fireEvent.press(screen.getByText('Платёж в другой валюте'));
+    await fireEvent.press(screen.getByRole('button', { name: 'EUR' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Еда' }));
+    await pressAtOnce('0', 'Сохранить');
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+
+    expect(onSubmit.mock.calls[0]?.[0]).toMatchObject({
+      amountMinor: 1182,
+      paid: { amountMinor: 1000, currency: 'EUR' },
+    });
   });
 
   it('preselects the default wallet', async () => {
