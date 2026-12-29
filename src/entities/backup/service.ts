@@ -36,12 +36,21 @@ function collect(db: Db, now: Date): Backup {
   return buildBackup(readAllTables(db), settingsSnapshot(), now);
 }
 
+let lastWrite: Promise<unknown> = Promise.resolve();
+
 /**
  * Writes today's copy into the chosen folder and trims it to the newest five. A same-day copy is
- * replaced (SAF would otherwise add «(1)» to the name). Any failure marks the folder as
- * unavailable instead of throwing: this runs unattended on app start.
+ * replaced (SAF would otherwise add «(1)» to the name), so writes go one at a time: returning
+ * from the folder picker starts the automatic copy together with the first one.
  */
-export async function backupToFolder(db: Db, now: Date = new Date()): Promise<boolean> {
+export function backupToFolder(db: Db, now: Date = new Date()): Promise<boolean> {
+  const write = lastWrite.then(() => writeToFolder(db, now));
+  lastWrite = write;
+  return write;
+}
+
+/** Any failure marks the folder as unavailable instead of throwing: this runs unattended. */
+async function writeToFolder(db: Db, now: Date): Promise<boolean> {
   const dir = useSettings.getState().backupDirUri;
   if (!canUseFolder || !dir) return false;
   try {
@@ -84,14 +93,16 @@ export async function pickBackupFolder(db: Db): Promise<boolean> {
   return backupToFolder(db);
 }
 
-/** «Сделать копию сейчас»: the system share sheet with today's file; the folder gets it too. */
+/**
+ * «Сделать копию сейчас»: the system share sheet with today's file; the folder gets it too. Only
+ * the folder copy counts as the last one: Android doesn't say whether a shared file was saved.
+ */
 export async function shareBackup(db: Db, now: Date = new Date()): Promise<void> {
   const file = new File(Paths.cache, backupFileName(now));
   if (file.exists) file.delete();
   file.create();
   await file.write(JSON.stringify(collect(db, now)));
-  if (useSettings.getState().backupDirUri) await backupToFolder(db, now);
-  else useSettings.getState().setBackup({ lastBackupAt: now.toISOString() });
+  await backupToFolder(db, now);
   await Sharing.shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json' });
 }
 

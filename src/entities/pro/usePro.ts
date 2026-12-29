@@ -1,10 +1,14 @@
 import { useSettings } from '@/entities/settings/store';
+import { IS_RUSTORE } from '@/shared/config/store';
 
-/** Whether Kanga Pro is on. Today only early installs have it; a purchase will join later. */
+/**
+ * Whether Pro features are open: always in the RuStore build, which has no Pro; otherwise for early
+ * installs (a purchase will join later).
+ */
 export function usePro(): boolean {
-  return useSettings((s) => s.earlyPro);
+  return useSettings((s) => IS_RUSTORE || s.earlyPro);
 }
 
 export function isProNow(): boolean {
-  return useSettings.getState().earlyPro;
+  return IS_RUSTORE || useSettings.getState().earlyPro;
 }

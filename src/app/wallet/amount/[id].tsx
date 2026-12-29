@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -52,6 +52,10 @@ export default function WalletAmountScreen() {
   const wallet = wallets.find((w) => w.id === id);
   const isBalance = kind === 'balance';
   const [text, setText] = useState<string | null>(null);
+  // The same text as of the last key, not the last render: fast typing gets ahead of the screen,
+  // and both the next key and «Сохранить» must see every digit.
+  const latest = useRef<string | null>(null);
+  const saved = useRef(false);
   const [error, setError] = useState<string>();
   const insets = useSafeAreaInsets();
   const [pickOpen, setPickOpen] = useState(false);
@@ -67,13 +71,14 @@ export default function WalletAmountScreen() {
   }
 
   // Correcting starts from the current balance; a top-up starts empty.
-  const value =
-    text ?? (isBalance ? formatAmountInput(Math.max(0, wallet.balanceMinor), wallet.currency) : '');
+  const startValue = isBalance ? formatAmountInput(wallet.balanceMinor, wallet.currency) : '';
+  const value = text ?? startValue;
   const title = isBalance ? t('wallet.reconcileTitle') : t('wallet.topUpTitle');
 
   const fractionDigits = minorDigits(wallet.currency);
   const decimalMark = formatDecimalInput(1.5).charAt(1);
-  const type = (next: string) => {
+  const type = (next: string | null) => {
+    latest.current = next;
     setText(next);
     setError(undefined);
   };
@@ -89,8 +94,14 @@ export default function WalletAmountScreen() {
       : null;
 
   const submit = () => {
-    if (value.trim() === '') return setError('errors.amountRequired');
-    const minor = parseAmountInput(value, wallet.currency);
+    if (saved.current) return; // a second tap while the screen is closing
+    const entered = latest.current ?? startValue;
+    if (entered.trim() === '') return setError('errors.amountRequired');
+    // Untouched, the balance is confirmed as it is: the field can't parse a minus.
+    const minor =
+      isBalance && latest.current === null
+        ? wallet.balanceMinor
+        : parseAmountInput(entered, wallet.currency);
     if (minor === null) return setError('errors.amountInvalid');
     if (minor === 0 && !isBalance) return setError('errors.amountPositive');
     if (isBalance) {
@@ -98,6 +109,7 @@ export default function WalletAmountScreen() {
       // Even an unchanged balance is a reconciliation: the reminder counts from now.
       useSettings.getState().markReconciled();
     } else addTopup(db, wallet.id, minor, source);
+    saved.current = true;
     // A short confirmation once the screen closes; a queue confirms once, at its end.
     if (!isBalance) {
       showToast(t('toast.toppedUp'), `+${formatMoney(minor, wallet.currency)} · ${wallet.name}`);
@@ -195,8 +207,7 @@ export default function WalletAmountScreen() {
             key={w.id}
             onPress={() => {
               setPickOpen(false);
-              setText(null);
-              setError(undefined);
+              type(null);
               router.setParams({ id: w.id });
             }}
             accessibilityRole="button"
@@ -216,11 +227,12 @@ export default function WalletAmountScreen() {
       </BottomSheet>
       <View style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Keypad
-          // The current balance is a starting point: the first key replaces it, backspace edits it.
+          // The current balance is a starting point: the first key replaces it, backspace edits it,
+          // or clears it when negative, as the keypad has no minus.
           onKey={(key: KeypadKey) =>
             type(
               applyKey(
-                text === null && key !== 'back' ? '' : value,
+                latest.current ?? (key === 'back' && wallet.balanceMinor >= 0 ? startValue : ''),
                 key,
                 fractionDigits,
                 decimalMark,

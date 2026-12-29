@@ -11,12 +11,15 @@ import { useEnter } from './useEnter';
 interface BottomSheetProps {
   visible: boolean;
   title: string;
-  onClose: () => void;
+  /** Left out when the sheet needs an answer: then only its own buttons close it. */
+  onClose?: () => void;
   children: ReactNode;
+  /** Stays in sight under the scrolled content, e.g. the answers to a question. */
+  footer?: ReactNode;
 }
 
-/** A sheet from the bottom over a dimmed screen; tap outside or Back to close. */
-export function BottomSheet({ visible, title, onClose, children }: BottomSheetProps) {
+/** A sheet from the bottom over a dimmed screen; tap outside or Back closes it, given `onClose`. */
+export function BottomSheet({ visible, title, onClose, children, footer }: BottomSheetProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
@@ -30,20 +33,24 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
       animationType="none"
       statusBarTranslucent
       navigationBarTranslucent
-      onRequestClose={onClose}
+      onRequestClose={() => onClose?.()}
     >
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: enter }]}>
         <Pressable
           style={[StyleSheet.absoluteFill, styles.backdrop]}
           onPress={onClose}
-          accessibilityLabel={t('common.close')}
+          disabled={!onClose}
+          accessible={!!onClose}
+          accessibilityLabel={onClose && t('common.close')}
         />
       </Animated.View>
       <View style={styles.wrap} pointerEvents="box-none">
         <Animated.View
           style={[
             styles.sheet,
-            { paddingBottom: insets.bottom + 24 },
+            !onClose && styles.question,
+            // A text button at the end of the footer brings room of its own.
+            { paddingBottom: insets.bottom + (footer ? 4 : 24) },
             {
               transform: [
                 { translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) },
@@ -51,11 +58,14 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
             },
           ]}
         >
-          <View style={styles.handle} />
+          {onClose && <View style={styles.handle} />}
           <AppText variant="title" accessibilityRole="header">
             {title}
           </AppText>
-          <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>
+          <ScrollView style={styles.content} showsVerticalScrollIndicator={!!footer}>
+            {children}
+          </ScrollView>
+          {footer}
         </Animated.View>
       </View>
     </Modal>
@@ -74,6 +84,9 @@ const useStyles = makeStyles((t) => ({
     paddingTop: t.spacing.md,
     gap: t.spacing.lg,
   },
+  // No handle above the title: the same room as at the sides. Taller, to fit small screens.
+  question: { paddingTop: t.spacing.xl, maxHeight: '92%' },
+  content: { flexGrow: 0, flexShrink: 1 },
   handle: {
     alignSelf: 'center',
     width: 36,

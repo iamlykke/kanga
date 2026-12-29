@@ -43,9 +43,13 @@ export const settingsSchema = z.object({
   backupError: z.boolean().catch(false),
   /** Kanga Pro for installs from before the paid version (entities/pro). Goes into backups. */
   earlyPro: z.boolean().catch(false),
+  /** RuStore: may ads follow the user's interests. Null until they answer; no ads load before. */
+  adsByInterest: z.boolean().nullable().catch(null),
+  /** RuStore: may usage statistics be sent. Null until they answer; nothing is sent before. */
+  usageStats: z.boolean().nullable().catch(null),
 });
 
-/** Fields that describe this phone's backup setup: never copied into a backup or restored. */
+/** This phone's backup setup, and answers that belong to this install: never copied into a backup or restored. */
 export const DEVICE_ONLY_SETTINGS = [
   'backupDirUri',
   'autoBackup',
@@ -53,6 +57,8 @@ export const DEVICE_ONLY_SETTINGS = [
   'backupError',
   'lastUsedWalletId',
   'lastReconciledAt',
+  'adsByInterest',
+  'usageStats',
 ] as const;
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -88,6 +94,8 @@ export function defaultSettings(base: CurrencyCode = localeCurrency()): Settings
     lastBackupAt: null,
     backupError: false,
     earlyPro: false,
+    adsByInterest: null,
+    usageStats: null,
   };
 }
 

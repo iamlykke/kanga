@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, Text, TextInput, View, type TextInputInstance } from 'react-native';
+import {
+  Animated,
+  Pressable,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+  type TextInputInstance,
+} from 'react-native';
 
+import { HERO_FONT_SIZE, heroFontSize } from '@/shared/lib/amountSize';
 import { makeStyles, useTheme } from '@/shared/theme';
 
 import { AppText } from './AppText';
@@ -47,6 +56,10 @@ export function AmountInput({
   const onSheet = useOnSheet();
   const hero = size === 'hero';
   const showCaret = hero && (focused || keypad);
+  const fontSize = heroFontSize(value, useWindowDimensions());
+  const scale = fontSize / HERO_FONT_SIZE;
+  const digits = { fontSize, letterSpacing: -2.5 * scale };
+  const caretSize = { height: 50 * scale };
 
   useEffect(() => {
     if (!showCaret) return;
@@ -103,8 +116,10 @@ export function AmountInput({
         accessibilityValue={{ text: value ? `${value} ${currency}` : `0 ${currency}` }}
       >
         <View style={styles.heroRow}>
-          <Text style={[styles.heroText, !value && styles.heroPlaceholder]}>{value || '0'}</Text>
-          <Animated.View style={[styles.caret, { opacity: blink }]} />
+          <Text style={[styles.heroText, digits, !value && styles.heroPlaceholder]}>
+            {value || '0'}
+          </Text>
+          <Animated.View style={[styles.caret, caretSize, { opacity: blink }]} />
           <AppText variant="title" tone="muted" style={styles.heroCurrency}>
             {currency}
           </AppText>
@@ -125,9 +140,9 @@ export function AmountInput({
     >
       <View style={styles.heroRow} importantForAccessibility="no-hide-descendants">
         {/* A zero-width space keeps the line height and baseline while the field is empty. */}
-        <Text style={styles.heroText}>{value || '​'}</Text>
+        <Text style={[styles.heroText, digits]}>{value || '​'}</Text>
         {/* A childless view's baseline is its bottom edge, so it stands on the digits' baseline. */}
-        <Animated.View style={[styles.caret, { opacity: showCaret ? blink : 0 }]} />
+        <Animated.View style={[styles.caret, caretSize, { opacity: showCaret ? blink : 0 }]} />
         <AppText variant="title" tone="muted" style={styles.heroCurrency}>
           {currency}
         </AppText>
@@ -165,16 +180,14 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   heroText: {
-    fontSize: 64,
+    // Size and letter spacing come from heroFontSize.
     fontFamily: t.font.family['700'],
-    letterSpacing: -2.5,
     color: t.colors.textPrimary,
     fontVariant: ['tabular-nums'],
   },
   caret: {
-    // About the digit height of a 56 pt font, dipping slightly below the baseline.
+    // As tall as the digits (caretSize), dipping slightly below the baseline.
     width: 2,
-    height: 50,
     marginLeft: 2,
     borderRadius: 1,
     transform: [{ translateY: 3 }],

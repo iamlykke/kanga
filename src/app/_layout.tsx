@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState, Platform, StyleSheet, type ColorValue, type StyleProp } from 'react-native';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
+import { applyStatsChoice } from '@/entities/analytics/sdk';
 import { autoBackupIfDue } from '@/entities/backup/service';
 import { grantEarlyProIfEligible } from '@/entities/pro/early';
 import { effectiveAccent } from '@/entities/pro/model';
@@ -144,6 +145,14 @@ function useReconcileReminderTap(ready: boolean) {
   }, [ready, response]);
 }
 
+/** Starts or stops usage statistics (RuStore) as the user answers; silent until they do. */
+function useStatsChoice(ready: boolean) {
+  const choice = useSettings((s) => s.usageStats);
+  useEffect(() => {
+    if (ready && choice !== null) applyStatsChoice(choice);
+  }, [ready, choice]);
+}
+
 export default function RootLayout() {
   const { ready, error } = useAppReady();
   const pro = usePro();
@@ -155,6 +164,7 @@ export default function RootLayout() {
   const language = i18n.language;
   useForegroundRefresh(ready);
   useReconcileReminderTap(ready);
+  useStatsChoice(ready);
 
   useEffect(() => {
     if (ready || error) void SplashScreen.hideAsync();

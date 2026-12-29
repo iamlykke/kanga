@@ -33,6 +33,10 @@ interface SettingsActions {
   markReconciled: (now?: Date) => void;
   /** Pro for an early install; only ever turned on. */
   setEarlyPro: (on: boolean) => void;
+  /** The answer to «Показывать рекламу по вашим интересам?» (RuStore). */
+  setAdsByInterest: (on: boolean) => void;
+  /** The answer to «Отправлять статистику использования?» (RuStore). */
+  setUsageStats: (on: boolean) => void;
   setBackup: (
     patch: Partial<Pick<Settings, 'backupDirUri' | 'autoBackup' | 'lastBackupAt' | 'backupError'>>,
   ) => void;
@@ -87,6 +91,10 @@ export const useSettings = create<SettingsState>()(
       markReconciled: (now = new Date()) => set({ lastReconciledAt: now.toISOString() }),
 
       setEarlyPro: (earlyPro) => set({ earlyPro }),
+
+      setAdsByInterest: (adsByInterest) => set({ adsByInterest }),
+
+      setUsageStats: (usageStats) => set({ usageStats }),
 
       setBackup: (patch) => set(patch),
     }),
